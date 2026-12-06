@@ -25,11 +25,10 @@ import {
 import { createUserWithEmailAndPassword, deleteUser, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth'
 import { collection, deleteDoc, getDocs } from 'firebase/firestore'
 import { addDebt, addDebtPayment, addTransaction, deleteDebt, deleteDebtPayment, deleteTransaction, formatDateDMY, formatRupees, monthKey, outstandingPaise, parseAmountToPaise, updateDebt, updateTransaction } from './accounting'
-import { db } from './database'
 import { createBackup, restoreBackup, validateBackup } from './data-transfer'
 import { getFirebaseAuth, getFirestoreDb, initFirebase } from './firebase'
 import { applyTheme, loadSettings, saveSettings, type AppSettings } from './settings-store'
-import { pushAllLocal, syncNow, subscribeToRemote, watchLocalChanges } from './sync'
+import { clearAllRecords, listRecords, subscribeToCloud } from './cloud'
 import { type Debt, type DebtPayment, type Transaction } from './types'
 import './App.css'
 
@@ -98,13 +97,9 @@ function App() {
       setUser(nextUser)
       stopRealtime()
       if (nextUser) {
-        setSyncStatus('Syncing…')
-        syncNow(nextUser.uid)
-          .then(({ pushed }) => { setSyncStatus(`Synced ${pushed} areas · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`); return refresh() })
-          .catch(() => setSyncStatus('Sync failed'))
-        const stopRemote = subscribeToRemote(nextUser.uid, () => { refresh().catch(() => undefined) })
-        const stopLocal = watchLocalChanges(nextUser.uid)
-        stopRealtimeRef.current = () => { stopRemote(); stopLocal() }
+        setSyncStatus('Ready')
+        refresh().catch((cause) => setError(cause instanceof Error ? cause.message : 'Could not load your data.'))
+        stopRealtimeRef.current = subscribeToCloud(() => { refresh().catch(() => undefined) })
       } else {
         setSyncStatus('')
       }
@@ -140,19 +135,22 @@ function App() {
 
   const refresh = async () => {
     const [nextTransactions, nextDebts, nextPayments] = await Promise.all([
-      db.transactions.filter((item) => !item.deleted).toArray(),
-      db.debts.filter((debt) => !debt.deleted).toArray(),
-      db.debtPayments.filter((payment) => !payment.deleted).toArray(),
+      listRecords<Transaction>('transactions'),
+      listRecords<Debt>('debts'),
+      listRecords<DebtPayment>('debtPayments'),
     ])
-    const sorted = [...nextTransactions].sort((a, b) => b.date.localeCompare(a.date))
+    const visibleTransactions = nextTransactions.filter((item) => !item.deleted)
+    const visibleDebts = nextDebts.filter((debt) => !debt.deleted)
+    const visiblePayments = nextPayments.filter((payment) => !payment.deleted)
+    const sorted = [...visibleTransactions].sort((a, b) => b.date.localeCompare(a.date))
     setAllTransactions(sorted)
     setTransactions(sorted.slice(0, 8))
-    setDebts([...nextDebts].sort((a, b) => b.date.localeCompare(a.date)))
-    setDebtPayments(nextPayments)
+    setDebts([...visibleDebts].sort((a, b) => b.date.localeCompare(a.date)))
+    setDebtPayments(visiblePayments)
   }
 
   useEffect(() => {
-    refresh().catch((cause) => setError(cause instanceof Error ? cause.message : 'Could not open local database.'))
+    refresh().catch((cause) => setError(cause instanceof Error ? cause.message : 'Could not load your cloud data.'))
   }, [])
 
   useEffect(() => {
@@ -160,17 +158,8 @@ function App() {
   }, [settings.theme])
 
   useEffect(() => {
-    let lastSyncAt = 0
     const maybeSync = () => {
       refresh().catch(() => undefined)
-      const current = getFirebaseAuth()?.currentUser
-      if (current && Date.now() - lastSyncAt > 30000) {
-        lastSyncAt = Date.now()
-        setSyncStatus('Syncing…')
-        syncNow(current.uid)
-          .then(({ pushed }) => setSyncStatus(`Synced ${pushed} areas · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`))
-          .catch(() => setSyncStatus('Sync failed'))
-      }
     }
     window.addEventListener('focus', maybeSync)
     const onVisibility = () => { if (!document.hidden) maybeSync() }
@@ -191,8 +180,8 @@ function App() {
   }
 
   const resetData = async () => {
-    if (!window.confirm('This will permanently delete all local financial data. Continue?')) return
-    await Promise.all([db.transactions.clear(), db.debts.clear(), db.debtPayments.clear()])
+    if (!window.confirm('This will permanently delete all cloud financial data. Continue?')) return
+    await clearAllRecords()
     await refresh()
     setIsSettingsOpen(false)
   }
@@ -284,16 +273,14 @@ function App() {
   const handleManualSync = async () => {
     const auth = getFirebaseAuth()
     if (!auth?.currentUser) { setError('Sign in to sync.'); return }
-    setSyncStatus('Syncing…')
+    setSyncStatus('Updating…')
     try {
-      await pushAllLocal(auth.currentUser.uid)
-      const { pushed } = await syncNow(auth.currentUser.uid)
-      setSyncStatus(`Synced ${pushed} areas · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`)
       await refresh()
+      setSyncStatus(`Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`)
       setError('')
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Sync failed.')
-      setSyncStatus('Sync failed')
+      setError(cause instanceof Error ? cause.message : 'Could not refresh.')
+      setSyncStatus('Update failed')
     }
   }
 
@@ -354,6 +341,20 @@ function App() {
     await refresh()
   }
 
+  if (!user) {
+    return (
+      <div className="auth-gate">
+        <div className="auth-card">
+          <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>myfinance</span></div>
+          <div><p className="eyebrow">Private cloud finance</p><h2>Sign in to continue</h2><p className="report-subtitle">Your transactions and debts are stored securely in your private Firebase account and stay in sync across your devices.</p></div>
+          {error && <div className="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error"><X size={16} /></button></div>}
+          <div className="settings-section"><h3>Sign in</h3><form onSubmit={handleSignIn}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Password" /><button className="primary-button" type="submit">Sign in</button></form></div>
+          <div className="settings-section"><h3>New here?</h3><form onSubmit={handleSignUp}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Create a password" /><button className="secondary-button" type="submit">Create account</button></form></div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="app-shell">
       <aside className={mobileNav ? 'sidebar open' : 'sidebar'}>
@@ -369,12 +370,12 @@ function App() {
           {appInstalled && <div className="installed-note"><Check size={15} /> Installed</div>}
           <button className="nav-item" onClick={() => { setIsDataModalOpen(true); setMobileNav(false) }}><Download size={18} /> Backup & import</button>
           <button className="nav-item" onClick={() => { setIsSyncOpen(true); setMobileNav(false) }}><RefreshCcw size={18} /> Sync {user ? <span className="nav-badge">on</span> : null}</button>
-          <div className="profile"><div className="avatar">AK</div><div><strong>My finances</strong><small>Local workspace</small></div></div>
+          <div className="profile"><div className="avatar">AK</div><div><strong>My finances</strong><small>Cloud data</small></div></div>
         </div>
       </aside>
       {mobileNav && <button className="scrim" onClick={() => setMobileNav(false)} aria-label="Close navigation" />}
       <main className="main-content">
-        <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu /></button><div><p className="eyebrow">{currentDateLabel}</p><h1>{greeting}, {userName}</h1></div><div className="top-actions"><span className="offline-dot">● Local & private</span><button className="icon-button" onClick={() => setIsSettingsOpen(true)} aria-label="Settings"><Settings size={19} /></button><div className="avatar">AK</div></div></header>
+        <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)} aria-label="Open navigation"><Menu /></button><div><p className="eyebrow">{currentDateLabel}</p><h1>{greeting}, {userName}</h1></div><div className="top-actions"><span className="offline-dot">● Saved to cloud</span><button className="icon-button" onClick={() => setIsSettingsOpen(true)} aria-label="Settings"><Settings size={19} /></button><div className="avatar">AK</div></div></header>
         {error && <div className="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error"><X size={16} /></button></div>}
         {activeView === 'overview' ? <><section className="hero-grid">
           <div className="balance-card"><div className="card-label">Total spent this month</div><div className="total-balance">{formatRupees(monthExpenses)}</div><div className="balance-meta"><span>Every expense you record, summed up.</span></div></div>
@@ -464,7 +465,7 @@ function DataModal({ inputRef, onClose, onRestored }: { inputRef: React.RefObjec
       event.target.value = ''
     }
   }
-  return <div className="modal-backdrop" onClick={onClose}><div className="modal" onClick={(e) => e.stopPropagation()}><div className="modal-header"><div><p className="eyebrow">Local data</p><h2>Backup & restore</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X /></button></div><p className="budget-empty">Download every transaction and debt as one validated JSON backup.</p><div className="data-actions"><button className="primary-button" onClick={downloadBackup}><Download size={15} /> Download backup</button><button className="secondary-button" onClick={() => inputRef.current?.click()}>Restore JSON backup</button><input ref={inputRef} type="file" accept="application/json,.json" hidden onChange={restore} /></div>{message && <div className="alert">{message}</div>}</div></div>
+  return <div className="modal-backdrop" onClick={onClose}><div className="modal" onClick={(e) => e.stopPropagation()}><div className="modal-header"><div><p className="eyebrow">Cloud data</p><h2>Backup & restore</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X /></button></div><p className="budget-empty">Download every transaction and debt as one validated JSON backup.</p><div className="data-actions"><button className="primary-button" onClick={downloadBackup}><Download size={15} /> Download backup</button><button className="secondary-button" onClick={() => inputRef.current?.click()}>Restore JSON backup</button><input ref={inputRef} type="file" accept="application/json,.json" hidden onChange={restore} /></div>{message && <div className="alert">{message}</div>}</div></div>
 }
 
 function ReportView({ transactions }: { transactions: Transaction[] }) {
@@ -601,7 +602,7 @@ function SyncModal({ user, status, onClose, onSignIn, onSignUp, onSignOut, onSyn
 }) {
   return <div className="modal-backdrop" onClick={onClose}><div className="modal" onClick={(e) => e.stopPropagation()}><div className="modal-header"><div><p className="eyebrow">Cloud</p><h2>Sync & backup</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X /></button></div>
     {user ? <div className="settings-section"><h3>Signed in</h3><p className="report-subtitle">{user.email}</p><p className="sync-status">{status || 'Ready'}</p><div className="data-actions"><button className="primary-button" onClick={onSync}><RefreshCcw size={15} /> Sync now</button><button className="secondary-button" onClick={onSignOut}>Sign out</button></div></div>
-      : <><div className="settings-section"><h3>Sign in</h3><p className="report-subtitle">Sync your data across devices under your private Firebase account. The app keeps working fully offline either way.</p><form onSubmit={onSignIn}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Password" /><button className="primary-button" type="submit">Sign in</button></form></div>
+      : <><div className="settings-section"><h3>Sign in</h3><p className="report-subtitle">Your transactions and debts live in your private Firebase account and sync across your devices instantly.</p><form onSubmit={onSignIn}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Password" /><button className="primary-button" type="submit">Sign in</button></form></div>
         <div className="settings-section"><h3>New here?</h3><p className="report-subtitle">Create an account to enable cloud sync and backup.</p><form onSubmit={onSignUp}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Create a password" /><button className="secondary-button" type="submit">Create account</button></form></div></>}
   </div></div>
 }

@@ -1,6 +1,5 @@
-﻿import { db } from './database'
+import { createRecord, removeRecord, updateRecord } from './cloud'
 import type { Debt, DebtPayment, Transaction } from './types'
-import { newId } from './types'
 
 export function parseAmountToPaise(value: string): number {
   const amount = Number(value.replace(/,/g, '').trim())
@@ -16,46 +15,36 @@ export function formatRupees(paise: number): string {
   }).format(paise / 100)
 }
 
-function nowIso() {
-  return new Date().toISOString()
-}
-
 export async function addTransaction(transaction: Omit<Transaction, 'id' | 'createdAt' | 'updatedAt' | 'deleted'>) {
-  const now = nowIso()
-  return db.transactions.add({ ...transaction, id: newId(), deleted: false, createdAt: now, updatedAt: now })
+  return createRecord('transactions', transaction)
 }
 
 export async function updateTransaction(id: string, changes: Partial<Omit<Transaction, 'id' | 'createdAt'>>) {
-  return db.transactions.update(id, { ...changes, updatedAt: nowIso() })
+  return updateRecord('transactions', id, changes)
 }
 
-/** Soft-deletes a transaction (tombstone) so sync can propagate the removal. */
 export async function deleteTransaction(id: string) {
-  return db.transactions.update(id, { deleted: true, updatedAt: nowIso() })
+  return removeRecord('transactions', id)
 }
 
 export async function addDebt(debt: Omit<Debt, 'id' | 'createdAt' | 'updatedAt' | 'deleted'>) {
-  const now = nowIso()
-  return db.debts.add({ ...debt, id: newId(), deleted: false, createdAt: now, updatedAt: now })
+  return createRecord('debts', debt)
 }
 
 export async function updateDebt(id: string, changes: Partial<Omit<Debt, 'id' | 'createdAt'>>) {
-  return db.debts.update(id, { ...changes, updatedAt: nowIso() })
+  return updateRecord('debts', id, changes)
 }
 
-/** Soft-deletes a debt (tombstone) so sync can propagate the removal. */
 export async function deleteDebt(id: string) {
-  return db.debts.update(id, { deleted: true, updatedAt: nowIso() })
+  return removeRecord('debts', id)
 }
 
 export async function addDebtPayment(payment: Omit<DebtPayment, 'id' | 'createdAt' | 'updatedAt' | 'deleted'>) {
-  const now = nowIso()
-  return db.debtPayments.add({ ...payment, id: newId(), deleted: false, createdAt: now, updatedAt: now })
+  return createRecord('debtPayments', payment)
 }
 
-/** Soft-deletes a payment (tombstone) so sync can propagate the removal. */
 export async function deleteDebtPayment(id: string) {
-  return db.debtPayments.update(id, { deleted: true, updatedAt: nowIso() })
+  return removeRecord('debtPayments', id)
 }
 
 /** Outstanding balance owed on a debt after all recorded repayments. */

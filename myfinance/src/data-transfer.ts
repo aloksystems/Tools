@@ -1,4 +1,4 @@
-﻿import { db } from './database'
+import { listRecords, replaceAllRaw } from './cloud'
 import type { Debt, DebtPayment, Transaction } from './types'
 
 export interface BackupPayload {
@@ -11,11 +11,17 @@ export interface BackupPayload {
 
 export async function createBackup(): Promise<BackupPayload> {
   const [transactions, debts, debtPayments] = await Promise.all([
-    db.transactions.toArray(),
-    db.debts.toArray(),
-    db.debtPayments.toArray(),
+    listRecords<Transaction>('transactions'),
+    listRecords<Debt>('debts'),
+    listRecords<DebtPayment>('debtPayments'),
   ])
-  return { version: 4, exportedAt: new Date().toISOString(), transactions, debts, debtPayments }
+  return {
+    version: 4,
+    exportedAt: new Date().toISOString(),
+    transactions,
+    debts,
+    debtPayments,
+  }
 }
 
 function isArray(value: unknown): value is unknown[] {
@@ -32,10 +38,9 @@ export function validateBackup(value: unknown): asserts value is BackupPayload {
 
 export async function restoreBackup(backup: BackupPayload) {
   validateBackup(backup)
-  await db.transaction('rw', db.transactions, db.debts, db.debtPayments, async () => {
-    await Promise.all([db.transactions.clear(), db.debts.clear(), db.debtPayments.clear()])
-    await db.transactions.bulkAdd(backup.transactions)
-    await db.debts.bulkAdd(backup.debts)
-    await db.debtPayments.bulkAdd(backup.debtPayments)
-  })
+  await Promise.all([
+    replaceAllRaw('transactions', backup.transactions),
+    replaceAllRaw('debts', backup.debts),
+    replaceAllRaw('debtPayments', backup.debtPayments),
+  ])
 }
