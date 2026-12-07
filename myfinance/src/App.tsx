@@ -80,28 +80,25 @@ function App() {
   }, [])
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [appInstalled, setAppInstalled] = useState(false)
-  const [isSyncOpen, setIsSyncOpen] = useState(false)
   const [user, setUser] = useState<User | null>(null)
+  const [authReady, setAuthReady] = useState(false)
   const userName = user?.email ? user.email.split('@')[0].split('.')[0].replace(/^\w/, (c) => c.toUpperCase()) : 'there'
   const hour = new Date().getHours()
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
-  const [syncStatus, setSyncStatus] = useState('')
   const stopRealtimeRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     initFirebase()
     const auth = getFirebaseAuth()
-    if (!auth) return
+    if (!auth) { setAuthReady(true); return }
     const stopRealtime = () => { stopRealtimeRef.current?.(); stopRealtimeRef.current = null }
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser)
+      setAuthReady(true)
       stopRealtime()
       if (nextUser) {
-        setSyncStatus('Ready')
         refresh().catch((cause) => setError(cause instanceof Error ? cause.message : 'Could not load your data.'))
         stopRealtimeRef.current = subscribeToCloud(() => { refresh().catch(() => undefined) })
-      } else {
-        setSyncStatus('')
       }
     })
     return () => { unsubscribe(); stopRealtime() }
@@ -150,8 +147,9 @@ function App() {
   }
 
   useEffect(() => {
+    if (!user) return
     refresh().catch((cause) => setError(cause instanceof Error ? cause.message : 'Could not load your cloud data.'))
-  }, [])
+  }, [user])
 
   useEffect(() => {
     applyTheme(settings.theme)
@@ -270,20 +268,6 @@ function App() {
     }
   }
 
-  const handleManualSync = async () => {
-    const auth = getFirebaseAuth()
-    if (!auth?.currentUser) { setError('Sign in to sync.'); return }
-    setSyncStatus('Updating…')
-    try {
-      await refresh()
-      setSyncStatus(`Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`)
-      setError('')
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not refresh.')
-      setSyncStatus('Update failed')
-    }
-  }
-
   const monthTransactions = useMemo(() => allTransactions.filter((item) => monthKey(item.date) === currentMonth), [allTransactions])
   const monthExpenses = monthTransactions.reduce((sum, item) => sum + item.amountPaise, 0)
   const lentOutstanding = debts.filter((debt) => debt.direction === 'lent').reduce((sum, debt) => sum + outstandingPaise(debt, debtPayments), 0)
@@ -341,6 +325,17 @@ function App() {
     await refresh()
   }
 
+  if (!authReady) {
+    return (
+      <div className="auth-gate">
+        <div className="auth-card">
+          <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>myfinance</span></div>
+          <p className="report-subtitle">Loading your workspace…</p>
+        </div>
+      </div>
+    )
+  }
+
   if (!user) {
     return (
       <div className="auth-gate">
@@ -369,7 +364,6 @@ function App() {
           {deferredPrompt && !appInstalled && <button className="nav-item" onClick={promptInstall}><MonitorDown size={18} /> Install app</button>}
           {appInstalled && <div className="installed-note"><Check size={15} /> Installed</div>}
           <button className="nav-item" onClick={() => { setIsDataModalOpen(true); setMobileNav(false) }}><Download size={18} /> Backup & import</button>
-          <button className="nav-item" onClick={() => { setIsSyncOpen(true); setMobileNav(false) }}><RefreshCcw size={18} /> Sync {user ? <span className="nav-badge">on</span> : null}</button>
           <div className="profile"><div className="avatar">AK</div><div><strong>My finances</strong><small>Cloud data</small></div></div>
         </div>
       </aside>
@@ -396,8 +390,7 @@ function App() {
       {isAddingDebt && <DebtModal editing={editingDebt} onClose={() => { setIsAddingDebt(false); setEditingDebt(null) }} onSubmit={submitDebt} />}
       {payingDebt && <PaymentModal debt={payingDebt} outstanding={outstandingPaise(payingDebt, debtPayments)} onClose={() => setPayingDebt(null)} onSubmit={submitPayment} />}
       {isDataModalOpen && <DataModal inputRef={backupInput} onClose={() => setIsDataModalOpen(false)} onRestored={refresh} />}
-      {isSettingsOpen && <SettingsModal settings={settings} onChange={updateSettings} onReset={resetData} onClose={() => setIsSettingsOpen(false)} user={user} onPasswordReset={handlePasswordReset} onSendVerification={handleSendVerification} onDeleteAccount={handleDeleteAccount} />}
-      {isSyncOpen && <SyncModal user={user} status={syncStatus} onClose={() => setIsSyncOpen(false)} onSignIn={handleSignIn} onSignUp={handleSignUp} onSignOut={handleSignOut} onSync={handleManualSync} />}
+      {isSettingsOpen && <SettingsModal settings={settings} onChange={updateSettings} onReset={resetData} onClose={() => setIsSettingsOpen(false)} user={user} onPasswordReset={handlePasswordReset} onSendVerification={handleSendVerification} onDeleteAccount={handleDeleteAccount} onSignOut={handleSignOut} />}
     </div>
   )
 }
@@ -535,10 +528,10 @@ function TransactionsView({ transactions, onEdit, onDelete, onAdd }: { transacti
   </section>
 }
 
-function SettingsModal({ settings, onChange, onReset, onClose, user, onPasswordReset, onSendVerification, onDeleteAccount }: { settings: AppSettings; onChange: (next: Partial<AppSettings>) => void; onReset: () => Promise<void>; onClose: () => void; user: User | null; onPasswordReset: () => void; onSendVerification: () => void; onDeleteAccount: () => void }) {
+function SettingsModal({ settings, onChange, onReset, onClose, user, onPasswordReset, onSendVerification, onDeleteAccount, onSignOut }: { settings: AppSettings; onChange: (next: Partial<AppSettings>) => void; onReset: () => Promise<void>; onClose: () => void; user: User | null; onPasswordReset: () => void; onSendVerification: () => void; onDeleteAccount: () => void; onSignOut: () => void }) {
   return <div className="modal-backdrop" onClick={onClose}><div className="modal" onClick={(e) => e.stopPropagation()}><div className="modal-header"><div><p className="eyebrow">Preferences</p><h2>Settings</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X /></button></div>
     <div className="settings-section"><h3>Appearance</h3><div className="type-switcher two"><button className={settings.theme === 'light' ? 'selected' : ''} type="button" onClick={() => onChange({ theme: 'light' })}><Sun size={15} /> Light</button><button className={settings.theme === 'dark' ? 'selected' : ''} type="button" onClick={() => onChange({ theme: 'dark' })}><Moon size={15} /> Dark</button></div></div>
-    {user && <div className="settings-section"><h3>Account</h3><p className="report-subtitle">{user.email}{!user.emailVerified ? ' · unverified' : ''}</p><div className="data-actions">{!user.emailVerified && <button className="secondary-button" onClick={onSendVerification}><RefreshCcw size={15} /> Resend verification</button>}<button className="secondary-button" onClick={onPasswordReset}>Reset password</button><button className="danger-button" onClick={onDeleteAccount}>Delete account &amp; data</button></div></div>}
+    {user && <div className="settings-section"><h3>Account</h3><p className="report-subtitle">{user.email}{!user.emailVerified ? ' · unverified' : ''}</p><div className="data-actions">{!user.emailVerified && <button className="secondary-button" onClick={onSendVerification}><RefreshCcw size={15} /> Resend verification</button>}<button className="secondary-button" onClick={onPasswordReset}>Reset password</button><button className="secondary-button" onClick={onSignOut}>Sign out</button><button className="danger-button" onClick={onDeleteAccount}>Delete account &amp; data</button></div></div>}
     <div className="settings-section"><h3>Data</h3><div className="data-actions"><button className="danger-button" onClick={onReset}><RefreshCcw size={15} /> Reset all data</button></div></div>
   </div></div>
 }
@@ -589,22 +582,6 @@ function PasswordField({ name, placeholder }: { name: string; placeholder?: stri
       </button>
     </div>
   )
-}
-
-function SyncModal({ user, status, onClose, onSignIn, onSignUp, onSignOut, onSync }: {
-  user: User | null
-  status: string
-  onClose: () => void
-  onSignIn: (event: React.FormEvent<HTMLFormElement>) => void
-  onSignUp: (event: React.FormEvent<HTMLFormElement>) => void
-  onSignOut: () => void
-  onSync: () => void
-}) {
-  return <div className="modal-backdrop" onClick={onClose}><div className="modal" onClick={(e) => e.stopPropagation()}><div className="modal-header"><div><p className="eyebrow">Cloud</p><h2>Sync & backup</h2></div><button className="icon-button" onClick={onClose} aria-label="Close"><X /></button></div>
-    {user ? <div className="settings-section"><h3>Signed in</h3><p className="report-subtitle">{user.email}</p><p className="sync-status">{status || 'Ready'}</p><div className="data-actions"><button className="primary-button" onClick={onSync}><RefreshCcw size={15} /> Sync now</button><button className="secondary-button" onClick={onSignOut}>Sign out</button></div></div>
-      : <><div className="settings-section"><h3>Sign in</h3><p className="report-subtitle">Your transactions and debts live in your private Firebase account and sync across your devices instantly.</p><form onSubmit={onSignIn}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Password" /><button className="primary-button" type="submit">Sign in</button></form></div>
-        <div className="settings-section"><h3>New here?</h3><p className="report-subtitle">Create an account to enable cloud sync and backup.</p><form onSubmit={onSignUp}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Create a password" /><button className="secondary-button" type="submit">Create account</button></form></div></>}
-  </div></div>
 }
 
 export default App
