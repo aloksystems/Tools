@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SB Studio — AI YouTube SEO toolkit: titles, tags, hashtags, description, video ideas, and 28-day performance analysis for creators.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://localhost:3000/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SB Studio">
+  <meta property="og:title" content="SB Studio — YouTube SEO Toolkit">
+  <meta property="og:description" content="AI-powered YouTube SEO: titles, tags, hashtags, ideas, and 28-day performance analysis.">
+  <meta property="og:url" content="https://localhost:3000/">
+  <meta property="og:image" content="/og-cover.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SB Studio — YouTube SEO Toolkit">
+  <meta name="twitter:description" content="AI-powered YouTube SEO: titles, tags, hashtags, ideas, and 28-day performance analysis.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#c94b32">
+  <title>SB Studio — YouTube SEO Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <div id="nav-overlay" class="nav-overlay"></div>
+
+    <!-- Sidebar / navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <a class="logo" href="/" aria-label="SB Studio home">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm2 0v14h12V5H6zm2 3h8v2H8V8zm0 4h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+        </a>
+        <div class="brand-text">
+          <div class="brand-name">SB Studio</div>
+          <div class="brand-sub" data-t="brand.sub">YouTube Toolkit</div>
+        </div>
+      </div>
+
+      <nav class="sidenav" aria-label="Tools">
+        <div class="sidenav-label">Tools</div>
+        <a class="tab" href="/seo" data-tab="seo">
+          <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+          <span class="tab-text" data-t="nav.seo">SEO Generator</span>
+        </a>
+        <a class="tab" href="/ideas" data-tab="ideas">
+          <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></span>
+          <span class="tab-text" data-t="nav.ideas">Video Ideas</span>
+        </a>
+        <a class="tab" href="/videos" data-tab="videos">
+          <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span>
+          <span class="tab-text" data-t="nav.videos">Video Tracker</span>
+        </a>
+        <a class="tab" href="/settings" data-tab="settings">
+          <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+          <span class="tab-text" data-t="nav.settings">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="badge"><span class="dot"></span><span data-t="badge">Ready</span></span>
+        <div class="version">v1.1</div>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-label="Open menu" title="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="page-title">
+          <div class="page-title-name" id="page-title">SEO Generator</div>
+          <div class="page-title-sub" id="page-sub">Title, tags &amp; description</div>
+        </div>
+        <div class="topbar-right">
+          <button id="theme-toggle" class="icon-btn" type="button" title="Toggle dark/light mode" aria-label="Toggle theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          </button>
+          <button id="lang-toggle" class="chip-btn" type="button" title="Switch language">EN</button>
+        </div>
+      </header>
+
+      <div class="banner" id="banner" role="alert"></div>
+
+      <main class="content">
+
+        <!-- SEO panel -->
+        <section class="panel active" id="panel-seo" role="tabpanel">
+          <div class="card">
+            <h2 data-t="seo.h2">Title, Tags &amp; Description</h2>
+            <p class="sub" data-t="seo.sub">टॉपिक डालो — तैयार SEO (title, tags, hashtags, description) पाओ।</p>
+            <div class="tool-banner">YOUTUBE · SEO · CONTENT</div>
+            <form id="form-seo">
+              <div class="field">
+                <label for="seo-topic"><span data-t="seo.topic">वीडियो का टॉपिक</span> <span class="req">*</span></label>
+                <input type="text" id="seo-topic" autocomplete="off" data-tp="seo.topicP" placeholder="जैसे: बिहार का इतिहास निबंध" required>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="seo-aud" data-t="seo.aud">दर्शक</label>
+                  <select id="seo-aud">
+                    <option value="School students">विद्यार्थी (School)</option>
+                    <option value="Young adults">युवा (Young adults)</option>
+                    <option value="General audience">सामान्य दर्शक</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="seo-kind" data-t="seo.kind">फॉर्मेट</label>
+                  <select id="seo-kind">
+                    <option value="Explanation video">व्याख्या वीडियो</option>
+                    <option value="Essay video">निबंध वीडियो</option>
+                    <option value="Study tips">पढ़ाई की टिप्स</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="seo-lang" data-t="seo.lang">आउटपुट भाषा</label>
+                <select id="seo-lang">
+                  <option value="Hindi">हिंदी (Hindi)</option>
+                  <option value="Hinglish">हिंग्लिश (Hinglish)</option>
+                  <option value="English">English</option>
+                  <option value="Bengali">বাংলা (Bengali)</option>
+                  <option value="Tamil">தமிழ் (Tamil)</option>
+                  <option value="Telugu">తెలుగు (Telugu)</option>
+                  <option value="Marathi">मराठी (Marathi)</option>
+                  <option value="Gujarati">ગુજરાતી (Gujarati)</option>
+                  <option value="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+                  <option value="Urdu">اردو (Urdu)</option>
+                  <option value="Odia">ଓଡ଼ିଆ (Odia)</option>
+                  <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+                  <option value="Malayalam">മലയാളം (Malayalam)</option>
+                  <option value="Assamese">অসমীয়া (Assamese)</option>
+                  <option value="Nepali">नेपाली (Nepali)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="seo-imgs" data-t="seo.photos">फोटो <span class="hint" data-t="seo.photosHint">(वैकल्पिक)</span></label>
+                <input type="file" id="seo-imgs" accept="image/jpeg,image/png,image/webp" multiple>
+                <span class="file-msg" id="seo-imgmsg"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="seo-go">
+                <span class="spin dark" hidden></span> <span data-t="seo.btn">SEO Generate</span>
+              </button>
+            </form>
+          </div>
+          <div class="card" id="seo-results" hidden>
+            <h2 data-t="seo.results">परिणाम</h2>
+            <div class="results"></div>
+          </div>
+        </section>
+
+        <!-- Ideas panel -->
+        <section class="panel" id="panel-ideas" role="tabpanel">
+          <div class="card">
+            <h2 data-t="ideas.h2">Video Idea Generator</h2>
+            <p class="sub" data-t="ideas.sub">थीम या फोटो से नए वीडियो आइडिया।</p>
+            <form id="form-ideas">
+              <div class="field">
+                <label for="ideas-topic" data-t="ideas.topic">बेस टॉपिक / थीम <span class="hint" data-t="ideas.opt">(वैकल्पिक)</span></label>
+                <input type="text" id="ideas-topic" autocomplete="off" data-tp="ideas.topicP" placeholder="जैसे: गणित, पर्यावरण, यूपीएससी">
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="ideas-aud" data-t="seo.aud">दर्शक</label>
+                  <select id="ideas-aud">
+                    <option value="School students">विद्यार्थी (School)</option>
+                    <option value="Young adults">युवा (Young adults)</option>
+                    <option value="General audience">सामान्य दर्शक</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ideas-kind" data-t="seo.kind">फॉर्मेट</label>
+                  <select id="ideas-kind">
+                    <option value="Explanation video">व्याख्या वीडियो</option>
+                    <option value="Essay video">निबंध वीडियो</option>
+                    <option value="Study tips">पढ़ाई की टिप्स</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="ideas-imgs" data-t="ideas.photos">फोटो <span class="hint" data-t="ideas.opt">(वैकल्पिक)</span></label>
+                <input type="file" id="ideas-imgs" accept="image/jpeg,image/png,image/webp" multiple>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="ideas-go">
+                <span class="spin dark" hidden></span> <span data-t="ideas.btn">Get Ideas</span>
+              </button>
+            </form>
+          </div>
+          <div class="card" id="ideas-results" hidden>
+            <h2 data-t="ideas.results">आइडिया</h2>
+            <div class="idea-grid"></div>
+          </div>
+        </section>
+
+        <!-- Videos panel -->
+        <section class="panel" id="panel-videos" role="tabpanel">
+          <div class="card">
+            <h2 data-t="videos.h2">Video Tracker</h2>
+            <p class="sub" data-t="videos.sub">28 दिन — वीडियो जोड़ो, स्क्रीनशॉट डालो, AI विश्लेषण करेगा।</p>
+            <form id="form-video" class="row">
+              <div class="field">
+                <label for="v-title"><span data-t="videos.title">वीडियो का शीर्षक</span> <span class="req">*</span></label>
+                <input type="text" id="v-title" required data-tp="videos.titleP" placeholder="वीडियो टाइटल">
+              </div>
+              <div class="field">
+                <label for="v-topic" data-t="videos.topic">टॉपिक</label>
+                <input type="text" id="v-topic" placeholder="जैसे: निबंध लेखन">
+              </div>
+              <div class="field">
+                <label for="v-date" data-t="videos.date">अपलोड तारीख</label>
+                <input type="text" id="v-date" data-tp="videos.dateP" placeholder="YYYY-MM-DD (खाली = आज)">
+              </div>
+              <div class="field" style="display:flex;align-items:flex-end">
+                <button type="submit" class="btn btn-primary btn-block" data-t="videos.add">Add Video</button>
+              </div>
+            </form>
+          </div>
+          <div id="video-list"></div>
+        </section>
+
+        <!-- Settings panel -->
+        <section class="panel" id="panel-settings" role="tabpanel">
+          <div class="card">
+            <h2 data-t="settings.h2">AI Provider Settings</h2>
+            <p class="sub" data-t="settings.sub">अपना AI provider चुनो और API key डालो। Key sirf tumhare server par save hoti hai.</p>
+
+            <form id="form-settings">
+              <div class="field">
+                <label for="set-provider" data-t="settings.provider">Provider</label>
+                <select id="set-provider">
+                  <option value="gemini">Gemini (Google)</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="groq">Groq</option>
+                  <option value="xai">Grok (xAI)</option>
+                </select>
+              </div>
+              <div class="field key-field">
+                <label for="set-key">API Key</label>
+                <div class="key-input-wrap">
+                  <input type="password" id="set-key" autocomplete="off" data-tp="settings.keyP" placeholder="Leave empty to use the key from .env">
+                  <a id="set-link" class="btn btn-ghost btn-sm get-btn" href="#" target="_blank" rel="noopener">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+                    Get key
+                  </a>
+                </div>
+                <span class="hint key-hint" id="set-keyhint"></span>
+              </div>
+              <div class="field">
+                <label for="set-model" data-t="settings.model">Model <span class="hint" data-t="settings.modelOpt">(optional)</span></label>
+                <input type="text" id="set-model" autocomplete="off" data-tp="settings.modelP" placeholder="Leave empty for the provider default">
+              </div>
+              <div class="field">
+                <span class="hint" id="set-status"></span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="set-save">
+                <span data-t="settings.save">Save settings</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 data-t="settings.notes">Provider notes</h2>
+            <ul class="note-list">
+              <li><strong>Gemini</strong> <span data-t="settings.n1">— free tier, supports image/screenshot analysis (recommended).</span></li>
+              <li><strong>OpenAI</strong> <span data-t="settings.n2">— chat completions.</span></li>
+              <li><strong>OpenRouter</strong> <span data-t="settings.n3">— many models through one key.</span></li>
+              <li><strong>Groq</strong> <span data-t="settings.n4">— very fast inference.</span></li>
+              <li><strong>Grok (xAI)</strong> <span data-t="settings.n5">— xAI models.</span></li>
+              <li class="note-warn" data-t="settings.warn">Screenshot analysis (Videos tab) only works with Gemini.</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="feature-tags">
+          <span class="ftag" data-t="ft.login">No login</span>
+          <span class="ftag" data-t="ft.data">Local data</span>
+          <span class="ftag" data-t="ft.ai">AI-powered</span>
+          <span class="ftag" data-t="ft.fast">Fast</span>
+        </div>
+
+        <footer>SB Studio · <a href="/privacy" style="color:var(--muted)">Privacy</a></footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

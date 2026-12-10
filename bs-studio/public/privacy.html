@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>Privacy Policy — SB Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .priv { max-width: 760px; margin: 0 auto; padding: 40px 20px; }
+    .priv h1 { font-family: var(--serif); font-size: 30px; }
+    .priv h2 { font-family: var(--serif); font-size: 20px; margin-top: 28px; }
+    .priv p, .priv li { color: var(--muted); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="priv">
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p class="sub">Last updated: 2026-12-06</p>
+      <h2>What this tool is</h2>
+      <p>SB Studio is a local, self-hosted YouTube SEO assistant. It runs on your own machine and stores your data locally in a JSON file on your computer (<code>data/sbs.json</code>).</p>
+      <h2>Data we process</h2>
+      <ul>
+        <li><strong>Local storage:</strong> your video titles, topics, upload dates, and generated analysis are saved only on your device.</li>
+        <li><strong>AI processing:</strong> when you generate content or analyze a screenshot, the text you enter and any images you attach are sent to the Google Gemini API for processing. This is required to produce results.</li>
+        <li><strong>No analytics/tracking:</strong> we set no cookies and run no third-party trackers.</li>
+      </ul>
+      <h2>Children & minors</h2>
+      <p>This tool is for use by account owners/creators. If you use it to produce content aimed at minors, you are responsible for complying with applicable child-privacy laws (e.g. COPPA / DPDP Act) for your channel.</p>
+      <h2>Your controls</h2>
+      <p>You control all data. You can delete any video from the tracker, and you may delete the <code>data/sbs.json</code> file at any time to erase all stored data. AI API keys stay in your local <code>.env</code> and are never exposed to visitors.</p>
+      <h2>Data breach</h2>
+      <p>Because your data lives locally and your API key never leaves your server, a breach of this app alone does not expose your AI key. If you believe your key was compromised, revoke it in your Gemini console immediately.</p>
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="/">← Back to SB Studio</a></p>
+    </div>
+  </div>
+</body>
+</html>

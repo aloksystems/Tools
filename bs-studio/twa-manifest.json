@@ -1,0 +1,28 @@
+{
+  "packageId": "com.aloksystems.sbstudio.twa",
+  "host": "sb-studio-lime.vercel.app",
+  "name": "SB Studio",
+  "launcherName": "SB Studio",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#c94b32",
+  "backgroundColor": "#f5f0e6",
+  "startUrl": "/",
+  "iconUrl": "https://sb-studio-lime.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://sb-studio-lime.vercel.app/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android-release.keystore",
+    "alias": "sbstudio"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "enableNotifications": false,
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "appId": "com.aloksystems.sbstudio",
+  "appName": "SB Studio",
+  "webDir": "public",
+  "server": {
+    "url": "https://sb-studio-lime.vercel.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

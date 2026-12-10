@@ -330,4 +330,38 @@ const projectsData = [
     pinned: true,
     featured: true,
   },
+  {
+    name: "Single Counter",
+    category: "Productivity",
+    description:
+      "A minimal, distraction-free counter with preset quick-add amounts, live count history, and persistent localStorage — great for tallying reps, stock, or any repeated count.",
+    tags: ["JavaScript", "Counter", "Utilities"],
+    demo: "https://aloksystems.github.io/Tools/count/",
+    icon: "+1",
+    iconColor: "#F43F5E",
+  },
+  {
+    name: "SB Studio",
+    category: "AI & Chatbots",
+    description:
+      "A professional, self-hosted YouTube SEO toolkit for the Smart Bihar Study channel — AI-generated titles, tags, hashtags, descriptions, video idea generation, and 28-day video performance analysis.",
+    tags: ["Node.js", "Express", "AI", "YouTube", "SEO"],
+    demo: "https://sb-studio-lime.vercel.app/",
+    repo: "https://github.com/aloksystems/sb-studio",
+    icon: "🎬",
+    iconColor: "#8B5CF6",
+    featured: true,
+  },
+  {
+    name: "Habit Tracker",
+    category: "Productivity",
+    description:
+      "A modern habit tracking app with streak tracking, stats, and charts to build and maintain daily routines. Built with Next.js and Firebase, with an Android app via Capacitor.",
+    tags: ["Next.js", "Firebase", "TypeScript", "Habits", "Charts"],
+    demo: "https://habbit-tracker-vjha.vercel.app/",
+    repo: "https://github.com/aloksystems/habbit-tracker",
+    icon: "✓",
+    iconColor: "#10B981",
+    featured: true,
+  },
 ];

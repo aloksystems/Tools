@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+/* Drive Tailwind's `dark:` variant from our manual mode toggle */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-tint: var(--accent-tint);
+}
+
+/* =================================================================
+   1) MODERN — soft minimal (default, supports light/dark)
+   ================================================================= */
+:root,
+[data-theme="modern"] {
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-strong: #3b82f6;
+  --accent-soft: #dbeafe;
+  --accent-tint: rgba(37, 99, 235, 0.10);
+  --accent-grad-from: #2563eb;
+  --accent-grad-to: #60a5fa;
+}
+
+/* =================================================================
+   2) NEO-BRUTALIST — warm cream + charcoal + terracotta, hard shadows
+   ================================================================= */
+[data-theme="neo"] {
+  --accent: #c94b32;
+  --accent-hover: #a83c26;
+  --accent-strong: #d9553c;
+  --accent-soft: #f5ded6;
+  --accent-tint: rgba(201, 75, 50, 0.12);
+  --accent-grad-from: #c94b32;
+  --accent-grad-to: #e08a74;
+}
+
+[data-theme="neo"] body {
+  color: #1a1a1a;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+[data-theme="neo"] body::before {
+  background-image: radial-gradient(#d8cbb3 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+[data-theme="neo"] h1,
+[data-theme="neo"] h2,
+[data-theme="neo"] h3,
+[data-theme="neo"] h4 {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+[data-theme="neo"] [class*="border-"] { border-color: #1a1a1a !important; }
+[data-theme="neo"] .bg-white { background-color: var(--surface) !important; }
+[data-theme="neo"] .rounded-lg { border-radius: 3px !important; }
+[data-theme="neo"] .rounded-xl,
+[data-theme="neo"] .rounded-2xl,
+[data-theme="neo"] .rounded-3xl { border-radius: 4px !important; }
+[data-theme="neo"] .shadow-sm,
+[data-theme="neo"] .shadow-md,
+[data-theme="neo"] .shadow-lg,
+[data-theme="neo"] .shadow-xl,
+[data-theme="neo"] .shadow-2xl { box-shadow: 5px 5px 0px #1a1a1a !important; }
+[data-theme="neo"] button:not(:disabled) { transition: transform 0.08s ease, box-shadow 0.08s ease; }
+[data-theme="neo"] button:not(:disabled):active { transform: translate(3px, 3px); box-shadow: 2px 2px 0px #1a1a1a !important; }
+
+/* =================================================================
+   3) GLASSMORPHISM — frosted aurora panels
+   ================================================================= */
+[data-theme="glass"] {
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-strong: #a78bfa;
+  --accent-soft: #ede9fe;
+  --accent-tint: rgba(124, 58, 237, 0.16);
+  --accent-grad-from: #7c3aed;
+  --accent-grad-to: #22d3ee;
+}
+[data-theme="glass"] body {
+  color: #eef2ff;
+  background: linear-gradient(135deg, #0b0f1a 0%, #141b33 50%, #0e0a24 100%);
+}
+[data-theme="glass"] body::before {
+  background:
+    radial-gradient(520px 360px at 12% -6%, rgba(124, 58, 237, 0.55), transparent 60%),
+    radial-gradient(560px 400px at 108% 12%, rgba(34, 211, 238, 0.4), transparent 55%);
+}
+[data-theme="glass"] .bg-white {
+  background: var(--surface) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+[data-theme="glass"] [class*="border-"] { border-color: rgba(255, 255, 255, 0.16) !important; }
+[data-theme="glass"] .rounded-xl,
+[data-theme="glass"] .rounded-2xl,
+[data-theme="glass"] .rounded-3xl { border-radius: 24px !important; }
+[data-theme="glass"] .shadow-sm,
+[data-theme="glass"] .shadow-md,
+[data-theme="glass"] .shadow-lg,
+[data-theme="glass"] .shadow-xl,
+[data-theme="glass"] .shadow-2xl { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45) !important; }
+
+/* =================================================================
+   4) EDITORIAL — paper magazine, serif, flat ink
+   ================================================================= */
+[data-theme="editorial"] {
+  --accent: #9a3412;
+  --accent-hover: #7c2d12;
+  --accent-strong: #c2410c;
+  --accent-soft: #ffedd5;
+  --accent-tint: rgba(154, 52, 18, 0.08);
+  --accent-grad-from: #9a3412;
+  --accent-grad-to: #ea580c;
+}
+[data-theme="editorial"] body {
+  color: #1c1917;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+[data-theme="editorial"] body::before { background: none; }
+[data-theme="editorial"] h1,
+[data-theme="editorial"] h2,
+[data-theme="editorial"] h3,
+[data-theme="editorial"] h4 {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-theme="editorial"] [class*="border-"] { border-color: rgba(28, 25, 23, 0.22) !important; }
+[data-theme="editorial"] .bg-white { background-color: var(--surface) !important; }
+[data-theme="editorial"] .rounded-xl,
+[data-theme="editorial"] .rounded-2xl,
+[data-theme="editorial"] .rounded-3xl { border-radius: 2px !important; }
+[data-theme="editorial"] .shadow-sm,
+[data-theme="editorial"] .shadow-md,
+[data-theme="editorial"] .shadow-lg,
+[data-theme="editorial"] .shadow-xl,
+[data-theme="editorial"] .shadow-2xl { box-shadow: 0 1px 2px rgba(28, 25, 23, 0.06) !important; }
+
+/* =================================================================
+   5) CYBERPUNK NEON — dark grid, mono caps, glow
+   ================================================================= */
+[data-theme="cyber"] {
+  --accent: #ff2e88;
+  --accent-hover: #e11d6c;
+  --accent-strong: #ff5ca8;
+  --accent-soft: #2a0a1e;
+  --accent-tint: rgba(255, 46, 136, 0.18);
+  --accent-grad-from: #ff2e88;
+  --accent-grad-to: #00e5ff;
+}
+[data-theme="cyber"] body {
+  color: #e5e7eb;
+  background: linear-gradient(180deg, #08080f 0%, #0c0c1a 100%);
+}
+[data-theme="cyber"] body::before {
+  background:
+    radial-gradient(420px 320px at 15% 0%, rgba(255, 46, 136, 0.25), transparent 60%),
+    radial-gradient(420px 320px at 100% 100%, rgba(0, 229, 255, 0.18), transparent 55%);
+}
+[data-theme="cyber"] h1,
+[data-theme="cyber"] h2,
+[data-theme="cyber"] h3,
+[data-theme="cyber"] h4 {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+[data-theme="cyber"] [class*="border-"] { border-color: rgba(0, 229, 255, 0.35) !important; }
+[data-theme="cyber"] .bg-white { background-color: var(--surface) !important; }
+[data-theme="cyber"] .rounded-lg,
+[data-theme="cyber"] .rounded-xl,
+[data-theme="cyber"] .rounded-2xl,
+[data-theme="cyber"] .rounded-3xl { border-radius: 2px !important; }
+[data-theme="cyber"] .shadow-sm,
+[data-theme="cyber"] .shadow-md,
+[data-theme="cyber"] .shadow-lg,
+[data-theme="cyber"] .shadow-xl,
+[data-theme="cyber"] .shadow-2xl {
+  box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.22), 0 0 26px rgba(255, 46, 136, 0.22) !important;
+}
+
+/* =================================================================
+   6) MIDNIGHT GOLD (LUXE) — deep black + gold, serif
+   ================================================================= */
+[data-theme="luxe"] {
+  --accent: #c9a227;
+  --accent-hover: #a8861d;
+  --accent-strong: #e0bb55;
+  --accent-soft: #2a2410;
+  --accent-tint: rgba(201, 162, 39, 0.16);
+  --accent-grad-from: #c9a227;
+  --accent-grad-to: #e9c86c;
+}
+[data-theme="luxe"] body { color: #e9e6dc; }
+[data-theme="luxe"] body::before {
+  background: radial-gradient(600px 400px at 100% -5%, rgba(201, 162, 39, 0.22), transparent 60%);
+}
+[data-theme="luxe"] h1,
+[data-theme="luxe"] h2,
+[data-theme="luxe"] h3,
+[data-theme="luxe"] h4 {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-theme="luxe"] [class*="border-"] { border-color: rgba(201, 162, 39, 0.3) !important; }
+[data-theme="luxe"] .bg-white { background-color: var(--surface) !important; }
+[data-theme="luxe"] .rounded-xl,
+[data-theme="luxe"] .rounded-2xl,
+[data-theme="luxe"] .rounded-3xl { border-radius: 14px !important; }
+[data-theme="luxe"] .shadow-sm,
+[data-theme="luxe"] .shadow-md,
+[data-theme="luxe"] .shadow-lg,
+[data-theme="luxe"] .shadow-xl,
+[data-theme="luxe"] .shadow-2xl {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(201, 162, 39, 0.14) !important;
+}
+
+/* =================================================================
+   Surfaces — generic light/dark defaults
+   ================================================================= */
+:root,
+[data-mode="light"] {
+  --app-bg: #f6f7f9;
+  --surface: #ffffff;
+  --ring: rgba(17, 24, 39, 0.06);
+  color-scheme: light;
+}
+
+[data-mode="dark"] {
+  --app-bg: #0b0d12;
+  --surface: #111318;
+  --ring: rgba(255, 255, 255, 0.07);
+  color-scheme: dark;
+}
+
+/* Forced-mode themes win over the generic surface rules (higher specificity) */
+[data-theme="neo"][data-mode] {
+  --app-bg: #f5f0e6;
+  --surface: #fffaf1;
+  --ring: #1a1a1a;
+  color-scheme: light;
+}
+[data-theme="editorial"][data-mode] {
+  --app-bg: #faf7f2;
+  --surface: #fffdf9;
+  --ring: rgba(24, 24, 27, 0.18);
+  color-scheme: light;
+}
+[data-theme="glass"][data-mode] {
+  --app-bg: #0b0f1a;
+  --surface: rgba(255, 255, 255, 0.08);
+  --ring: rgba(255, 255, 255, 0.16);
+  color-scheme: dark;
+}
+[data-theme="cyber"][data-mode] {
+  --app-bg: #08080f;
+  --surface: #101018;
+  --ring: rgba(0, 229, 255, 0.35);
+  color-scheme: dark;
+}
+[data-theme="luxe"][data-mode] {
+  --app-bg: #0c0c10;
+  --surface: #141419;
+  --ring: rgba(201, 162, 39, 0.3);
+  color-scheme: dark;
+}
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--app-bg);
+  color: #18181b;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-mode="dark"] body { color: #e4e4e7; }
+
+/* Ambient glow (overridden per theme above) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(640px 380px at 15% -5%, var(--accent-tint), transparent 60%),
+    radial-gradient(720px 420px at 105% 10%, rgba(59, 130, 246, 0.06), transparent 55%);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.status-pop { animation: pop 0.18s ease-out; }
+
+/* Centered modal entrance: subtle fade + scale-in */
+@keyframes modalIn {
+  0% { opacity: 0; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.modal-pop { animation: modalIn 0.18s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-pop,
+  .modal-pop { animation: none; }
+}

@@ -1,0 +1,120 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+      FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
+      FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      FIREBASE_STORAGE_BUCKET: ${{ vars.FIREBASE_STORAGE_BUCKET }}
+      FIREBASE_MESSAGING_SENDER_ID: ${{ vars.FIREBASE_MESSAGING_SENDER_ID }}
+      FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      GOOGLE_SERVICES_JSON_B64: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # GitHub-hosted runners already ship an Android SDK; Gradle auto-downloads
+      # any missing platform/build-tools. We only need to accept licenses.
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -d "$ANDROID_SDK_ROOT/licenses" ]; then
+            echo "Licenses dir already exists"
+          else
+            mkdir -p "$ANDROID_SDK_ROOT/licenses"
+            printf "24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_SDK_ROOT/licenses/android-sdk-license"
+          fi
+
+      # Firebase web config values are client-safe public identifiers (they are
+      # also shipped inside the web app's JS bundle). They are not secrets, so we
+      # bake them directly so the APK works without requiring GitHub variables.
+      - name: Create Firebase env file
+        shell: bash
+        run: |
+          cat > .env <<'EOF'
+          NEXT_PUBLIC_FIREBASE_API_KEY=${FIREBASE_API_KEY:-AIzaSyBeDOI87zQ9abIgjVnxSiXn0TPwycS1b1U}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=${FIREBASE_AUTH_DOMAIN:-habbit-tracker-a1ef6.firebaseapp.com}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID:-habbit-tracker-a1ef6}
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=${FIREBASE_STORAGE_BUCKET:-habbit-tracker-a1ef6.firebasestorage.app}
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=${FIREBASE_MESSAGING_SENDER_ID:-1091308426871}
+          NEXT_PUBLIC_FIREBASE_APP_ID=${FIREBASE_APP_ID:-1:1091308426871:web:07cd716f9a6e6ccd705872}
+          NEXT_PUBLIC_SITE_URL=${SITE_URL:-https://habbit-tracker-lilac-gamma.vercel.app}
+          EOF
+          sed -i 's/^ *//' .env
+          echo "--- .env ---"
+          cat .env
+
+      # google-services.json contains the Android API key. To avoid GitHub secret
+      # scanning, we do not commit it; we reconstruct it from a GitHub secret
+      # (base64-encoded content).
+      - name: Restore google-services.json from secret
+        shell: bash
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON_B64" ]; then
+            echo "$GOOGLE_SERVICES_JSON_B64" | base64 --decode > android/app/google-services.json
+            echo "google-services.json restored from secret"
+            test -s android/app/google-services.json
+          else
+            echo "WARNING: GOOGLE_SERVICES_JSON_B64 secret not set; native auth may not work."
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build web app (static export)
+        run: npm run build
+
+      - name: Sync Capacitor Android
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          # -Pandroid.builder.sdkDownload=true lets Gradle fetch the required
+          # platform/build-tools automatically since we rely on the hosted SDK.
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Extract APK signing fingerprint (SHA-1)
+        shell: bash
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          # Modern (v2/v3) APKs have no JAR signature, so keytool -jarfile
+          # fails with "Not a signed jar file". Use apksigner instead.
+          APKSIGNER=$(ls "$ANDROID_SDK_ROOT"/build-tools/*/apksigner 2>/dev/null | tail -1)
+          echo "Using apksigner: $APKSIGNER"
+          "$APKSIGNER" verify --print-certs "$APK" > sha_fingerprint.txt 2>&1 || true
+          echo "::group::Fingerprint"
+          cat sha_fingerprint.txt
+          echo "::endgroup::"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: habits-apk-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Upload SHA-1 fingerprint
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-sha1
+          path: sha_fingerprint.txt

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f5f0e6"/>
+  <rect x="40" y="40" width="1120" height="550" fill="#fffdf7" stroke="#1a1a1a" stroke-width="6"/>
+  <rect x="120" y="110" width="180" height="180" fill="#c94b32" stroke="#1a1a1a" stroke-width="6"/>
+  <text x="210" y="240" font-family="Georgia, serif" font-size="100" font-weight="700" fill="#fff" text-anchor="middle">SB</text>
+  <text x="340" y="210" font-family="Georgia, serif" font-size="72" font-weight="700" fill="#1a1a1a">SB Studio</text>
+  <text x="340" y="270" font-family="Inter, sans-serif" font-size="34" fill="#6a6157">YouTube SEO Toolkit — AI-Powered</text>
+  <text x="120" y="520" font-family="Inter, sans-serif" font-size="30" fill="#1a1a1a">Titles · Tags · Hashtags · Ideas · 28-day Analysis</text>
+</svg>

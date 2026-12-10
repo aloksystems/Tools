@@ -1,0 +1,9 @@
+# Files not needed by the Vercel runtime
+node_modules
+.git
+.env
+data
+test
+scripts
+.gitignore
+README.md
