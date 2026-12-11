@@ -1,7 +1,7 @@
-/* ============================================================
+﻿/* ============================================================
    Shared Tool Theme Overlay — aloksystems/Tools
    ------------------------------------------------------------
-   Loaded on EVERY tool subpage (injected by back.js after the
+   Loaded on EVERY tool subpage (injected by site-chrome.js after the
    tool's own stylesheet). It remaps the canonical design tokens
    (--bg / --surface / --brand …) onto the per-tool CSS variable
    names that the individual tools already use (--accent,

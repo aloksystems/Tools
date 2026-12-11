@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     color-scheme: light;
     --premium-bg: #f8fafc;
     --premium-bg-deep: #f1f5f9;
@@ -2617,7 +2617,7 @@ body.premium-ui .skeleton {
     }
 }
 
-/* Shared site chrome comes from back.js: hide the injected PDF Studio topbar/drawer. */
+/* Shared site chrome comes from site-chrome.js: hide the injected PDF Studio topbar/drawer. */
 body.premium-ui .topbar,
 body.premium-ui .nav-drawer { display: none !important; }
 
