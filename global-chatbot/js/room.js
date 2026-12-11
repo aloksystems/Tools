@@ -42,6 +42,7 @@
     typingTimer: null,
     typingSent: false,
     messagesErrorShown: false,
+    messagesLoaded: false,
     onlineCount: 0
   };
 
@@ -910,7 +911,7 @@
       var empty = document.createElement('div');
       empty.className = 'system-message';
       var chip = document.createElement('span');
-      chip.textContent = 'No messages yet. Say hello!';
+      chip.textContent = state.messagesLoaded ? 'No messages yet. Say hello!' : 'Loading messages…';
       empty.appendChild(chip);
       fragment.appendChild(empty);
     }
@@ -1062,16 +1063,20 @@
     els.messages.replaceChildren();
     state.firstRender = true;
     state.messages.clear();
+    state.messagesErrorShown = false;
+    state.messagesLoaded = false;
 
     var query = rtdb.ref(state.messagesPath).orderByChild('timestamp').limitToLast(50);
     state.messageQuery = query;
     query.on('value', function (snapshot) {
       var version = ++state.messageReadVersion;
-      state.messages.clear();
+      var next = new Map();
       snapshot.forEach(function (child) {
-        state.messages.set(child.key, child.val());
+        next.set(child.key, child.val());
       });
-      if (snapshot.exists()) {
+      if (next.size) {
+        state.messages = next;
+        state.messagesLoaded = true;
         scheduleRender();
         return;
       }
@@ -1087,10 +1092,12 @@
           var difference = toMillis(a[1] && a[1].timestamp) - toMillis(b[1] && b[1].timestamp);
           return difference !== 0 ? difference : (a[0] < b[0] ? -1 : 1);
         });
-        state.messages.clear();
+        var recovered = new Map();
         records.slice(-50).forEach(function (record) {
-          state.messages.set(record[0], record[1]);
+          recovered.set(record[0], record[1]);
         });
+        state.messages = recovered;
+        state.messagesLoaded = true;
         scheduleRender();
       }).catch(handleMessagesError);
     }, handleMessagesError);

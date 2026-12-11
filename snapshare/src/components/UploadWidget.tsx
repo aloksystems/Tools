@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { upload } from "@vercel/blob/client";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
@@ -27,6 +26,46 @@ function dataUrlToBlob(dataUrl: string) {
   const mime = header.match(/data:([^;]+)/)?.[1] || "application/octet-stream";
   const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
   return new Blob([bytes], { type: mime });
+}
+
+// Streams the raw file bytes to /api/blob-upload, which stores them in Vercel
+// Blob and returns the public URL. Uses XHR so we get real upload progress.
+function uploadToBlob(
+  file: Blob,
+  filename: string,
+  contentType: string,
+  onProgress?: (percentage: number) => void,
+): Promise<{ url: string }> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/blob-upload", true);
+    xhr.setRequestHeader("x-filename", encodeURIComponent(filename));
+    xhr.setRequestHeader("content-type", contentType || "application/octet-stream");
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && onProgress) {
+        onProgress(Math.round((event.loaded / event.total) * 100));
+      }
+    };
+
+    xhr.onload = () => {
+      let payload: { url?: string; error?: string } = {};
+      try {
+        payload = xhr.responseText ? JSON.parse(xhr.responseText) : {};
+      } catch {
+        payload = {};
+      }
+      if (xhr.status >= 200 && xhr.status < 300 && payload.url) {
+        resolve({ url: payload.url });
+        return;
+      }
+      reject(new Error(payload.error || `Upload failed (${xhr.status})`));
+    };
+
+    xhr.onerror = () => reject(new Error("Network error while uploading"));
+    xhr.onabort = () => reject(new Error("Upload cancelled"));
+    xhr.send(file);
+  });
 }
 
 export default function UploadWidget({ onUploadSuccess }: UploadWidgetProps) {
@@ -163,13 +202,9 @@ export default function UploadWidget({ onUploadSuccess }: UploadWidgetProps) {
           data = await compressImageLocal(f.data, f.type);
         }
         const uploadBody = data === f.data ? f.file : dataUrlToBlob(data);
-        const blob = await upload(f.name, uploadBody, {
-          access: "public",
-          handleUploadUrl: "/api/blob-upload",
-          contentType: f.type,
-          multipart: f.size > 4 * 1024 * 1024,
-          onUploadProgress: ({ percentage }) => setUploadProgress(76 + Math.round(percentage * 0.2)),
-        });
+        const blob = await uploadToBlob(uploadBody, f.name, f.type, (percentage) =>
+          setUploadProgress(76 + Math.round(percentage * 0.2)),
+        );
         images.push({ name: f.name, type: f.type, size: f.size, url: blob.url });
         setUploadProgress(76 + Math.round(((i + 1) / files.length) * 20));
       }

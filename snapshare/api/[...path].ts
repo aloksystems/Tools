@@ -134,26 +134,68 @@ async function readJsonBody(req: VercelRequest): Promise<any> {
   }
 }
 
+const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+const ALLOWED_UPLOAD_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/gif",
+  "image/webp",
+  "image/avif",
+  "image/svg+xml",
+  "image/bmp",
+  "image/tiff",
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+  "video/ogg",
+  "video/x-matroska",
+  "application/pdf",
+  "text/plain",
+  "text/csv",
+  "application/zip",
+  "application/json",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.ms-excel",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+]);
+
 async function uploadToken(req: VercelRequest, res: VercelResponse) {
   // Upload a file directly to Vercel Blob, server-side. The browser sends the
   // raw file bytes with the filename in the "x-filename" header.
-  const filename = String(req.headers["x-filename"] || "asset");
-  const contentType = String(req.headers["content-type"] || "application/octet-stream");
+  const rawFilename = String(req.headers["x-filename"] || "asset");
+  let filename = rawFilename;
+  try {
+    filename = decodeURIComponent(rawFilename);
+  } catch {
+    filename = rawFilename;
+  }
+  const contentType = String(req.headers["content-type"] || "application/octet-stream")
+    .split(";")[0]
+    .trim()
+    .toLowerCase();
   const size = Number(req.headers["content-length"] || 0);
-  const maxBytes = 15 * 1024 * 1024;
-  if (size > maxBytes) return res.status(413).json({ error: "File is too large (max 15 MB)" });
+  if (size > MAX_UPLOAD_BYTES) return res.status(413).json({ error: "File is too large (max 15 MB)" });
+  if (!ALLOWED_UPLOAD_TYPES.has(contentType)) {
+    return res.status(415).json({ error: `Unsupported file type: ${contentType}` });
+  }
 
   const chunks: Buffer[] = [];
+  let total = 0;
   for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-    const total = chunks.reduce((sum, c) => sum + c.length, 0);
-    if (total > maxBytes) return res.status(413).json({ error: "File is too large (max 15 MB)" });
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    total += buf.length;
+    if (total > MAX_UPLOAD_BYTES) return res.status(413).json({ error: "File is too large (max 15 MB)" });
+    chunks.push(buf);
   }
   const buffer = Buffer.concat(chunks);
   if (!buffer.length) return res.status(400).json({ error: "No file body received" });
 
-  const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80);
-  const pathname = `snapshare/${Date.now()}-${safeName}`;
+  const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80) || "asset";
+  const pathname = `snapshare/${Date.now()}-${crypto.randomBytes(4).toString("hex")}-${safeName}`;
 
   const blob = await put(pathname, buffer, {
     access: "public",
