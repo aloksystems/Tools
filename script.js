@@ -89,10 +89,21 @@ class ToolsApp {
     this.bindEvents();
     this.setupTheme();
     this.setupHash();
+    this.setupQuerySearch();
     this.setupCategoryScroll();
     this.applyFilters();
     this.updateToolTotal();
     this.setupNavScroll();
+  }
+
+  setupQuerySearch() {
+    let query = "";
+    try {
+      query = new URLSearchParams(window.location.search).get("q") || "";
+    } catch (e) {}
+    if (!query) return;
+    this.search = query;
+    if (this.navSearch) this.navSearch.value = query;
   }
 
   cacheDom() {

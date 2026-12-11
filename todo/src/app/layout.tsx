@@ -59,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5B5BD6",
+  themeColor: "#0f766e",
 };
 
 export default function RootLayout({

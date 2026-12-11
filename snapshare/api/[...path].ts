@@ -1,9 +1,16 @@
-import { del, get } from "@vercel/blob";
-import { handleUpload } from "@vercel/blob/client";
+import { del, get, put } from "@vercel/blob";
 import { Redis } from "@upstash/redis";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import crypto from "node:crypto";
 import { Readable } from "node:stream";
+
+// The blob-upload route streams raw file bytes, so the platform body parser
+// must be disabled or it consumes the request stream before we can read it.
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
 
 interface ImageMetadata {
   id: string;
@@ -112,22 +119,58 @@ function getPath(req: VercelRequest) {
   return new URL(req.url || "/", `https://${req.headers.host || "localhost"}`).pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean);
 }
 
+async function readJsonBody(req: VercelRequest): Promise<any> {
+  if (req.body && typeof req.body === "object") return req.body;
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  const raw = Buffer.concat(chunks).toString("utf8");
+  if (!raw) return {};
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return {};
+  }
+}
+
 async function uploadToken(req: VercelRequest, res: VercelResponse) {
-  const result = await handleUpload({
-    request: req,
-    body: req.body,
-    onBeforeGenerateToken: async (_pathname, _clientPayload, multipart) => ({
-      allowedContentTypes: ["image/*", "video/*"],
-      maximumSizeInBytes: 15 * 1024 * 1024,
-      addRandomSuffix: true,
-      tokenPayload: JSON.stringify({ multipart }),
-    }),
+  // Upload a file directly to Vercel Blob, server-side. The browser sends the
+  // raw file bytes with the filename in the "x-filename" header.
+  const filename = String(req.headers["x-filename"] || "asset");
+  const contentType = String(req.headers["content-type"] || "application/octet-stream");
+  const size = Number(req.headers["content-length"] || 0);
+  const maxBytes = 15 * 1024 * 1024;
+  if (size > maxBytes) return res.status(413).json({ error: "File is too large (max 15 MB)" });
+
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    const total = chunks.reduce((sum, c) => sum + c.length, 0);
+    if (total > maxBytes) return res.status(413).json({ error: "File is too large (max 15 MB)" });
+  }
+  const buffer = Buffer.concat(chunks);
+  if (!buffer.length) return res.status(400).json({ error: "No file body received" });
+
+  const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80);
+  const pathname = `snapshare/${Date.now()}-${safeName}`;
+
+  const blob = await put(pathname, buffer, {
+    access: "public",
+    contentType,
+    addRandomSuffix: false,
   });
-  return res.status(200).json(result);
+
+  return res.status(200).json({
+    url: blob.url,
+    name: filename,
+    type: contentType,
+    size: buffer.length,
+  });
 }
 
 async function createTransfer(req: VercelRequest, res: VercelResponse) {
-  const { images, expiry, customExpiryMinutes, password, oneTimeView, selfDestruct, hideFilename, allowDownload, customSlug } = req.body || {};
+  const { images, expiry, customExpiryMinutes, password, oneTimeView, selfDestruct, hideFilename, allowDownload, customSlug } = await readJsonBody(req);
   if (!Array.isArray(images) || images.length === 0) return res.status(400).json({ error: "No files provided" });
 
   const minutes = expiryMinutes(expiry, customExpiryMinutes);
@@ -192,7 +235,8 @@ async function verifyShare(req: VercelRequest, res: VercelResponse, id: string) 
   const session = await getTransfer(id);
   if (!session) return res.status(404).json({ error: "Transfer not found" });
   if (Date.now() >= session.expiresAt) return res.status(404).json({ error: "Transfer expired" });
-  if (session.password && session.password !== String(req.body?.password || "")) {
+  const body = await readJsonBody(req);
+  if (session.password && session.password !== String(body?.password || "")) {
     clearGrantCookie(res, id);
     return res.status(401).json({ error: "Incorrect password" });
   }
@@ -230,7 +274,8 @@ async function serveImage(req: VercelRequest, res: VercelResponse, id: string, i
 async function deleteTransfer(req: VercelRequest, res: VercelResponse, id: string) {
   const session = await getTransfer(id);
   if (!session) return res.status(404).json({ error: "Transfer not found" });
-  if (session.password && session.password !== String(req.body?.password || "")) return res.status(401).json({ error: "Incorrect password" });
+  const body = await readJsonBody(req);
+  if (session.password && session.password !== String(body?.password || "")) return res.status(401).json({ error: "Incorrect password" });
   await removeTransfer(session);
   clearGrantCookie(res, id);
   return res.json({ success: true });

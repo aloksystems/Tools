@@ -766,11 +766,12 @@
   function setupPresence() {
     if (!rtdb || !state.user) return;
     var ref = rtdb.ref('online/' + state.user.uid);
-    ref.set({
+    var presence = {
       displayName: displayNameOf(state.user),
-      photoURL: state.user.photoURL || null,
       lastOnline: Date.now()
-    }).catch(function (error) { console.warn('Presence write failed', error); });
+    };
+    if (state.user.photoURL) presence.photoURL = state.user.photoURL;
+    ref.set(presence).catch(function (error) { console.warn('Presence write failed', error); });
     ref.onDisconnect().remove();
 
     rtdb.ref('online').on('value', function (snapshot) {
@@ -1122,12 +1123,12 @@
       uid: state.user.uid,
       sender: name,
       displayName: name,
-      photoURL: state.user.photoURL || null,
       text: value,
       message: value,
       timestamp: Date.now(),
       status: 'sent'
     };
+    if (state.user.photoURL) message.photoURL = state.user.photoURL;
 
     if (state.reply) {
       message.replyTo = state.reply.key;

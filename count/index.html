@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#f8fafc">
   <meta name="description" content="A simple, private number counter with a timestamped activity history.">
   <title>Number Counter | ElseAI Tools</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("tools-theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved === "dark" || (!saved && prefersDark) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../back.css">
+  <script src="../back.js" defer></script>
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
-      <a class="brand" href="https://elseai.in/" aria-label="ElseAI Tools home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-name">ElseAI <strong>Tools</strong></span>
-      </a>
-      <a class="back-link" href="https://elseai.in/">
-        <span aria-hidden="true">←</span> All tools
-      </a>
-    </header>
-
     <main id="main">
       <section class="intro" aria-labelledby="pageTitle">
         <span class="eyebrow"><span class="eyebrow-dot"></span> FREE TOOL <span class="eyebrow-divider">·</span> NO SIGN UP</span>

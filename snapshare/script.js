@@ -39,22 +39,25 @@
   }
 
   function uploadToBlob(file) {
-    // The server's /api/blob-upload uses @vercel/blob/client handleUpload,
-    // which expects the file in a multipart form-data body (field name "file").
-    var fd = new FormData();
-    fd.append('file', file);
-    return api('/api/blob-upload', { method: 'POST', body: fd }).then(function (res) {
-      if (!res.ok || !res.data || !res.data.uploadUrl || !res.data.url) {
-        throw new Error('Could not start upload for ' + file.name);
-      }
-      // 2. PUT the file bytes to the presigned URL.
-      return fetch(res.data.uploadUrl, {
-        method: 'PUT',
-        headers: { 'Content-Type': file.type },
-        body: file
-      }).then(function (putRes) {
-        if (!putRes.ok) throw new Error('Upload failed for ' + file.name);
-        return { name: file.name, type: file.type, size: file.size, url: res.data.url };
+    // POST the raw file bytes to the server, which uploads to Vercel Blob and
+    // returns the public URL. Content-Type carries the file's MIME type and
+    // the original filename is passed via the x-filename header.
+    return fetch(API_BASE + '/api/blob-upload', {
+      method: 'POST',
+      headers: {
+        'Content-Type': file.type || 'application/octet-stream',
+        'x-filename': encodeURIComponent(file.name)
+      },
+      body: file
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        if (!res.ok || !data || !data.url) {
+          var msg = (data && data.error) || 'Could not start upload';
+          throw new Error(msg + ' for ' + file.name);
+        }
+        return { name: file.name, type: file.type, size: file.size, url: data.url };
       });
     });
   }
@@ -601,6 +604,44 @@
     }
   }
 
+  function shareMenuUrl() {
+    var record = state.current;
+    if (!record) return '';
+    return shareLink(record.id);
+  }
+
+  function shareViaEmail() {
+    var url = shareMenuUrl();
+    if (!url) return;
+    var subject = encodeURIComponent('SnapShare — files for you');
+    var body = encodeURIComponent('Here is a link to the files I want to share with you:\n\n' + url + '\n\nIt expires automatically.');
+    window.open('mailto:?subject=' + subject + '&body=' + body, '_blank');
+  }
+
+  function shareViaWhatsapp() {
+    var url = shareMenuUrl();
+    if (!url) return;
+    var text = encodeURIComponent('Here is a share link for you: ' + url);
+    window.open('https://wa.me/?text=' + text, '_blank', 'noopener,noreferrer');
+  }
+
+  function bindShareMenu() {
+    var shareBtn = $('shareBtn');
+    var menu = $('shareMenu');
+    if (!shareBtn || !menu) return;
+    shareBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      menu.hidden = !menu.hidden;
+    });
+    document.addEventListener('click', function () { menu.hidden = true; });
+    var emailBtn = $('shareEmailBtn');
+    var waBtn = $('shareWhatsappBtn');
+    var copyBtn = $('shareCopyBtn');
+    if (emailBtn) emailBtn.addEventListener('click', function (event) { event.preventDefault(); menu.hidden = true; shareViaEmail(); });
+    if (waBtn) waBtn.addEventListener('click', function () { menu.hidden = true; shareViaWhatsapp(); });
+    if (copyBtn) copyBtn.addEventListener('click', function (event) { event.preventDefault(); menu.hidden = true; copyLink(); });
+  }
+
   /* ---------- events ---------- */
   function bindHome() {
     var dropArea = $('dropArea');
@@ -689,6 +730,7 @@
   function init() {
     bindHome();
     bindShare();
+    bindShareMenu();
     bindSettings();
     pruneExpired();
     renderFiles();

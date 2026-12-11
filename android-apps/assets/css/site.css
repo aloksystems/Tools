@@ -87,20 +87,29 @@ img { display: block; max-width: 100%; }
 .navrow { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 780; letter-spacing: -.035em; white-space: nowrap; }
 .brand-mark {
-  display: grid; width: 34px; height: 34px; place-items: center;
-  border-radius: 11px; background: var(--grad); color: #fff;
-  font-size: 13px; font-weight: 800; letter-spacing: -.08em;
+  display: grid; width: 40px; height: 40px; place-items: center;
+  border-radius: 12px; background: var(--grad); color: #fff;
+  font-size: 1.1rem; font-weight: 800; letter-spacing: 0;
   box-shadow: 0 8px 18px -6px rgba(20,184,166,.5);
 }
+.brand-text { display: flex; flex-direction: column; line-height: 1.12; }
+.brand--top { font-size: .94rem; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.brand--bottom { font-size: .94rem; font-weight: 700; color: var(--accent); letter-spacing: -.01em; }
 .navlinks {
-  display: flex; align-items: center; gap: 4px; padding: 5px;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  font-size: 13px; font-weight: 600;
+  display: flex; align-items: center; gap: 4px;
+  font-size: 13px; font-weight: 500;
 }
-.navlinks a { padding: 8px 15px; border-radius: 999px; color: var(--muted); transition: color .18s, background .18s, box-shadow .18s; }
+.navlinks a { position: relative; padding: 8px 14px; border-radius: 8px; color: var(--muted); transition: color .18s, background .18s; }
+.navlinks a::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px;
+  border-radius: 999px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .24s cubic-bezier(.4,0,.2,1);
+}
 .navlinks a:hover { color: var(--ink); }
-.navlinks a[aria-current="page"] { background: var(--grad); color: #fff; box-shadow: 0 8px 18px -8px rgba(20,184,166,.6); }
+.navlinks a:hover::after { transform: scaleX(1); }
+.navlinks a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.navlinks a[aria-current="page"]::after { transform: scaleX(1); }
 .nav-actions { display: flex; align-items: center; gap: 10px; }
 .icon-button,.menu-button {
   display: grid; width: 40px; height: 40px; place-items: center;

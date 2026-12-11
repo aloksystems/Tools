@@ -192,14 +192,16 @@
       '<div class="global-shell-inner">' +
       '<a class="global-brand" href="https://elseai.in/" aria-label="ElseAI Tools home">' +
       '<span class="global-brand-mark" aria-hidden="true">A</span>' +
-      '<span><strong>ElseAI</strong><small>Tools</small></span>' +
+      '<span class="global-brand-text"><strong>ElseAI</strong><small>Tools</small></span>' +
       "</a>" +
       '<nav class="global-nav" aria-label="Primary navigation">' +
-      '<a href="https://elseai.in/">Home</a><a href="https://elseai.in/#tools">Tools</a><a href="https://elseai.in/#about">About</a>' +
+      '<a class="global-nav-link" href="https://elseai.in/">Home</a><a class="global-nav-link" href="https://elseai.in/#tools">Tools</a><a class="global-nav-link" href="https://elseai.in/#about">About</a>' +
       "</nav>" +
       '<div class="global-tool-actions" data-global-actions></div>' +
       '<button class="global-theme-toggle" type="button" aria-label="Toggle color theme">' +
-      '<span aria-hidden="true">◐</span></button>' +
+      '<svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>' +
+      '<svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>' +
+      "</button>" +
       '<button class="global-menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>' +
       "</div>";
 
