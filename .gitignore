@@ -1,4 +1,4 @@
-# ---------- Node.js ----------
+﻿# ---------- Node.js ----------
 node_modules/
 dist/
 build/
@@ -7,8 +7,6 @@ build/
 universal-converter/src-tauri/target/
 universal-converter/release/
 
-# ---------- Gradle / JDK (Yt_Downloader) ----------
-Yt_Downloader/.gradle-dist/
 .gradle/
 *.zip
 
@@ -18,8 +16,6 @@ __pycache__/
 .venv/
 venv/
 
-# ---------- Runtime state (Yt_Downloader) ----------
-Yt_Downloader/data/
 
 # ---------- Scratch / temp folders ----------
 New folder/

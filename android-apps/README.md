@@ -1,4 +1,4 @@
-# Alok Systems Apps
+﻿# ElseAI Apps
 
 A lightweight, standalone Android app catalogue built with plain HTML, CSS, JavaScript and JSON. No build step and no Node.js server required. The site is fully self-contained and runs on virtually any host — static or shared PHP hosting.
 

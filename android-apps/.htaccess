@@ -1,5 +1,5 @@
-# ============================================================
-# Alok Systems APK catalogue — optional Apache tuning.
+﻿# ============================================================
+# ElseAI APK catalogue — optional Apache tuning.
 # All blocks are guarded so the site works even if a module is
 # unavailable; non-Apache hosts simply ignore this file.
 # ============================================================

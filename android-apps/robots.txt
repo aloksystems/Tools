@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-Sitemap: https://aloksystems.github.io/Tools/sitemap.xml
+Sitemap: https://elseai.in/sitemap.xml

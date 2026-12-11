@@ -1,4 +1,4 @@
-const root = document.documentElement;
+﻿const root = document.documentElement;
 const siteScript = document.currentScript || document.querySelector('script[src*="assets/js/site.js"]');
 const siteRoot = siteScript ? new URL('../../', siteScript.src) : new URL('./', document.baseURI);
 const siteUrl = path => new URL(String(path).replace(/^\/+/, ''), siteRoot).href;
@@ -133,7 +133,7 @@ function bindImageFallback(host) {
     if (image.dataset.fallbackApplied) return;
     image.dataset.fallbackApplied = 'true';
     image.src = siteUrl('assets/icons/favicon.svg');
-    image.alt = 'Alok Systems placeholder mark';
+    image.alt = 'ElseAI placeholder mark';
   }, { once: true }));
 }
 function card(app) {
@@ -155,7 +155,7 @@ async function renderCards(target, opts = {}) {
     if (opts.detail) {
       const app = apps.find(x => x.slug === opts.detail || x.id === opts.detail);
       if (!app) { host.innerHTML = '<div class="empty-state">We could not find that app.</div>'; host.setAttribute('aria-busy', 'false'); return; }
-      document.title = `${app.name} — Alok Systems Apps`;
+      document.title = `${app.name} — ElseAI Apps`;
       document.querySelector('[data-meta-description]')?.setAttribute('content', app.shortDescription);
       const features = app.features.length ? `<ul>${app.features.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : '<div class="screenshot-empty">Verified feature information will appear here when available.</div>';
       const shots = app.screenshots?.length ? `<div class="app-grid">${app.screenshots.map(s => `<img src="${escapeAttr(s.src)}" alt="${escapeAttr(s.alt || app.name + ' screenshot')}" loading="lazy">`).join('')}</div>` : '<div class="screenshot-empty">Screenshots will be added when authentic app captures are available.</div>';
@@ -299,7 +299,7 @@ if (feedbackForm) {
         mode: 'no-cors',
         body: payload
       });
-      setStatus('success', 'Thanks — your feedback has been sent to the Alok Systems team.');
+      setStatus('success', 'Thanks — your feedback has been sent to the ElseAI team.');
       form.reset();
     } catch (_) {
       setStatus('error', 'Network error — could not reach the server. Please check your connection and try again.');

@@ -1,4 +1,4 @@
-# Deploy & Finalization Checklist
+﻿# Deploy & Finalization Checklist
 
 Work through these top-to-bottom. Items marked **you** need a decision only you can make.
 
@@ -19,7 +19,7 @@ Any static or PHP-capable host works. Requirements:
 
 ## 2. Replace the placeholder hostname (you)
 
-Use `https://aloksystems.github.io/Tools/` as the public GitHub Pages domain in:
+Use `https://elseai.in/` as the public GitHub Pages domain in:
 
 - `sitemap.xml` (all `<loc>`)
 - `robots.txt` (`Sitemap:` line)

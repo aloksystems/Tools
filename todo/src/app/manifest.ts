@@ -1,0 +1,24 @@
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Todo - Simple Tasks, Excellent Execution",
+    short_name: "Todo",
+    description: "A minimal, fast, and beautiful task manager",
+    start_url: "/",
+    display: "standalone",
+    orientation: "portrait",
+    background_color: "#FAFAFA",
+    theme_color: "#5B5BD6",
+    icons: [
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      {
+        src: "/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
+    ],
+  };
+}
