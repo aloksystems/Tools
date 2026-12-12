@@ -43,7 +43,8 @@
     typingSent: false,
     messagesErrorShown: false,
     messagesLoaded: false,
-    onlineCount: 0
+    onlineCount: 0,
+    startedUid: null
   };
 
   /* ---------- Small helpers ---------- */
@@ -111,6 +112,20 @@
       deleted: m.deleted === true,
       edited: m.edited === true
     };
+  }
+
+  function isRenderableMessage(raw) {
+    if (!raw || typeof raw !== 'object') return false;
+    if (raw.deleted === true) return true;
+    if (typeof raw.text === 'string' && raw.text.trim()) return true;
+    return typeof raw.message === 'string' && raw.message.trim().length > 0;
+  }
+
+  function sortRecords(records) {
+    return records.sort(function (a, b) {
+      var difference = toMillis(a[1] && a[1].timestamp) - toMillis(b[1] && b[1].timestamp);
+      return difference !== 0 ? difference : (a[0] < b[0] ? -1 : 1);
+    });
   }
 
   function formatMessageHTML(text) {
@@ -915,7 +930,6 @@
       empty.appendChild(chip);
       fragment.appendChild(empty);
     }
-
     els.messages.replaceChildren(fragment);
     state.firstRender = false;
 
@@ -1066,34 +1080,37 @@
     state.messagesErrorShown = false;
     state.messagesLoaded = false;
 
-    var query = rtdb.ref(state.messagesPath).orderByChild('timestamp').limitToLast(50);
+    // A plain ref avoids empty results when the RTDB timestamp index is missing
+    // or still deploying; ordering is done client-side instead.
+    var query = rtdb.ref(state.messagesPath).limitToLast(50);
     state.messageQuery = query;
     query.on('value', function (snapshot) {
       var version = ++state.messageReadVersion;
-      var next = new Map();
+      var records = [];
       snapshot.forEach(function (child) {
-        next.set(child.key, child.val());
+        if (isRenderableMessage(child.val())) records.push([child.key, child.val()]);
       });
-      if (next.size) {
+      if (records.length) {
+        var next = new Map();
+        sortRecords(records).forEach(function (record) {
+          next.set(record[0], record[1]);
+        });
         state.messages = next;
         state.messagesLoaded = true;
         scheduleRender();
         return;
       }
 
-      // Recover older records even if a legacy timestamp index/query returns empty.
+      // An empty snapshot can arrive before the RTDB connection has authenticated.
+      // Re-read once the server value is available instead of showing "No messages yet".
       rtdb.ref(state.messagesPath).once('value').then(function (allMessages) {
         if (version !== state.messageReadVersion) return;
-        var records = [];
+        var all = [];
         allMessages.forEach(function (child) {
-          records.push([child.key, child.val()]);
-        });
-        records.sort(function (a, b) {
-          var difference = toMillis(a[1] && a[1].timestamp) - toMillis(b[1] && b[1].timestamp);
-          return difference !== 0 ? difference : (a[0] < b[0] ? -1 : 1);
+          if (isRenderableMessage(child.val())) all.push([child.key, child.val()]);
         });
         var recovered = new Map();
-        records.slice(-50).forEach(function (record) {
+        sortRecords(all).slice(-50).forEach(function (record) {
           recovered.set(record[0], record[1]);
         });
         state.messages = recovered;
@@ -1477,6 +1494,10 @@
       if (!ready) return;
       startMessages();
       startTypingIndicator();
+      setComposerEnabled(true);
+    }).catch(function (error) {
+      console.error('Room setup failed', error);
+      startMessages();
       setComposerEnabled(true);
     });
   }
