@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="AI ChatBot">
+  <defs>
+    <linearGradient id="g-ai-chatbot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="g-ai-chatbot-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g-ai-chatbot)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g-ai-chatbot-shine)"/>
+  <g color="#ffffff">
+    <rect x="30" y="40" width="68" height="48" rx="14" stroke="currentColor" stroke-width="7" fill="none"/>
+    <path d="M64 40V28" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="64" cy="26" r="5" fill="currentColor"/>
+    <circle cx="50" cy="64" r="5" fill="currentColor"/>
+    <circle cx="78" cy="64" r="5" fill="currentColor"/>
+  </g>
+</svg>

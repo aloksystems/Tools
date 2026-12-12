@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Image to Text OCR">
+  <defs>
+    <linearGradient id="g-image-to-text-ocr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="g-image-to-text-ocr-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g-image-to-text-ocr)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g-image-to-text-ocr-shine)"/>
+  <g color="#ffffff">
+    <rect x="30" y="34" width="68" height="60" rx="8" stroke="currentColor" stroke-width="7" fill="none"/>
+    <path d="M46 56h36M46 72h36M46 88h20" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Age Calculator">
+  <defs>
+    <linearGradient id="g-age-calculator" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="g-age-calculator-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g-age-calculator)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g-age-calculator-shine)"/>
+  <g color="#ffffff">
+    <rect x="32" y="38" width="64" height="58" rx="10" stroke="currentColor" stroke-width="7" fill="none"/>
+    <path d="M32 58h64M50 30v14M78 30v14" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="52" cy="76" r="5" fill="currentColor"/>
+    <circle cx="76" cy="76" r="5" fill="currentColor"/>
+  </g>
+</svg>

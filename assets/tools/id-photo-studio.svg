@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="ID Photo Studio">
+  <defs>
+    <linearGradient id="g-id-photo-studio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="g-id-photo-studio-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g-id-photo-studio)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g-id-photo-studio-shine)"/>
+  <g color="#ffffff">
+    <rect x="38" y="30" width="52" height="68" rx="8" stroke="currentColor" stroke-width="7" fill="none"/>
+    <circle cx="64" cy="56" r="11" stroke="currentColor" stroke-width="7" fill="none"/>
+    <path d="M48 88c4-10 10-14 16-14s12 4 16 14" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

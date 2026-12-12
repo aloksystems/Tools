@@ -929,6 +929,19 @@ select {
   box-shadow: var(--shadow-sm);
 }
 
+.tool-icon.has-logo {
+  background: transparent !important;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.tool-icon-img {
+  width: 42px;
+  height: 42px;
+  display: block;
+  border-radius: 11px;
+}
+
 .tool-cat {
   margin-left: auto;
   font-size: 0.72rem;

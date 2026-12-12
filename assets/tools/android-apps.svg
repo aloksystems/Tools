@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Android Apps">
+  <defs>
+    <linearGradient id="g-android-apps" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="g-android-apps-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g-android-apps)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g-android-apps-shine)"/>
+  <g color="#ffffff">
+    <path d="M40 78V60a24 24 0 0 1 48 0v18z" stroke="currentColor" stroke-width="7" stroke-linejoin="round" fill="none"/>
+    <path d="M48 40l-6-8M80 40l6-8" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="54" cy="62" r="4" fill="currentColor"/>
+    <circle cx="74" cy="62" r="4" fill="currentColor"/>
+  </g>
+</svg>

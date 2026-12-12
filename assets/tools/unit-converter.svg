@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Unit Converter">
+  <defs>
+    <linearGradient id="g-unit-converter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="g-unit-converter-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g-unit-converter)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g-unit-converter-shine)"/>
+  <g color="#ffffff">
+    <path d="M36 50h56M36 78h56" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <path d="M50 38v24M78 66v24" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

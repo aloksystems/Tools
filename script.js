@@ -361,6 +361,9 @@ class ToolsApp {
     const targetUrl = project.demo || project.repo || "#";
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
+    const iconMarkup = project.logo
+      ? `<img class="tool-icon-img" src="${escapeHtml(project.logo)}" alt="" loading="lazy" decoding="async" width="42" height="42" />`
+      : glyph;
     const downloadLinks =
       Array.isArray(project.downloads) && project.downloads.length
         ? `<div class="tool-downloads">${project.downloads
@@ -375,7 +378,7 @@ class ToolsApp {
       <div class="tool-card">
         <a class="tool-card-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(project.name)}">
           <div class="tool-card-top">
-            <span class="tool-icon" style="background:${color}" aria-hidden="true">${glyph}</span>
+            <span class="tool-icon${project.logo ? " has-logo" : ""}" style="background:${color}" aria-hidden="true">${iconMarkup}</span>
             <span class="tool-cat">${escapeHtml(project.category)}</span>
           </div>
           <h3 class="tool-title">${escapeHtml(project.name)}</h3>

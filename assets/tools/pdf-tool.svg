@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="PDF Tool">
+  <defs>
+    <linearGradient id="g-pdf-tool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="g-pdf-tool-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#g-pdf-tool)"/>
+  <rect width="128" height="128" rx="30" fill="url(#g-pdf-tool-shine)"/>
+  <g color="#ffffff">
+    <path d="M44 32h28l16 16v48a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6V38a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="7" stroke-linejoin="round" fill="none"/>
+    <path d="M72 32v16h16" stroke="currentColor" stroke-width="7" stroke-linejoin="round" fill="none"/>
+    <path d="M52 76h24M52 88h16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

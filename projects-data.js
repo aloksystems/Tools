@@ -1,6 +1,7 @@
 ﻿const projectsData = [
   {
     name: "Universal Converter",
+    logo: "assets/tools/universal-converter.svg",
     category: "Desktop App",
     description:
       "A privacy-first desktop converter that turns images, documents, audio, video and archives into other formats entirely offline — files never leave your PC. Built with Tauri and Rust for fast, native performance.",
@@ -15,6 +16,7 @@
   // Developer Tools
   {
     name: "tempmail",
+    logo: "assets/tools/tempmail.svg",
     category: "Developer Tools",
     description:
       "A secure and lightweight temporary email service that lets users generate disposable email addresses instantly for OTPs, testing, signups, and privacy protection. Fast, clean, and easy to use with real-time inbox support.",
@@ -26,6 +28,7 @@
   },
   {
     name: "PDF Tool",
+    logo: "assets/tools/pdf-tool.svg",
     category: "Developer Tools",
     description:
       "A comprehensive suite of browser-based PDF manipulation tools that allow you to convert, edit, protect, and optimize PDF documents. All processing happens locally in your browser — your files never leave your computer!",
@@ -38,6 +41,7 @@
   },
   {
     name: "QR Code Generator",
+    logo: "assets/tools/qr-code-generator.svg",
     category: "Developer Tools",
     description:
       "Generate QR codes instantly for URLs, text, WiFi networks, and vCards. Fully customizable with color, size options and PNG/SVG download.",
@@ -50,6 +54,7 @@
   // Productivity & Utilities
   {
     name: "FormForge",
+    logo: "assets/tools/formforge.svg",
     category: "Productivity",
     description:
       "A smart Google Forms and Sheets generator that turns structured JSON specifications into ready-to-use Google Forms and linked Google Spreadsheets. Simply paste your form requirements, preview and edit questions, and generate forms automatically with minimal manual effort.",
@@ -62,6 +67,7 @@
   },
   {
     name: "Assignment Writer",
+    logo: "assets/tools/assignment-writer.svg",
     category: "Productivity",
     description:
       "A paced writing assistant for handwritten assignments. Paste an assignment, choose how much text to see at once — word, phrase, or sentence — and follow a moving highlight as you write it out by hand at your own speed. Runs entirely in the browser with no uploads.",
@@ -73,6 +79,7 @@
   },
   {
     name: "PrintGrid",
+    logo: "assets/tools/printgrid.svg",
     category: "Productivity",
     description:
       "A smart PDF and image printing tool for fitting multiple pages onto fewer physical sheets with customizable N-up grid layouts, live print preview, page reordering, paper settings, automatic sheet calculation, and PDF export.",
@@ -92,6 +99,7 @@
   },
   {
     name: "Todo",
+    logo: "assets/tools/todo.svg",
     category: "Productivity",
     description:
       "A modern task management app designed for simplicity and focus, featuring secure authentication, task search, priority-based organization, completion tracking, filtering, and sorting.",
@@ -110,6 +118,7 @@
   },
   {
     name: "snapshare",
+    logo: "assets/tools/snapshare.svg",
     category: "Productivity",
     description:
       "Bundle photos and videos into a self-destructing share link with a password, an expiry timer and one-time view — everything stays in your browser.",
@@ -122,6 +131,7 @@
   },
   {
     name: "Age Calculator",
+    logo: "assets/tools/age-calculator.svg",
     category: "Productivity",
     description:
       "Calculate your exact age down to the second with a clean, instant interface. Supports multiple birth dates and provides years, months, and days breakdown.",
@@ -132,6 +142,7 @@
   },
   {
     name: "Form Builder",
+    logo: "assets/tools/form-builder.svg",
     category: "Productivity",
     description:
       "A privacy-first bulk document preparation tool for converting, resizing, and compressing photos, signatures, certificates, and PDFs for government and non-government forms. Process multiple files at once, customize requirements for each document, and download everything individually or as a ZIP — entirely in your browser.",
@@ -143,6 +154,7 @@
   },
   {
     name: "Unit Converter",
+    logo: "assets/tools/unit-converter.svg",
     category: "Productivity",
     description:
       "Convert between units of length, mass, temperature, and volume instantly. Accurate SI-based conversions with a clean interface.",
@@ -155,6 +167,7 @@
   // Games & Fun
   {
     name: "Number Counting",
+    logo: "assets/tools/number-counting.svg",
     category: "Media Tools",
     description:
       "An interactive number counting application for learning and practicing number skills with engaging visual feedback.",
@@ -167,6 +180,7 @@
   // Media Tools
   {
     name: "Image Pixel Resizer",
+    logo: "assets/tools/image-pixel-resizer.svg",
     category: "Media Tools",
     description:
       "A privacy-friendly, browser-based image resizing tool that lets users resize images to exact pixel dimensions while maintaining aspect ratio when needed. All processing happens locally in the browser without uploading images to any server.",
@@ -178,6 +192,7 @@
   },
   {
     name: "ID Photo Studio",
+    logo: "assets/tools/id-photo-studio.svg",
     category: "Media Tools",
     description:
       "A browser-based passport photo maker that allows users to create properly sized passport and ID photos, adjust dimensions, crop images, and generate printable photo sheets. All image processing happens locally in the browser without uploading photos to any server.",
@@ -189,6 +204,7 @@
   },
   {
     name: "Image Compressor",
+    logo: "assets/tools/image-compressor.svg",
     category: "Media Tools",
     description:
       "A modern, client-side image compression tool that allows users to compress images without uploading them to any server. All processing happens directly in the browser for maximum privacy and security.",
@@ -200,6 +216,7 @@
   },
   {
     name: "Image Converter",
+    logo: "assets/tools/image-converter.svg",
     category: "Media Tools",
     description:
       "A powerful, browser-based image conversion tool that allows users to convert images between multiple formats (PNG, JPG, WebP, AVIF) with customizable quality settings.",
@@ -210,6 +227,7 @@
   },
   {
     name: "Image to Text OCR",
+    logo: "assets/tools/image-to-text-ocr.svg",
     category: "Media Tools",
     description:
       "Convert images containing text into editable text using OCR technology powered by Tesseract.js. Supports drag-and-drop image uploading and a clean, modern UI.",
@@ -221,6 +239,7 @@
   },
   {
     name: "Image Editor",
+    logo: "assets/tools/image-editor.svg",
     category: "Media Tools",
     description:
       "Edit images with resize, rotate, crop, filters, and text overlays. Built with HTML, CSS, and JavaScript using the Canvas API and Cropper.js.",
@@ -231,6 +250,7 @@
   },
   {
     name: "YouTube Thumbnail Downloader",
+    logo: "assets/tools/youtube-thumbnail-downloader.svg",
     category: "Media Tools",
     description:
       "A powerful, client-side YouTube thumbnail downloader that allows users to extract and download thumbnails from any YouTube video in multiple resolutions without requiring any server-side processing.",
@@ -241,6 +261,7 @@
   },
   {
     name: "Background Remover",
+    logo: "assets/tools/background-remover.svg",
     category: "Media Tools",
     description:
       "A browser-based image background removal tool that instantly removes the background from any image with AI-powered precision. No uploads required — all processing happens locally.",
@@ -253,6 +274,7 @@
   // AI & Chatbots
   {
     name: "AI ChatBot",
+    logo: "assets/tools/ai-chatbot.svg",
     category: "AI & Chatbots",
     description:
       "A modern web application for chatting with various AI models using the OpenRouter.ai API. The app allows users to select from multiple AI models and maintains chat history for each model.",
@@ -265,6 +287,7 @@
   },
   {
     name: "Global Chat",
+    logo: "assets/tools/global-chat.svg",
     category: "AI & Chatbots",
     description:
       "Real-time chat with a global room and private rooms. Sign in, reply, react, edit, and delete messages, with presence and typing indicators.",
@@ -277,6 +300,7 @@
   // Finance & Business
   {
     name: "Dairy Management",
+    logo: "assets/tools/dairy-management.svg",
     category: "Finance & Business",
     description:
       "Calculate milk delivery accounts, track schedules, account for missed deliveries, and generate reports for specific date ranges.",
@@ -287,6 +311,7 @@
   },
   {
     name: "Work Hours",
+    logo: "assets/tools/work-hours.svg",
     category: "Finance & Business",
     description:
       "Track work hours, manage productivity, analyze work patterns, and monitor earnings with a clean, responsive interface.",
@@ -297,6 +322,7 @@
   },
   {
     name: "MyFinance",
+    logo: "assets/tools/myfinance.svg",
     category: "Finance & Business",
     description:
       "A private, local-first personal finance tracker for managing expenses, income, budgets, savings goals, debts, and loans. Your financial data stays on your device.",
@@ -309,6 +335,7 @@
   },
   {
     name: "Android Apps",
+    logo: "assets/tools/android-apps.svg",
     category: "Android Apps",
     description:
       "A catalogue of Android apps from ElseAI, with app details, release information, and APK downloads.",
@@ -321,6 +348,7 @@
   },
   {
     name: "Single Counter",
+    logo: "assets/tools/single-counter.svg",
     category: "Productivity",
     description:
       "A minimal, distraction-free counter with preset quick-add amounts, live count history, and persistent localStorage — great for tallying reps, stock, or any repeated count.",
@@ -331,6 +359,7 @@
   },
   {
     name: "SB Studio",
+    logo: "assets/tools/sb-studio.svg",
     category: "AI & Chatbots",
     description:
       "A professional, self-hosted YouTube SEO toolkit for the Smart Bihar Study channel — AI-generated titles, tags, hashtags, descriptions, video idea generation, and 28-day video performance analysis.",
@@ -343,6 +372,7 @@
   },
   {
     name: "Habit Tracker",
+    logo: "assets/tools/habit-tracker.svg",
     category: "Productivity",
     description:
       "A modern habit tracking app with streak tracking, stats, and charts to build and maintain daily routines. Built with Next.js and Firebase, with an Android app via Capacitor.",
