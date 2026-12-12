@@ -147,7 +147,7 @@
     description:
       "A privacy-first bulk document preparation tool for converting, resizing, and compressing photos, signatures, certificates, and PDFs for government and non-government forms. Process multiple files at once, customize requirements for each document, and download everything individually or as a ZIP — entirely in your browser.",
     tags: ["PDF", "Image", "Converter", "Compressor", "Documents"],
-    demo: "https://elseai.in/FormReady/",
+    demo: "https://elseai.in/formready/",
     icon: "F",
     iconColor: "#0D9488",
     pinned: true,
