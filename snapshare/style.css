@@ -532,6 +532,45 @@ input::placeholder { color: var(--muted); opacity: .8; }
 }
 [data-theme="dark"] .toast { background: #e2e8f0; color: #0f172a; }
 
+/* ---------- Custom dialogs ---------- */
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, .5);
+  backdrop-filter: blur(3px);
+  animation: dialog-fade .16s ease;
+}
+.dialog-card {
+  width: min(100%, 420px);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .28);
+  animation: dialog-pop .18s ease;
+}
+.dialog-title { margin: 0; font-size: 1.08rem; letter-spacing: -.02em; }
+.dialog-message { margin: 8px 0 0; color: var(--muted); font-size: .87rem; line-height: 1.5; }
+.dialog-input {
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: .82rem;
+}
+.dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 18px; }
+.dialog-actions .btn { margin-top: 0; width: auto; }
+@keyframes dialog-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .page-shell { width: min(100% - 32px, 760px); padding-top: 32px; }

@@ -39,9 +39,9 @@
   }
 
   function uploadToBlob(file) {
-    // POST the raw file bytes to the server, which uploads to Vercel Blob and
-    // returns the public URL. Content-Type carries the file's MIME type and
-    // the original filename is passed via the x-filename header.
+    // POST the raw file bytes to the server. The server stores them in Vercel
+    // Blob when a token is configured, otherwise it returns the bytes inline
+    // (base64) so the tool works without any extra setup.
     return fetch(API_BASE + '/api/blob-upload', {
       method: 'POST',
       headers: {
@@ -53,11 +53,17 @@
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
-        if (!res.ok || !data || !data.url) {
+        if (!res.ok || !data || (!data.url && !data.data)) {
           var msg = (data && data.error) || 'Could not start upload';
           throw new Error(msg + ' for ' + file.name);
         }
-        return { name: file.name, type: file.type, size: file.size, url: data.url };
+        return {
+          name: file.name,
+          type: file.type,
+          size: file.size,
+          url: data.url || undefined,
+          data: data.data || undefined
+        };
       });
     });
   }
@@ -79,6 +85,126 @@
     el.textContent = text;
     el.className = 'status-banner' + (kind ? ' ' + kind : '');
     el.hidden = false;
+  }
+
+  /* ---------- custom dialogs (no native confirm/prompt) ---------- */
+  function buildDialog(title, message, withInput, defaultValue) {
+    var overlay = document.createElement('div');
+    overlay.className = 'dialog-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+
+    var card = document.createElement('div');
+    card.className = 'dialog-card';
+
+    var h = document.createElement('h2');
+    h.className = 'dialog-title';
+    h.textContent = title;
+    card.appendChild(h);
+
+    if (message) {
+      var p = document.createElement('p');
+      p.className = 'dialog-message';
+      p.textContent = message;
+      card.appendChild(p);
+    }
+
+    var input = null;
+    if (withInput) {
+      input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'dialog-input';
+      input.value = defaultValue || '';
+      input.readOnly = true;
+      card.appendChild(input);
+    }
+
+    var actions = document.createElement('div');
+    actions.className = 'dialog-actions';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'btn btn-secondary';
+    cancel.textContent = 'Cancel';
+    var ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'btn btn-primary';
+    ok.textContent = withInput ? 'Copy' : 'Delete';
+    actions.appendChild(cancel);
+    actions.appendChild(ok);
+    card.appendChild(actions);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+
+    function close() {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(event) {
+      if (event.key === 'Escape') close();
+    }
+    document.addEventListener('keydown', onKey);
+    overlay.addEventListener('click', function (event) { if (event.target === overlay) close(); });
+    cancel.addEventListener('click', close);
+    ok.addEventListener('click', function () {
+      if (withInput && input) {
+        input.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        toast('Link copied');
+      }
+      close();
+    });
+    setTimeout(function () { (input || ok).focus(); if (input) input.select(); }, 30);
+    return { close: close };
+  }
+
+  function confirmDialog(message, onConfirm) {
+    var overlay = document.createElement('div');
+    overlay.className = 'dialog-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+
+    var card = document.createElement('div');
+    card.className = 'dialog-card';
+    var h = document.createElement('h2');
+    h.className = 'dialog-title';
+    h.textContent = 'Delete transfer?';
+    var p = document.createElement('p');
+    p.className = 'dialog-message';
+    p.textContent = message;
+    var actions = document.createElement('div');
+    actions.className = 'dialog-actions';
+    var cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'btn btn-secondary';
+    cancel.textContent = 'Cancel';
+    var ok = document.createElement('button');
+    ok.type = 'button';
+    ok.className = 'btn btn-danger-ghost';
+    ok.textContent = 'Delete';
+    actions.appendChild(cancel);
+    actions.appendChild(ok);
+    card.appendChild(h);
+    card.appendChild(p);
+    card.appendChild(actions);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+
+    function close() {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(event) {
+      if (event.key === 'Escape') close();
+    }
+    document.addEventListener('keydown', onKey);
+    overlay.addEventListener('click', function (event) { if (event.target === overlay) close(); });
+    cancel.addEventListener('click', close);
+    ok.addEventListener('click', function () { close(); onConfirm(); });
+    setTimeout(function () { cancel.focus(); }, 30);
+  }
+
+  function promptDialog(title, value) {
+    buildDialog(title, 'Select and copy the link below.', true, value);
   }
 
   function fmtBytes(bytes) {
@@ -286,14 +412,14 @@
     var password = $('passwordInput').value.trim();
     var minutes = expiryMinutes();
 
-    // 1. Upload every file to Vercel Blob.
+    // 1. Upload every file to the server.
     var uploads = state.files.map(function (f) { return uploadToBlob(f.blob); });
-    Promise.all(uploads).then(function (images) {
+    Promise.all(uploads).then(function (uploaded) {
       // 2. Create the transfer session on the server.
       return api('/api/upload', {
         method: 'POST',
         body: {
-          images: images,
+          files: uploaded,
           expiry: state.expiry,
           customExpiryMinutes: state.customMinutes,
           password: password || undefined,
@@ -309,7 +435,7 @@
           if (/Slug already in use/i.test(msg)) msg = 'That link name is already in use. Pick another.';
           throw new Error(msg);
         }
-        return { id: res.data.id, expiresAt: res.data.expiresAt, filesCount: images.length };
+        return { id: res.data.id, expiresAt: res.data.expiresAt, filesCount: uploaded.length };
       });
     }).then(function (info) {
       addHistory(info);
@@ -460,7 +586,7 @@
     $('shareExpired').hidden = true;
     $('shareContent').hidden = false;
 
-    $('assetCount').textContent = record.images.length + (record.images.length === 1 ? ' ASSET' : ' ASSETS');
+    $('assetCount').textContent = record.files.length + (record.files.length === 1 ? ' ASSET' : ' ASSETS');
     $('secPassword').textContent = record.password ? 'Protected' : 'None';
     $('secOneTime').textContent = record.oneTimeView ? 'On' : 'Off';
     $('secDownload').textContent = record.allowDownload ? 'Allowed' : 'Blocked';
@@ -487,7 +613,7 @@
     var record = state.current;
     var strip = $('thumbStrip');
     strip.innerHTML = '';
-    record.images.forEach(function (file, index) {
+    record.files.forEach(function (file, index) {
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'thumb-btn' + (index === 0 ? ' is-active' : '');
@@ -516,7 +642,7 @@
   function selectAsset(index) {
     var record = state.current;
     if (!record) return;
-    var file = record.images[index];
+    var file = record.files[index];
     if (!file) return;
     state.activeIndex = index;
 
@@ -565,7 +691,7 @@
   function downloadCurrent() {
     var record = state.current;
     if (!record || !record.allowDownload) return;
-    var file = record.images[state.activeIndex];
+    var file = record.files[state.activeIndex];
     if (!file) return;
     var a = document.createElement('a');
     a.href = imageUrl(file) + '?download=true';
@@ -579,16 +705,17 @@
   function deleteCurrent() {
     var record = state.current;
     if (!record) return;
-    if (!window.confirm('Delete this transfer now? The link will stop working.')) return;
-    api('/api/share/' + record.id + '/delete', { method: 'POST', body: {} }).then(function (res) {
-      if (res.ok) {
-        toast('Transfer deleted');
-        navigate('#/');
-      } else {
+    confirmDialog('Delete this transfer now? The link will stop working.', function () {
+      api('/api/share/' + record.id + '/delete', { method: 'POST', body: {} }).then(function (res) {
+        if (res.ok) {
+          toast('Transfer deleted');
+          navigate('#/');
+        } else {
+          showStatus('Could not delete the transfer.', 'error');
+        }
+      }).catch(function () {
         showStatus('Could not delete the transfer.', 'error');
-      }
-    }).catch(function () {
-      showStatus('Could not delete the transfer.', 'error');
+      });
     });
   }
 
@@ -598,9 +725,9 @@
     var url = shareLink(record.id);
     var done = function () { toast('Share link copied'); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copy this link', url); });
+      navigator.clipboard.writeText(url).then(done, function () { promptDialog('Copy this link', url); });
     } else {
-      window.prompt('Copy this link', url);
+      promptDialog('Copy this link', url);
     }
   }
 
