@@ -71,6 +71,43 @@ document.addEventListener('DOMContentLoaded', () => {
   let statusTimer = 0;
   let progressTimer = 0;
   const unavailableFormats = new Set();
+  const fallbackFormats = new Set();
+
+  // ---------------------------------------------------------------------------
+  // AVIF fallback encoder
+  // Chrome/Edge/Firefox cannot encode AVIF through canvas.toBlob(). When the
+  // native encoder is missing we lazily load @jsquash/avif (WASM) from a CDN so
+  // the option still works instead of being greyed out.
+  // ---------------------------------------------------------------------------
+  const AVIF_WASM_CDN = 'https://cdn.jsdelivr.net/npm/@jsquash/avif@2.1.1/+esm';
+  let avifEncoderPromise = null;
+
+  function loadAvifEncoder() {
+    if (!avifEncoderPromise) {
+      avifEncoderPromise = import(AVIF_WASM_CDN).catch((error) => {
+        avifEncoderPromise = null;
+        throw new Error(
+          'The AVIF encoder could not be downloaded. Check your connection and try again, or pick WebP instead.'
+        );
+      });
+    }
+    return avifEncoderPromise;
+  }
+
+  async function encodeAvifWithWasm(canvas, quality) {
+    const mod = await loadAvifEncoder();
+    const encode = mod.encode || (mod.default && mod.default.encode);
+    if (typeof encode !== 'function') {
+      throw new Error('The AVIF encoder did not load correctly. Pick WebP instead.');
+    }
+    const context = canvas.getContext('2d');
+    const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
+    const buffer = await encode(
+      { data: new Uint8ClampedArray(data), width, height },
+      { quality: Math.max(1, Math.min(100, Math.round(quality))), speed: 6 }
+    );
+    return new Blob([buffer], { type: 'image/avif' });
+  }
 
   function setStatus(message, type = 'info', autoHide = 4500) {
     window.clearTimeout(statusTimer);
@@ -179,10 +216,31 @@ document.addEventListener('DOMContentLoaded', () => {
         card.classList.toggle('is-unsupported', unsupported);
         if (unsupported) card.title = `${FORMATS[input.value].label} encoding is not available in this browser.`;
       }
+      const badge = formatOptions.querySelector(`[data-format-badge="${input.value}"]`);
+      if (badge) {
+        const isFallback = fallbackFormats.has(input.value);
+        badge.hidden = !isFallback;
+        badge.textContent = isFallback ? 'WASM' : '';
+        badge.dataset.tone = isFallback ? 'warn' : '';
+        badge.title = isFallback
+          ? 'Your browser cannot encode this natively, so a small WebAssembly encoder is used instead.'
+          : '';
+      }
     });
+
+    const notes = [];
     if (unavailableFormats.size) {
       const labels = Array.from(unavailableFormats).map((key) => FORMATS[key].label);
-      formatSupportNote.textContent = `${labels.join(' and ')} encoding is not available in this browser. PNG, JPG, and BMP still work.`;
+      notes.push(`${labels.join(' and ')} encoding is not available in this browser. PNG, JPG, and BMP still work.`);
+    }
+    if (fallbackFormats.size) {
+      const labels = Array.from(fallbackFormats).map((key) => FORMATS[key].label);
+      notes.push(
+        `${labels.join(' and ')} is encoded with a small WebAssembly encoder because this browser has no built-in support. The first conversion downloads it once.`
+      );
+    }
+    if (notes.length) {
+      formatSupportNote.textContent = notes.join(' ');
       formatSupportNote.hidden = false;
     } else {
       formatSupportNote.hidden = true;
@@ -435,7 +493,7 @@ document.addEventListener('DOMContentLoaded', () => {
       supportsEncoding('image/avif')
     ]);
     if (!webp) unavailableFormats.add('webp');
-    if (!avif) unavailableFormats.add('avif');
+    if (!avif) fallbackFormats.add('avif');
     syncFormatAvailability();
     if (unavailableFormats.has(getFormat())) {
       const pngInput = formatOptions.querySelector('input[value="png"]');
@@ -604,6 +662,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let blob;
     if (settings.format === 'bmp') {
       blob = canvasToBmp(canvas);
+    } else if (settings.format === 'avif' && fallbackFormats.has('avif')) {
+      blob = await encodeAvifWithWasm(canvas, settings.quality);
     } else {
       blob = await new Promise((resolve, reject) => {
         canvas.toBlob((output) => {
@@ -653,6 +713,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (unavailableFormats.has(format)) {
       setStatus(`${getFormatMeta(format).label} output is not supported in this browser. Choose another format.`, 'error', 0);
       return;
+    }
+    if (fallbackFormats.has(format)) {
+      setStatus(`Preparing the ${getFormatMeta(format).label} encoder — this happens once.`, 'info', 0);
     }
 
     const settings = {

@@ -287,6 +287,23 @@ img { max-width: 100%; }
 .format-card:has(input:disabled) { opacity: .55; cursor: not-allowed; }
 .format-card.is-unsupported { border-style: dashed; opacity: .55; cursor: not-allowed; }
 .format-card.is-unsupported:hover { border-color: var(--line); }
+.format-card { position: relative; }
+.format-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.format-badge[data-tone="warn"] { background: var(--warn-bg); color: var(--warn-text); }
 .format-support-note { margin: -6px 0 14px; color: var(--warn-text); }
 .settings-row { display: grid; gap: 14px; margin-bottom: 16px; }
 .quality-field { min-width: 0; }
