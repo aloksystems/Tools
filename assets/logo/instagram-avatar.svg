@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="ElseAI official avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <circle cx="150" cy="120" r="150" fill="#ffffff" opacity="0.10" filter="url(#soft)"/>
+  <circle cx="520" cy="540" r="170" fill="#0f766e" opacity="0.35" filter="url(#soft)"/>
+  <rect width="640" height="640" fill="url(#glow)"/>
+
+  <!-- Mark: three ascending bars + accent dot -->
+  <g transform="translate(320 300)">
+    <rect x="-118" y="-30" width="52" height="150" rx="26" fill="#ffffff" opacity="0.72"/>
+    <rect x="-34"  y="-78" width="52" height="198" rx="26" fill="#ffffff" opacity="0.88"/>
+    <rect x="50"   y="-126" width="52" height="246" rx="26" fill="#ffffff"/>
+    <circle cx="76" cy="-176" r="30" fill="#ffffff"/>
+  </g>
+
+  <text x="320" y="536" text-anchor="middle"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="76" font-weight="700" letter-spacing="6" fill="#ffffff">ElseAI</text>
+  <text x="320" y="586" text-anchor="middle"
+        font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+        font-size="30" font-weight="600" letter-spacing="10" fill="#ffffff" opacity="0.78">TOOLS</text>
+</svg>
