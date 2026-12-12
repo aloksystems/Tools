@@ -173,6 +173,14 @@
           '<p class="ec-footer-tagline">Free tools for a better, more productive web.</p>' +
         '</div>' +
         '<div class="ec-footer-right">' +
+          '<a class="ec-footer-social" href="https://www.instagram.com/elseaiofficial" target="_blank" rel="noopener noreferrer" aria-label="ElseAI on Instagram (@elseaiofficial)">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+              '<rect x="2" y="2" width="20" height="20" rx="5.5"></rect>' +
+              '<circle cx="12" cy="12" r="4.2"></circle>' +
+              '<circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle>' +
+            '</svg>' +
+            '<span>@elseaiofficial</span>' +
+          '</a>' +
           '<p class="ec-footer-copy">\u00A9 ' + new Date().getFullYear() + ' ElseAI Tools. All rights reserved.</p>' +
         '</div>' +
       '</div>';
