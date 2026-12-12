@@ -1,11 +1,20 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8fafc">
-  <meta name="description" content="A simple, private number counter with a timestamped activity history.">
+  <meta name="description" content="A simple, private number counter with a timestamped activity history. Free, no sign-up, and everything stays on your device.">
   <title>Number Counter | ElseAI Tools</title>
+  <link rel="canonical" href="https://elseai.in/count/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Number Counter | ElseAI Tools">
+  <meta property="og:description" content="A simple, private number counter with a timestamped activity history.">
+  <meta property="og:url" content="https://elseai.in/count/">
+  <meta property="og:image" content="https://elseai.in/assets/logo/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
   <script>
     try {
       var saved = localStorage.getItem("tools-theme");
@@ -14,61 +23,108 @@
       document.documentElement.setAttribute("data-theme", theme);
     } catch (e) {}
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../site-chrome.css">
   <script src="../site-chrome.js" defer></script>
 </head>
 <body>
-  <div class="app">
-    <main id="main">
-      <section class="intro" aria-labelledby="pageTitle">
-        <span class="eyebrow"><span class="eyebrow-dot"></span> FREE TOOL <span class="eyebrow-divider">·</span> NO SIGN UP</span>
-        <h1 id="pageTitle">Number <span>Counter</span></h1>
-        <p class="sub">A little tally, all kept neatly in one place.</p>
-      </section>
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="hero-pill">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+        </svg>
+        Free&nbsp;<span class="hero-pill-sep">·</span>&nbsp;No Sign Up&nbsp;<span class="hero-pill-sep">·</span>&nbsp;Privacy First
+      </p>
+      <h1 class="hero-title" id="pageTitle">Number <span class="hero-title-accent">Counter</span></h1>
+      <p class="hero-subtitle">A little tally, all kept neatly in one place. Tap to count, and every change is logged with its time.</p>
+    </section>
 
-      <section class="counter-card" id="counterCard" aria-label="Counter controls">
-        <div class="counter-top">
-          <span class="counter-label">CURRENT COUNT</span>
-          <span class="save-status"><span aria-hidden="true"></span> Saved on this device</span>
-        </div>
-        <div class="count-value" id="countValue" aria-live="polite" aria-atomic="true">0</div>
-        <div class="ctrl-row">
-          <button class="ctrl minus" id="minusBtn" type="button" aria-label="Decrease count" disabled>
-            <span class="ctrl-symbol" aria-hidden="true">−</span>
-            <span class="ctrl-label">Decrease</span>
-          </button>
-          <button class="ctrl plus" id="plusBtn" type="button" aria-label="Increase count">
-            <span class="ctrl-symbol" aria-hidden="true">+</span>
-            <span class="ctrl-label">Increase</span>
-          </button>
-        </div>
-        <p class="shortcut-hint">Quick keys <kbd>+</kbd> <kbd>−</kbd> <span>or use ↑ ↓</span></p>
-      </section>
-
-      <section class="history-wrap" aria-labelledby="historyTitle">
-        <div class="history-head">
-          <div>
-            <h2 id="historyTitle">Activity history</h2>
-            <p class="history-caption">Every change, with its time</p>
+    <div class="workspace">
+      <div class="main-column">
+        <section class="panel counter-panel" id="counterCard" aria-label="Counter controls">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2>Current count</h2>
+              <p>Use the buttons or your keyboard to change the tally.</p>
+            </div>
           </div>
-          <span class="empty" id="historyEmpty">No activity yet</span>
-        </div>
-        <ul class="history-list" id="historyList"></ul>
-      </section>
 
-      <div class="actions">
-        <button class="btn clear" id="clearHistory" type="button" disabled>
-          <span aria-hidden="true">↺</span> Clear history
-        </button>
-        <button class="btn danger" id="resetAll" type="button" disabled>
-          <span aria-hidden="true">⟲</span> Reset counter
-        </button>
+          <div class="count-display">
+            <div class="count-value" id="countValue" aria-live="polite" aria-atomic="true">0</div>
+            <span class="save-status"><span aria-hidden="true"></span> Saved on this device</span>
+          </div>
+
+          <div class="ctrl-row">
+            <button class="ctrl minus" id="minusBtn" type="button" aria-label="Decrease count" disabled>
+              <span class="ctrl-symbol" aria-hidden="true">−</span>
+              <span class="ctrl-label">Decrease</span>
+            </button>
+            <button class="ctrl plus" id="plusBtn" type="button" aria-label="Increase count">
+              <span class="ctrl-symbol" aria-hidden="true">+</span>
+              <span class="ctrl-label">Increase</span>
+            </button>
+          </div>
+
+          <p class="shortcut-hint">Quick keys <kbd>+</kbd> <kbd>−</kbd> <span>or use ↑ ↓</span></p>
+        </section>
+
+        <section class="panel history-panel" aria-labelledby="historyTitle">
+          <div class="panel-heading">
+            <span class="step-number">02</span>
+            <div>
+              <h2 id="historyTitle">Activity history</h2>
+              <p>Every change, with its time.</p>
+            </div>
+            <span class="empty-pill" id="historyEmpty">No activity yet</span>
+          </div>
+          <ul class="history-list" id="historyList"></ul>
+        </section>
+
+        <div class="actions">
+          <button class="btn btn-secondary" id="clearHistory" type="button" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+            Clear history
+          </button>
+          <button class="btn btn-danger-ghost" id="resetAll" type="button" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v6h6"></path><path d="M3 13a9 9 0 1 0 3-7.7L3 8"></path></svg>
+            Reset counter
+          </button>
+        </div>
       </div>
 
-      <p class="hint"><span aria-hidden="true">🔒</span> Your count and history stay private on this device.</p>
-    </main>
-  </div>
+      <aside class="side-column">
+        <section class="summary-panel" aria-labelledby="summaryTitle">
+          <div class="summary-heading">
+            <p class="eyebrow">AT A GLANCE</p>
+            <h2 id="summaryTitle">Your tally</h2>
+            <p class="summary-period">Everything is stored locally in this browser.</p>
+          </div>
+          <dl class="meta-grid">
+            <div><dt>Count</dt><dd id="summaryCount">0</dd></div>
+            <div><dt>Changes</dt><dd id="summaryChanges">0</dd></div>
+            <div><dt>Last change</dt><dd id="summaryLast">—</dd></div>
+          </dl>
+        </section>
+
+        <section class="summary-panel" aria-labelledby="howTitle">
+          <div class="summary-heading">
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h2 id="howTitle">Private by default</h2>
+          </div>
+          <ul class="how-list">
+            <li><span>1</span>Tap increase or decrease — the count updates instantly.</li>
+            <li><span>2</span>Every change is logged with a timestamp.</li>
+            <li><span>3</span>Your count and history stay in this browser only.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
 
   <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">

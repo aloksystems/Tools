@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   "use strict";
 
   const STORAGE_KEY = "single-counter-timestamp-v1";
@@ -11,6 +11,9 @@
   const historyEmpty = document.getElementById("historyEmpty");
   const clearBtn     = document.getElementById("clearHistory");
   const resetBtn     = document.getElementById("resetAll");
+  const summaryCount = document.getElementById("summaryCount");
+  const summaryChanges = document.getElementById("summaryChanges");
+  const summaryLast  = document.getElementById("summaryLast");
 
   /* Modal elements */
   const modalOverlay = document.getElementById("modalOverlay");
@@ -142,7 +145,7 @@
 
     const f = document.createElement("span");
     f.className = "float " + type;
-    f.textContent = type === "plus" ? "+1" : "−1";
+    f.textContent = type === "plus" ? "+1" : "-1";
     counterCard.appendChild(f);
     setTimeout(() => f.remove(), 700);
   }
@@ -152,7 +155,7 @@
     const d = new Date(iso);
     const date = d.toLocaleDateString("en-IN", { day:"2-digit", month:"short", year:"numeric" });
     const time = d.toLocaleTimeString("en-IN", { hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true });
-    return date + " • " + time;
+    return date + " - " + time;
   }
 
   /* ---------------- Render ---------------- */
@@ -176,7 +179,7 @@
 
         const tag = document.createElement("span");
         tag.className = "tag " + item.type;
-        tag.textContent = item.type === "plus" ? "+" : "−";
+        tag.textContent = item.type === "plus" ? "+" : "-";
 
         const info = document.createElement("div");
         info.className = "item-info";
@@ -199,6 +202,12 @@
 
     clearBtn.disabled = state.history.length === 0;
     resetBtn.disabled = state.count === 0 && state.history.length === 0;
+
+    summaryCount.textContent = state.count;
+    summaryChanges.textContent = state.history.length;
+    summaryLast.textContent = state.history.length
+      ? formatTime(state.history[state.history.length - 1].time)
+      : "—";
   }
 
   /* ---------------- Events ---------------- */
