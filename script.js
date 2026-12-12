@@ -158,14 +158,24 @@ class ToolsApp {
 
     // Search
     if (this.navSearch) {
+      const kbd = this.searchContainer
+        ? this.searchContainer.querySelector(".kbd")
+        : null;
+      const syncKbd = () => {
+        if (kbd) kbd.classList.toggle("is-hidden", this.navSearch.value.length > 0);
+      };
       this.navSearch.addEventListener("input", (e) => {
         const hadQuery = Boolean(this.search);
         this.search = e.target.value;
+        syncKbd();
         this.applyFilters();
         if (!hadQuery && this.search) {
           this.scrollToResults();
         }
       });
+      this.navSearch.addEventListener("change", syncKbd);
+      this.navSearch.addEventListener("search", syncKbd);
+      syncKbd();
     }
 
     // Mobile search toggle

@@ -9,6 +9,8 @@ import {
   KeyRound,
   ShieldCheck,
   AlertTriangle,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 import { useCredentials } from "@/hooks/useCredentials";
 import type { Credential, CredentialFormData, CredentialInsert } from "@/types/credential";
@@ -277,6 +279,8 @@ export default function Vault() {
   const [items, setItems] = useState<(Credential & { password: string })[]>([]);
   const [master, setMaster] = useState("");
   const [confirmMaster, setConfirmMaster] = useState("");
+  const [showMaster, setShowMaster] = useState(false);
+  const [showConfirmMaster, setShowConfirmMaster] = useState(false);
   const [screenError, setScreenError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -446,22 +450,44 @@ export default function Vault() {
               </p>
             </div>
             <form onSubmit={isSetup ? handleSetup : handleUnlock} className="w-full space-y-3">
-              <input
-                type="password"
-                value={master}
-                onChange={(e) => setMaster(e.target.value)}
-                placeholder="Master password"
-                className="w-full px-3 py-2 border border-(--border) rounded-lg text-sm bg-(--surface-2) focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
-                autoFocus
-              />
-              {isSetup && (
+              <div className="relative">
                 <input
-                  type="password"
-                  value={confirmMaster}
-                  onChange={(e) => setConfirmMaster(e.target.value)}
-                  placeholder="Confirm master password"
-                  className="w-full px-3 py-2 border border-(--border) rounded-lg text-sm bg-(--surface-2) focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
+                  type={showMaster ? "text" : "password"}
+                  value={master}
+                  onChange={(e) => setMaster(e.target.value)}
+                  placeholder="Master password"
+                  className="w-full px-3 py-2 pr-10 border border-(--border) rounded-lg text-sm bg-(--surface-2) focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
+                  autoFocus
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowMaster((v) => !v)}
+                  className="absolute inset-y-0 right-0 px-3 text-(--text-3) hover:text-(--text) flex items-center"
+                  aria-label={showMaster ? "Hide password" : "Show password"}
+                  aria-pressed={showMaster}
+                >
+                  {showMaster ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+              {isSetup && (
+                <div className="relative">
+                  <input
+                    type={showConfirmMaster ? "text" : "password"}
+                    value={confirmMaster}
+                    onChange={(e) => setConfirmMaster(e.target.value)}
+                    placeholder="Confirm master password"
+                    className="w-full px-3 py-2 pr-10 border border-(--border) rounded-lg text-sm bg-(--surface-2) focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmMaster((v) => !v)}
+                    className="absolute inset-y-0 right-0 px-3 text-(--text-3) hover:text-(--text) flex items-center"
+                    aria-label={showConfirmMaster ? "Hide password" : "Show password"}
+                    aria-pressed={showConfirmMaster}
+                  >
+                    {showConfirmMaster ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
               )}
               {screenError && (
                 <p className="text-xs text-(--danger)">{screenError}</p>

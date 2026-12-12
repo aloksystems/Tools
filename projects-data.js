@@ -102,7 +102,7 @@
       "Productivity",
       "Task Management",
     ],
-    demo: "https://todo-psi-six-74.vercel.app/",
+    demo: "https://tools-izjo.vercel.app/inbox",
     icon: "✓",
     iconColor: "#10B981",
     pinned: true,

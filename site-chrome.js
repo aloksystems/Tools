@@ -233,6 +233,19 @@
       });
     }
 
+    // Hide the Ctrl+K hint as soon as the user starts typing so it never
+    // overlaps the native search clear (x) button.
+    var kbd = header.querySelector(".ec-kbd");
+    if (input && kbd) {
+      var syncKbd = function () {
+        kbd.classList.toggle("is-hidden", input.value.length > 0);
+      };
+      input.addEventListener("input", syncKbd);
+      input.addEventListener("change", syncKbd);
+      input.addEventListener("search", syncKbd);
+      syncKbd();
+    }
+
     // Ctrl/Cmd + K focuses the search box.
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {

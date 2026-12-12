@@ -353,6 +353,12 @@ select {
   border-radius: 6px;
   white-space: nowrap;
   pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.kbd.is-hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .icon-btn {

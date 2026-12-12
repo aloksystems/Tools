@@ -228,6 +228,12 @@
   border-radius: 6px;
   white-space: nowrap;
   pointer-events: none;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.ec-kbd.is-hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* A tool's own live-filter search (e.g. pdf-tools) adopted into the header. */
