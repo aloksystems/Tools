@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="ElseAI Tools — Free Online Tools">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="ogMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <radialGradient id="ogGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <circle cx="980" cy="120" r="420" fill="url(#ogGlow)"/>
+
+  <g transform="translate(96, 150)">
+    <rect width="120" height="120" rx="30" fill="url(#ogMark)"/>
+    <g fill="#ffffff">
+      <rect x="32" y="32" width="56" height="14" rx="7"/>
+      <rect x="32" y="53" width="40" height="14" rx="7"/>
+      <rect x="32" y="74" width="56" height="14" rx="7"/>
+    </g>
+    <circle cx="86" cy="60" r="9" fill="#ffffff"/>
+  </g>
+
+  <text x="96" y="360" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+        font-size="76" font-weight="800" fill="#ffffff" letter-spacing="-2">ElseAI Tools</text>
+  <text x="96" y="424" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+        font-size="34" font-weight="500" fill="#5eead4">Small Tools. Big Productivity.</text>
+  <text x="96" y="500" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+        font-size="26" font-weight="400" fill="#94a3b8">30+ free, privacy-first tools that run entirely in your browser.</text>
+
+  <g transform="translate(96, 540)">
+    <rect width="150" height="44" rx="22" fill="#14b8a6" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.5"/>
+    <text x="75" y="29" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, sans-serif"
+          font-size="18" font-weight="600" fill="#5eead4">elseai.in</text>
+  </g>
+</svg>

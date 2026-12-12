@@ -119,7 +119,16 @@
     header.innerHTML =
       '<div class="ec-container ec-header-inner">' +
         '<a class="ec-brand" href="' + MAIN_SITE + '" aria-label="ElseAI Tools — home">' +
-          '<span class="ec-brand-mark" aria-hidden="true">A</span>' +
+          '<span class="ec-brand-mark" aria-hidden="true">' +
+          '<svg viewBox="0 0 64 64" width="100%" height="100%" focusable="false">' +
+            '<g fill="currentColor">' +
+              '<rect x="17" y="17" width="30" height="7" rx="3.5"></rect>' +
+              '<rect x="17" y="28.5" width="21" height="7" rx="3.5"></rect>' +
+              '<rect x="17" y="40" width="30" height="7" rx="3.5"></rect>' +
+            '</g>' +
+            '<circle cx="45.5" cy="32" r="4.5" fill="currentColor"></circle>' +
+          '</svg>' +
+        '</span>' +
           '<span class="ec-brand-text">' +
             '<span class="ec-brand--top">ElseAI</span>' +
             '<span class="ec-brand--bottom">Tools</span>' +

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="ElseAI Tools">
+  <defs>
+    <linearGradient id="lockGradD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="lockShineD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g>
+    <rect width="64" height="64" rx="16" fill="url(#lockGradD)"/>
+    <rect width="64" height="64" rx="16" fill="url(#lockShineD)"/>
+    <g fill="#ffffff">
+      <rect x="17" y="17" width="30" height="7" rx="3.5"/>
+      <rect x="17" y="28.5" width="21" height="7" rx="3.5"/>
+      <rect x="17" y="40" width="30" height="7" rx="3.5"/>
+    </g>
+    <circle cx="45.5" cy="32" r="4.5" fill="#ffffff" opacity="0.95"/>
+  </g>
+
+  <text x="80" y="30" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+        font-size="24" font-weight="800" fill="#e2e8f0" letter-spacing="-0.5">ElseAI</text>
+  <text x="80" y="50" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+        font-size="15" font-weight="600" fill="#2dd4bf" letter-spacing="2.4">TOOLS</text>
+</svg>

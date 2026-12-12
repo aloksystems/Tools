@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ElseAI Tools">
+  <defs>
+    <linearGradient id="eaGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#14b8a6"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="eaShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#eaGrad)"/>
+  <rect width="64" height="64" rx="16" fill="url(#eaShine)"/>
+
+  <!-- Stylised "E" built from three tool bars -->
+  <g fill="#ffffff">
+    <rect x="17" y="17" width="30" height="7" rx="3.5"/>
+    <rect x="17" y="28.5" width="21" height="7" rx="3.5"/>
+    <rect x="17" y="40" width="30" height="7" rx="3.5"/>
+  </g>
+
+  <!-- Accent dot: the "AI" spark -->
+  <circle cx="45.5" cy="32" r="4.5" fill="#ffffff" opacity="0.95"/>
+</svg>

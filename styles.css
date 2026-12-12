@@ -218,12 +218,18 @@ select {
   border-radius: 12px;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 1.1rem;
+  padding: 9px;
   color: #fff;
   background: linear-gradient(135deg, var(--brand-deep), var(--brand));
   box-shadow: var(--shadow-brand);
   letter-spacing: 0;
+  flex-shrink: 0;
+}
+
+.brand-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand-text {
