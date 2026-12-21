@@ -1,4 +1,4 @@
-import { BackButton } from '@/components/layout/BackButton'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog-context'
 import { JobTable } from '@/components/conversion/JobTable'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -10,6 +10,7 @@ import { useState } from 'react'
 type Filter = 'all' | 'active' | 'finished'
 
 export function QueuePage() {
+  const confirm = useConfirmDialog()
   const jobs = useQueueStore((state) => state.jobs)
   const stats = useQueueStore((state) => state.stats)
   const loaded = useQueueStore((state) => state.loaded)
@@ -28,16 +29,19 @@ export function QueuePage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-4 p-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
           <h1 className="text-xl font-semibold tracking-tight">Queue</h1>
           <p className="text-sm text-muted-foreground">
             {stats.active} of {stats.limit} slots busy · {counts.queued} waiting ·{' '}
             {counts.completed} done · {counts.failed} failed · {counts.cancelled} cancelled
           </p>
         </div>
-        <Button size="sm" variant="outline" disabled={finished === 0} onClick={() => void clearFinished()}>
+        <Button size="sm" variant="outline" disabled={finished === 0} onClick={async () => {
+          if (await confirm('Remove completed, failed and cancelled jobs from the queue? Active jobs, saved files and history are kept.', {
+            title: 'Clear finished jobs?', confirmLabel: 'Clear finished', kind: 'info',
+          })) await clearFinished()
+        }}>
           <TimerReset className="size-3.5" />
-          Clear finished
+          Clear finished ({finished})
         </Button>
       </header>
 

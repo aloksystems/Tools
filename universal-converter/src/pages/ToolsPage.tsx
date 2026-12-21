@@ -1,4 +1,3 @@
-import { BackButton } from '@/components/layout/BackButton'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -70,7 +69,6 @@ export function ToolsPage() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-5 p-6">
       <header>
-        <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
         <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
           <Wrench className="size-5" />
           Advanced Tools

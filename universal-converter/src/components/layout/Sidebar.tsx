@@ -38,10 +38,10 @@ export function Sidebar() {
   const pending = useQueueStore((state) => state.stats.active + state.stats.queued)
 
   return (
-    <nav className="flex w-56 shrink-0 flex-col border-r border-border bg-sidebar px-3 py-4">
+    <nav className="flex w-56 shrink-0 flex-col overflow-y-auto border-r border-border bg-sidebar px-3 py-4">
       <div className="mb-5 px-2">
         <p className="text-sm font-semibold tracking-tight">Universal Converter</p>
-        <p className="text-xs text-muted-foreground">Offline · files never leave this PC</p>
+        <p className="text-xs text-muted-foreground">Local file processing</p>
       </div>
 
       <ul className="flex flex-col gap-0.5">

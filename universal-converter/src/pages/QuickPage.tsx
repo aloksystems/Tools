@@ -1,4 +1,3 @@
-import { BackButton } from '@/components/layout/BackButton'
 import { Dropzone } from '@/components/conversion/Dropzone'
 import { FileList } from '@/components/conversion/FileList'
 import { Button } from '@/components/ui/button'
@@ -158,7 +157,6 @@ export function QuickPage() {
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 p-6">
       <header>
-        <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
         <div className="flex items-start gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
             <Zap className="size-5" />
@@ -183,7 +181,7 @@ export function QuickPage() {
       {pdfFiles.length > 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">PDF · {pdfFiles.length} file(s)</CardTitle>
+            <CardTitle className="text-sm">PDF · {pdfFiles.length} file{pdfFiles.length === 1 ? '' : 's'}</CardTitle>
             <CardDescription>
               PDF work is page-level: merge, split, rotate, compress, passwords and rendering.
               Choose the operation in the PDF Studio.
@@ -206,8 +204,8 @@ export function QuickPage() {
 
       {otherFiles.length > 0 ? (
         <p className="rounded-xl border border-dashed border-border p-4 text-sm text-muted-foreground">
-          {otherFiles.length} file(s) have no conversion route on this machine — their contents
-          are not a format any installed engine can read.
+          No installed engine supports {otherFiles.length === 1 ? 'this file' : `${otherFiles.length} files`}.
+          Check Engine downloads for additional formats.
         </p>
       ) : null}
     </div>
@@ -296,7 +294,7 @@ function QuickGroup({ group }: { group: Group }) {
             </SelectContent>
           </Select>
           <Button size="sm" disabled={!selected || busy} onClick={submit}>
-            {busy ? 'Starting…' : `Convert ${group.files.length} file(s)`}
+            {busy ? 'Starting…' : `Convert ${group.files.length} file${group.files.length === 1 ? '' : 's'}`}
           </Button>
           <Button size="sm" variant="ghost" onClick={() => navigate(group.page)}>
             Options

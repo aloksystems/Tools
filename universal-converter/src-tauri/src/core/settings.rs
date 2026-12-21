@@ -59,7 +59,7 @@ pub struct AppSettings {
     /// Opt-in Windows toast when a job finishes while the window is in the background.
     pub native_notifications: bool,
     /// Explicit tool paths chosen in Settings → Engines, keyed by engine id
-    /// (`ffmpeg`, `ffprobe`, `tesseract`, `tessdata`, `libreoffice`, `7zip`,
+    /// (`imagemagick`, `ffmpeg`, `ffprobe`, `tesseract`, `tessdata`, `libreoffice`, `7zip`,
     /// `qpdf`, `pdfium`). They take precedence over bundled copies and PATH.
     pub engine_paths: BTreeMap<String, String>,
 }

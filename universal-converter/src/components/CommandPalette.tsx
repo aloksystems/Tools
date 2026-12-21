@@ -59,6 +59,7 @@ const PAGE_ITEMS: Array<{ to: string; label: string; icon: ComponentType<{ class
 ]
 
 const SHORTCUTS: Array<{ keys: string; action: string }> = [
+  { keys: 'Alt ←', action: 'Go back' },
   { keys: 'Ctrl K', action: 'Search pages, actions and recent files' },
   { keys: 'Ctrl O', action: 'Add files to Quick Convert' },
   { keys: 'Ctrl ,', action: 'Open Settings' },
@@ -129,6 +130,7 @@ export function CommandPalette() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (document.querySelector('dialog[open], [role="alertdialog"]')) return
       const mod = event.ctrlKey || event.metaKey
       if (mod && event.key.toLowerCase() === 'k') {
         event.preventDefault()

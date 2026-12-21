@@ -40,6 +40,13 @@ export function FileInfoTool() {
       <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
         <div>
           <CardTitle className="text-sm">File info & signature</CardTitle>
+        {(path || error) && (
+          <Button variant="ghost" size="sm" disabled={busy} onClick={() => {
+            setPath(null)
+            setInfo(null)
+            setError(null)
+          }}>Clear</Button>
+        )}
           <CardDescription>
             Real size, timestamps and the magic bytes the file actually starts with — compared with
             its declared extension.

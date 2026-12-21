@@ -1,3 +1,5 @@
+import { BackButton } from '@/components/layout/BackButton'
+import { EngineDownloads } from '@/components/EngineDownloads'
 import { CommandPalette } from '@/components/CommandPalette'
 import { ConfirmDialogProvider } from '@/components/ui/ConfirmDialog'
 import { FirstRunDialog } from '@/components/FirstRunDialog'
@@ -41,7 +43,7 @@ function App() {
     <HashRouter>
       <ConfirmDialogProvider>
         <a
-          href="#main-content"
+          href="#main-content" onClick={event => { event.preventDefault(); document.getElementById("main-content")?.focus() }}
           className="sr-only z-50 rounded-lg bg-card px-3 py-2 text-sm shadow-xl focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
@@ -49,6 +51,10 @@ function App() {
         <div className="flex h-screen overflow-hidden bg-background text-foreground">
           <Sidebar />
           <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 overflow-y-auto focus:outline-none">
+            <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-background/95 px-5 py-2 backdrop-blur">
+              <BackButton />
+              <div className="ml-auto"><EngineDownloads /></div>
+            </div>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/quick" element={<QuickPage />} />

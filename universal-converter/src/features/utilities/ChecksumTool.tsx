@@ -43,6 +43,14 @@ export function ChecksumTool() {
     <Card>
       <CardHeader>
         <CardTitle className="text-sm">Verify a checksum</CardTitle>
+        {(path || expected || error) && (
+          <Button variant="ghost" size="sm" disabled={busy} onClick={() => {
+            setPath(null)
+            setExpected('')
+            setCheck(null)
+            setError(null)
+          }}>Clear</Button>
+        )}
         <CardDescription>
           Paste a bare hash or a whole checksum file — GNU (<code>hash *file</code>) and BSD
           (<code>SHA256 (file) = hash</code>) lines are both understood. The algorithm is detected

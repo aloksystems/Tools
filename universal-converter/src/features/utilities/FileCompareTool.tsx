@@ -44,6 +44,14 @@ export function FileCompareTool() {
     <Card>
       <CardHeader>
         <CardTitle className="text-sm">Compare two files</CardTitle>
+        {(pathA || pathB || error) && (
+          <Button variant="ghost" size="sm" disabled={busy} onClick={() => {
+            setPathA(null)
+            setPathB(null)
+            setComparison(null)
+            setError(null)
+          }}>Clear</Button>
+        )}
         <CardDescription>
           Streams both files side by side and reports the first differing byte. Byte-identical
           copies of different names are recognised as equal.

@@ -1,4 +1,3 @@
-import { BackButton } from '@/components/layout/BackButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -200,7 +199,6 @@ export function AutomationPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-5 p-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
           <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
             <Bot className="size-5" />
             Automation Studio

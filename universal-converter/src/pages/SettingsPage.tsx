@@ -1,4 +1,3 @@
-import { BackButton } from '@/components/layout/BackButton'
 import { SelectField, SettingRow, SliderField, SwitchField } from '@/components/conversion-settings/controls'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -29,6 +28,7 @@ import {
 import { useEffect, useState } from 'react'
 
 const ENGINE_TOOLS: { key: string; label: string; hint: string; directory?: boolean }[] = [
+  { key: 'imagemagick', label: 'ImageMagick', hint: 'magick.exe' },
   { key: 'ffmpeg', label: 'FFmpeg', hint: 'ffmpeg.exe' },
   { key: 'ffprobe', label: 'FFprobe', hint: 'ffprobe.exe' },
   { key: 'tesseract', label: 'Tesseract', hint: 'tesseract.exe' },
@@ -50,7 +50,7 @@ const SUPPORT_URL = (() => {
   }
 })()
 
-const REPOSITORY_URL = 'https://github.com/aloksystems/universal-converter'
+const REPOSITORY_URL = 'https://github.com/aloksystems/Tools/tree/main/universal-converter'
 
 function buildSupportSummary(info: AppInfo | null, engines: EngineInfo[]): string {
   const lines = [
@@ -265,9 +265,8 @@ export function SettingsPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5 p-6">
       <header>
-        <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
         <h1 className="text-xl font-semibold tracking-tight">Settings</h1>
-        <p className="text-sm text-muted-foreground">Saved to the local database as you change it.</p>
+        <p className="text-sm text-muted-foreground">Preferences are saved on this device.</p>
       </header>
 
       {notice ? <p className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{notice}</p> : null}
@@ -456,8 +455,8 @@ export function SettingsPage() {
       <Card>
         <CardHeader className="flex-row items-center justify-between gap-3">
           <div>
-            <CardTitle className="text-sm">Engines</CardTitle>
-            <CardDescription>Each one is replaceable — the app calls them by argv, never through a shell.</CardDescription>
+            <CardTitle id="engines" className="scroll-mt-24 text-sm">Engines</CardTitle>
+            <CardDescription>Choose the locations of installed tools below, then rescan.</CardDescription>
           </div>
           <Button
             size="sm"
@@ -470,7 +469,7 @@ export function SettingsPage() {
             }}
           >
             <RefreshCw className={busy === 'scanning' ? 'size-3.5 animate-spin' : 'size-3.5'} />
-            Re-scan
+            Rescan
           </Button>
         </CardHeader>
         <CardContent>
@@ -492,7 +491,7 @@ export function SettingsPage() {
 
           <details className="mt-3 rounded-lg border border-border/70">
             <summary className="cursor-pointer px-3 py-2 text-xs font-medium">
-              Use a different copy of a tool (advanced)
+              Configure engine and language paths
             </summary>
             <div className="flex flex-col gap-2 border-t border-border/70 p-3">
               <p className="text-[11px] text-muted-foreground">
@@ -756,7 +755,7 @@ export function SettingsPage() {
               </span>
             )}
           </SettingRow>
-          <SettingRow label="GitHub repository" hint="source code and releases">
+          <SettingRow label="GitHub repository" hint="Universal Converter source on GitHub">
             <Button
               size="sm"
               variant="outline"
@@ -768,7 +767,7 @@ export function SettingsPage() {
               }}
             >
               <ExternalLink className="size-3.5" />
-              Open repository
+              View on GitHub
             </Button>
           </SettingRow>
           <SettingRow label="Cache" hint="derived preview data only">

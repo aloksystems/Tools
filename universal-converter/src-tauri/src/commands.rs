@@ -417,7 +417,8 @@ pub fn get_settings(state: State<'_, AppState>) -> AppSettings {
 /// engine locators use. Keeping the translation here means `sidecar` does not
 /// need to know about UI identifiers.
 fn user_engine_paths(settings: &AppSettings) -> HashMap<String, PathBuf> {
-    const KEYS: [(&str, &str); 8] = [
+    const KEYS: [(&str, &str); 9] = [
+        ("imagemagick", "UC_IMAGEMAGICK_PATH"),
         ("ffmpeg", "UC_FFMPEG_PATH"),
         ("ffprobe", "UC_FFPROBE_PATH"),
         ("tesseract", "UC_TESSERACT_PATH"),
