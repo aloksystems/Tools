@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta
+      name="description"
+      content="Free online image tools from ElseAI. Resize, convert, compress, edit, and work with images in one place."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ElseAI Tools" />
+    <meta property="og:title" content="Image Tools | ElseAI" />
+    <meta
+      property="og:description"
+      content="Resize, convert, compress, edit, and work with images using ElseAI's free online tools."
+    />
+    <meta property="og:url" content="https://elseai.in/image-tools/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Image Tools | ElseAI" />
+    <meta
+      name="twitter:description"
+      content="Resize, convert, compress, edit, and work with images using ElseAI's free online tools."
+    />
+    <link rel="canonical" href="https://elseai.in/image-tools/" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <title>Image Tools | ElseAI</title>
+
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var saved = localStorage.getItem("tools-theme");
+          theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+        } catch (error) {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="../site-chrome.css" />
+    <script src="../site-chrome.js" defer></script>
+    <script src="../projects-data.js" defer></script>
+    <script src="app.js?v=2" defer></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "ElseAI Image Tools",
+        "description": "Free online image tools for resizing, conversion, compression, editing, and more.",
+        "url": "https://elseai.in/image-tools/"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="image-skip-link" href="#main">Skip to image tools</a>
+    <main id="main">
+      <section class="image-hero" aria-labelledby="imageHeroTitle">
+        <div class="image-container image-hero-grid">
+          <div class="image-hero-copy">
+            <p class="image-eyebrow"><span></span> ELSEAI / IMAGE TOOLS</p>
+            <h1 id="imageHeroTitle">Good images.<br /><span>Less busywork.</span></h1>
+            <p class="image-hero-description">
+              Resize, convert, compress, edit, and get more from your images with
+              a focused set of free tools.
+            </p>
+            <div class="image-hero-actions">
+              <a class="image-button image-button-primary" href="#image-tools">
+                Find an image tool
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a class="image-button image-button-secondary" href="https://elseai.in/">
+                All ElseAI tools
+              </a>
+            </div>
+            <div class="image-hero-notes" aria-label="Tool highlights">
+              <span>No account needed</span>
+              <span>Works in your browser</span>
+            </div>
+          </div>
+
+          <div class="image-hero-art" aria-hidden="true">
+            <div class="image-art-label">A little room to create</div>
+            <div class="image-art-orbit image-art-orbit-one"></div>
+            <div class="image-art-orbit image-art-orbit-two"></div>
+            <div class="image-art-photo">
+              <img src="../assets/tools/image-editor.svg" alt="" />
+              <span>EDIT</span>
+            </div>
+            <div class="image-art-chip image-art-chip-resize">
+              <img src="../assets/tools/image-pixel-resizer.svg" alt="" />
+              <span>Resize</span>
+            </div>
+            <div class="image-art-chip image-art-chip-convert">
+              <img src="../assets/tools/image-converter.svg" alt="" />
+              <span>Convert</span>
+            </div>
+            <div class="image-art-chip image-art-chip-remove">
+              <img src="../assets/tools/background-remover.svg" alt="" />
+              <span>Remove</span>
+            </div>
+            <div class="image-art-spark image-art-spark-one"></div>
+            <div class="image-art-spark image-art-spark-two"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="image-tools-section" id="image-tools" aria-labelledby="imageToolsTitle">
+        <div class="image-container">
+          <div class="image-section-heading">
+            <div>
+              <p class="image-eyebrow">THE IMAGE TOOLBOX</p>
+              <h2 id="imageToolsTitle">What are you working on?</h2>
+              <p>Pick a task or search for the tool you need.</p>
+            </div>
+            <div class="image-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input
+                id="imageToolSearch"
+                type="search"
+                placeholder="Search image tools..."
+                autocomplete="off"
+                aria-label="Search image tools"
+              />
+              <button id="clearImageToolSearch" class="image-search-clear" type="button" aria-label="Clear image tool search" title="Clear search" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="image-filters" id="imageToolFilters" role="group" aria-label="Filter image tools"></div>
+          <p class="image-results" id="imageToolResults" aria-live="polite"></p>
+          <div class="image-tool-grid" id="imageToolGrid"></div>
+          <div class="image-empty-state" id="imageToolEmpty" hidden>
+            <h3>No matching image tools</h3>
+            <p>Try a different search or select another category.</p>
+            <button class="image-button image-button-secondary" id="clearImageSearch" type="button">Clear search</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="image-guide-section" aria-labelledby="imageGuideTitle">
+        <div class="image-container image-guide-grid">
+          <div>
+            <p class="image-eyebrow">MADE FOR THE SMALL TASKS</p>
+            <h2 id="imageGuideTitle">Get in, get it done, get back to creating.</h2>
+          </div>
+          <div class="image-guide-steps">
+            <article><span>01</span><div><h3>Choose a tool</h3><p>Search or filter the collection by the job you need to do.</p></div></article>
+            <article><span>02</span><div><h3>Make your edit</h3><p>Open the tool and follow its on-page steps to prepare your image.</p></div></article>
+            <article><span>03</span><div><h3>Save your result</h3><p>Each tool explains its own file handling and download options.</p></div></article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

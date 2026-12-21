@@ -108,6 +108,7 @@ class ToolsApp {
 
   cacheDom() {
     this.navSearch = document.getElementById("search-input");
+    this.searchClear = document.getElementById("search-clear");
     this.searchContainer = this.navSearch
       ? this.navSearch.closest(".nav-search")
       : null;
@@ -161,21 +162,30 @@ class ToolsApp {
       const kbd = this.searchContainer
         ? this.searchContainer.querySelector(".kbd")
         : null;
-      const syncKbd = () => {
-        if (kbd) kbd.classList.toggle("is-hidden", this.navSearch.value.length > 0);
+      const syncSearchControls = () => {
+        const hasQuery = this.navSearch.value.length > 0;
+        if (kbd) kbd.classList.toggle("is-hidden", hasQuery);
+        if (this.searchClear) this.searchClear.hidden = !hasQuery;
       };
       this.navSearch.addEventListener("input", (e) => {
         const hadQuery = Boolean(this.search);
         this.search = e.target.value;
-        syncKbd();
+        syncSearchControls();
         this.applyFilters();
         if (!hadQuery && this.search) {
           this.scrollToResults();
         }
       });
-      this.navSearch.addEventListener("change", syncKbd);
-      this.navSearch.addEventListener("search", syncKbd);
-      syncKbd();
+      this.navSearch.addEventListener("change", syncSearchControls);
+      this.navSearch.addEventListener("search", syncSearchControls);
+      if (this.searchClear) {
+        this.searchClear.addEventListener("click", () => {
+          this.navSearch.value = "";
+          this.navSearch.dispatchEvent(new Event("input", { bubbles: true }));
+          this.navSearch.focus();
+        });
+      }
+      syncSearchControls();
     }
 
     // Mobile search toggle
