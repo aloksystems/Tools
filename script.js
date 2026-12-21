@@ -76,7 +76,7 @@ class ToolsApp {
   constructor() {
     this.projects =
       typeof projectsData !== "undefined" && Array.isArray(projectsData)
-        ? projectsData
+        ? projectsData.filter((p) => p.site !== "image-tools")
         : [];
     this.filter = "all";
     this.search = "";
@@ -86,6 +86,7 @@ class ToolsApp {
   init() {
     this.cacheDom();
     this.buildCategoryPills();
+    this.buildQuickChips();
     this.bindEvents();
     this.setupTheme();
     this.setupHash();
@@ -114,7 +115,14 @@ class ToolsApp {
       : null;
     this.searchToggle = document.getElementById("search-toggle");
     this.pillsEl = document.getElementById("category-pills");
+    this.sidebarCatsEl = document.getElementById("sidebar-categories");
+    this.sidebar = document.getElementById("app-sidebar");
+    this.sidebarToggle = document.getElementById("sidebar-toggle");
+    this.sidebarBackdrop = document.getElementById("sidebar-backdrop");
     this.toolsGrid = document.getElementById("tools-grid");
+    this.categorySections = document.getElementById("category-sections");
+    this.toolsHeading = document.getElementById("tools-heading");
+    this.quickChips = document.getElementById("hero-quick-chips");
     this.noResults = document.getElementById("no-results");
     this.resultsCount = document.getElementById("results-count");
     this.toolsStatus = document.getElementById("tools-status");
@@ -147,6 +155,53 @@ class ToolsApp {
         </button>`;
       })
       .join("");
+
+    if (this.sidebarCatsEl) {
+      this.sidebarCatsEl.innerHTML = ordered
+        .map((cat) => {
+          const isAll = cat === "all";
+          const label = isAll ? "All Tools" : cat;
+          const icon = CATEGORY_ICONS[cat] || CATEGORY_ICONS["all"];
+          const count = isAll
+            ? this.projects.length
+            : this.projects.filter((p) => p.category === cat).length;
+          const active = this.filter === cat ? " is-active" : "";
+          return `<button class="sidebar-cat${active}" type="button" data-category="${escapeHtml(cat)}" aria-pressed="${this.filter === cat}">
+            ${icon}
+            <span>${label}</span>
+            <span class="sidebar-cat-count">${count}</span>
+          </button>`;
+        })
+        .join("");
+    }
+  }
+
+  buildQuickChips() {
+    if (!this.quickChips) return;
+    const preferred = [
+      "PDF Tool",
+      "Image Compressor",
+      "QR Code Generator",
+      "Age Calculator",
+      "Unit Converter",
+      "Image Converter",
+      "Image Editor",
+      "Background Remover",
+    ];
+    const byName = new Map(this.projects.map((p) => [p.name, p]));
+    const picks = preferred.map((n) => byName.get(n)).filter(Boolean);
+    const fallback = this.projects.filter((p) => !picks.includes(p)).slice(0, 8 - picks.length);
+    const chips = [...picks, ...fallback].slice(0, 8);
+
+    this.quickChips.innerHTML = chips
+      .map((p) => {
+        const url = p.demo || p.repo || "#";
+        return `<a class="quick-chip" href="${escapeHtml(url)}" target="_blank" rel="noopener">
+          <span class="quick-chip-dot" style="background:${escapeHtml(p.iconColor || colorFor(p.name))}"></span>
+          <span>${escapeHtml(p.name)}</span>
+        </a>`;
+      })
+      .join("");
   }
 
   bindEvents() {
@@ -156,6 +211,36 @@ class ToolsApp {
       if (!btn) return;
       this.setFilter(btn.dataset.category);
     });
+
+    if (this.sidebarCatsEl) {
+      this.sidebarCatsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".sidebar-cat");
+        if (!btn) return;
+        this.setFilter(btn.dataset.category);
+        this.closeSidebar();
+        const toolsSection = document.getElementById("tools");
+        if (toolsSection) {
+          toolsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    // Sidebar toggle (mobile)
+    if (this.sidebarToggle && this.sidebar) {
+      this.sidebarToggle.addEventListener("click", () => {
+        const open = this.sidebar.classList.toggle("is-open");
+        this.sidebarToggle.setAttribute("aria-expanded", open);
+        if (this.sidebarBackdrop) this.sidebarBackdrop.hidden = !open;
+      });
+    }
+    if (this.sidebarBackdrop) {
+      this.sidebarBackdrop.addEventListener("click", () => this.closeSidebar());
+    }
+    if (this.sidebar) {
+      this.sidebar.addEventListener("click", (e) => {
+        if (e.target.closest(".sidebar-link")) this.closeSidebar();
+      });
+    }
 
     // Search
     if (this.navSearch) {
@@ -250,17 +335,19 @@ class ToolsApp {
     // Theme toggle
     this.themeToggle.addEventListener("click", () => this.toggleTheme());
 
-    // Mobile menu
-    this.menuToggle.addEventListener("click", () => {
-      const open = this.nav.classList.toggle("is-open");
-      this.menuToggle.setAttribute("aria-expanded", open);
-    });
-    this.nav.addEventListener("click", (e) => {
-      if (e.target.closest(".nav-link")) {
-        this.nav.classList.remove("is-open");
-        this.menuToggle.setAttribute("aria-expanded", "false");
-      }
-    });
+    // Mobile menu (only present when the header owns navigation)
+    if (this.menuToggle && this.nav) {
+      this.menuToggle.addEventListener("click", () => {
+        const open = this.nav.classList.toggle("is-open");
+        this.menuToggle.setAttribute("aria-expanded", open);
+      });
+      this.nav.addEventListener("click", (e) => {
+        if (e.target.closest(".nav-link")) {
+          this.nav.classList.remove("is-open");
+          this.menuToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
   }
 
   /* ---------- Category bar: arrows + edge auto-slide ---------- */
@@ -335,6 +422,13 @@ class ToolsApp {
     setTimeout(update, 300);
   }
 
+  closeSidebar() {
+    if (!this.sidebar) return;
+    this.sidebar.classList.remove("is-open");
+    if (this.sidebarToggle) this.sidebarToggle.setAttribute("aria-expanded", "false");
+    if (this.sidebarBackdrop) this.sidebarBackdrop.hidden = true;
+  }
+
   setFilter(cat) {
     this.filter = cat;
     this.pillsEl.querySelectorAll(".category-pill").forEach((pill) => {
@@ -342,6 +436,13 @@ class ToolsApp {
       pill.classList.toggle("is-active", active);
       pill.setAttribute("aria-pressed", active);
     });
+    if (this.sidebarCatsEl) {
+      this.sidebarCatsEl.querySelectorAll(".sidebar-cat").forEach((btn) => {
+        const active = btn.dataset.category === cat;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active);
+      });
+    }
 
     // Preserve deep-linkable filter hash
     if (cat === "all") {
@@ -381,7 +482,13 @@ class ToolsApp {
 
   applyFilters() {
     const filtered = this.projects.filter((p) => this.matches(p));
-    this.renderTools(filtered);
+    const grouped = this.filter === "all" && !this.search;
+
+    if (grouped) {
+      this.renderGrouped(filtered);
+    } else {
+      this.renderTools(filtered);
+    }
 
     this.resultsCount.textContent = `${filtered.length} of ${this.projects.length} tools`;
     this.toolsStatus.textContent =
@@ -389,11 +496,46 @@ class ToolsApp {
         ? "Explore every tool in one place."
         : `Showing tools in ${this.filter}.`;
 
+    if (this.toolsHeading) {
+      this.toolsHeading.textContent =
+        this.filter === "all" ? "All Tools" : this.filter;
+    }
+
     this.noResults.hidden = filtered.length > 0;
   }
 
   renderTools(filtered) {
+    if (this.categorySections) this.categorySections.innerHTML = "";
+    this.toolsGrid.hidden = false;
     this.toolsGrid.innerHTML = filtered.map((p) => this.card(p)).join("");
+  }
+
+  renderGrouped(filtered) {
+    this.toolsGrid.innerHTML = "";
+    this.toolsGrid.hidden = true;
+    if (!this.categorySections) return;
+
+    const categories = new Set(filtered.map((p) => p.category));
+    const known = CATEGORY_ORDER.filter((c) => categories.has(c));
+    const extras = [...categories].filter((c) => !CATEGORY_ORDER.includes(c));
+    const ordered = [...known, ...extras];
+
+    this.categorySections.innerHTML = ordered
+      .map((cat) => {
+        const items = filtered.filter((p) => p.category === cat);
+        const icon = CATEGORY_ICONS[cat] || CATEGORY_ICONS["all"];
+        return `<section class="category-section" aria-labelledby="cat-${escapeHtml(slugify(cat))}">
+          <div class="category-section-head">
+            <h3 class="category-section-title" id="cat-${escapeHtml(slugify(cat))}">
+              <span class="category-section-icon" aria-hidden="true">${icon}</span>
+              ${escapeHtml(cat)}
+            </h3>
+            <span class="category-section-count">${items.length} ${items.length === 1 ? "tool" : "tools"}</span>
+          </div>
+          <div class="tools-grid">${items.map((p) => this.card(p)).join("")}</div>
+        </section>`;
+      })
+      .join("");
   }
 
   card(project) {
@@ -491,10 +633,14 @@ class ToolsApp {
       { id: "about", link: "about" },
     ];
     const navLinks = document.querySelectorAll(".nav-link");
+    const sidebarLinks = document.querySelectorAll(".sidebar-link[data-sidebar-nav]");
 
     const setActive = (name) => {
       navLinks.forEach((link) => {
         link.classList.toggle("is-active", link.dataset.nav === name);
+      });
+      sidebarLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.sidebarNav === name);
       });
     };
     setActive("home");
@@ -505,8 +651,17 @@ class ToolsApp {
       }
     });
 
+    // Clicking a nav link should immediately highlight that link and
+    // suppress scroll-spy until the smooth scroll settles, otherwise the
+    // indicator jumps to the wrong section while scrolling.
+    let clickLockUntil = 0;
     navLinks.forEach((link) => {
       link.addEventListener("click", () => {
+        const name = link.dataset.nav;
+        if (name) {
+          setActive(name);
+          clickLockUntil = Date.now() + 900;
+        }
         const targetId = link.getAttribute("href") || "";
         if (targetId === "#home") {
           window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -514,7 +669,37 @@ class ToolsApp {
       });
     });
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sidebarLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        const name = link.dataset.sidebarNav;
+        if (name) {
+          setActive(name);
+          clickLockUntil = Date.now() + 900;
+        }
+        if (link.getAttribute("href") === "#home") {
+          window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        }
+      });
+    });
+
+    const updateActive = () => {
+      if (Date.now() < clickLockUntil) return;
+      const y = window.scrollY;
+      const doc = document.documentElement;
+      const atBottom = window.innerHeight + y >= doc.scrollHeight - 2;
+      let current = "home";
+      if (atBottom) {
+        current = "about";
+      } else {
+        for (const s of sections) {
+          const el = document.getElementById(s.id);
+          if (el && el.getBoundingClientRect().top + window.scrollY - 120 <= y) {
+            current = s.link;
+          }
+        }
+      }
+      setActive(current);
+    };
 
     let ticking = false;
     window.addEventListener(
@@ -523,20 +708,14 @@ class ToolsApp {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => {
-          const y = window.scrollY;
-          let current = "home";
-          for (const s of sections) {
-            const el = document.getElementById(s.id);
-            if (el && el.getBoundingClientRect().top + window.scrollY - 120 <= y) {
-              current = s.link;
-            }
-          }
-          setActive(current);
+          updateActive();
           ticking = false;
         });
       },
       { passive: true },
     );
+    window.addEventListener("resize", updateActive, { passive: true });
+    updateActive();
   }
 
   /* ---------- Search inputs ---------- */

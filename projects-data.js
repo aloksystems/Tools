@@ -182,6 +182,7 @@
     name: "Image Pixel Resizer",
     logo: "assets/tools/image-pixel-resizer.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "A privacy-friendly, browser-based image resizing tool that lets users resize images to exact pixel dimensions while maintaining aspect ratio when needed. All processing happens locally in the browser without uploading images to any server.",
     tags: ["JavaScript", "Image Processing", "Resizer"],
@@ -194,6 +195,7 @@
     name: "ID Photo Studio",
     logo: "assets/tools/id-photo-studio.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "A browser-based passport photo maker that allows users to create properly sized passport and ID photos, adjust dimensions, crop images, and generate printable photo sheets. All image processing happens locally in the browser without uploading photos to any server.",
     tags: ["JavaScript", "Image Processing", "Passport Photo"],
@@ -206,6 +208,7 @@
     name: "Image Compressor",
     logo: "assets/tools/image-compressor.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "A modern, client-side image compression tool that allows users to compress images without uploading them to any server. All processing happens directly in the browser for maximum privacy and security.",
     tags: ["JavaScript", "Image Processing", "Compression"],
@@ -218,6 +221,7 @@
     name: "Image Converter",
     logo: "assets/tools/image-converter.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "A powerful, browser-based image conversion tool that allows users to convert images between multiple formats (PNG, JPG, WebP, AVIF) with customizable quality settings.",
     tags: ["JavaScript", "Image Processing", "Converter"],
@@ -229,6 +233,7 @@
     name: "Image to Text OCR",
     logo: "assets/tools/image-to-text-ocr.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "Convert images containing text into editable text using OCR technology powered by Tesseract.js. Supports drag-and-drop image uploading and a clean, modern UI.",
     tags: ["JavaScript", "OCR", "AI"],
@@ -241,6 +246,7 @@
     name: "Image Editor",
     logo: "assets/tools/image-editor.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "Edit images with resize, rotate, crop, filters, and text overlays. Built with HTML, CSS, and JavaScript using the Canvas API and Cropper.js.",
     tags: ["JavaScript", "Image Processing", "Editing"],
@@ -252,6 +258,7 @@
     name: "YouTube Thumbnail Downloader",
     logo: "assets/tools/youtube-thumbnail-downloader.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "A powerful, client-side YouTube thumbnail downloader that allows users to extract and download thumbnails from any YouTube video in multiple resolutions without requiring any server-side processing.",
     tags: ["JavaScript", "YouTube API", "Downloader"],
@@ -263,6 +270,7 @@
     name: "Background Remover",
     logo: "assets/tools/background-remover.svg",
     category: "Media Tools",
+    site: "image-tools",
     description:
       "A browser-based image background removal tool that instantly removes the background from any image with AI-powered precision. No uploads required — all processing happens locally.",
     tags: ["JavaScript", "Image Processing", "AI"],

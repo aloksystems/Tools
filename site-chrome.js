@@ -112,10 +112,22 @@
     });
   }
 
+  function isImageToolsSite() {
+    try {
+      var path = window.location.pathname || "/";
+      return /(^|\/)image-tools(\/|$)/i.test(path);
+    } catch (e) {
+      return false;
+    }
+  }
+
   function buildHeader() {
     var header = document.createElement("header");
     header.className = "ec-header";
     header.setAttribute("data-ec-header", "");
+    var onImageTools = isImageToolsSite();
+    var imageToolsHref = onImageTools ? "./" : MAIN_SITE + "image-tools/";
+    var imageToolsAttrs = onImageTools ? ' aria-current="page"' : "";
     header.innerHTML =
       '<div class="ec-container ec-header-inner">' +
         '<a class="ec-brand" href="' + MAIN_SITE + '" aria-label="ElseAI Tools — home">' +
@@ -139,6 +151,16 @@
           '<a class="ec-nav-link" href="' + MAIN_SITE + '#tools">All Tools</a>' +
           '<a class="ec-nav-link" href="' + MAIN_SITE + '#about">About</a>' +
         '</nav>' +
+        '<div class="ec-site-links" aria-label="ElseAI websites">' +
+          '<a class="ec-site-link" href="https://pdf-tools.elseai.in/" target="_blank" rel="noopener noreferrer">' +
+            '<svg class="ec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>' +
+            '<span>PDF Tools</span>' +
+          '</a>' +
+          '<a class="ec-site-link' + (onImageTools ? ' is-active' : '') + '" href="' + imageToolsHref + '"' + imageToolsAttrs + '>' +
+            '<svg class="ec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>' +
+            '<span>Image Tools</span>' +
+          '</a>' +
+        '</div>' +
         '<div class="ec-header-actions">' +
           '<div class="ec-search">' +
             '<svg class="ec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>' +
