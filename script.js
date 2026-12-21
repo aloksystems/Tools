@@ -191,9 +191,9 @@ class ToolsApp {
       });
     }
 
-    // Keyboard: Ctrl/Cmd + K, and forward slash
+    // Keyboard: Ctrl/Cmd + K, forward slash, and direct typing to search
     document.addEventListener("keydown", (e) => {
-      const input = this.visibleSearchInput();
+      let input = this.visibleSearchInput();
       const sticky = e.ctrlKey || e.metaKey;
 
       if (sticky && (e.key === "k" || e.key === "K")) {
@@ -205,6 +205,35 @@ class ToolsApp {
       if (e.key === "/" && document.activeElement === document.body) {
         e.preventDefault();
         if (input) input.focus();
+        return;
+      }
+
+      const target = e.target instanceof Element ? e.target : null;
+      const isInteractive = target
+        ? target.closest("input, textarea, select, button, a, [contenteditable='true']")
+        : false;
+      if (
+        e.key.length !== 1 ||
+        sticky ||
+        e.altKey ||
+        isInteractive
+      ) {
+        return;
+      }
+
+      if (!input && this.navSearch && this.searchContainer) {
+        this.searchContainer.classList.add("is-open");
+        if (this.searchToggle) {
+          this.searchToggle.setAttribute("aria-expanded", "true");
+        }
+        input = this.navSearch;
+      }
+
+      if (input) {
+        e.preventDefault();
+        input.focus();
+        input.value += e.key;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
       }
     });
 
@@ -359,10 +388,6 @@ class ToolsApp {
 
   card(project) {
     const targetUrl = project.demo || project.repo || "#";
-    const emailShareHref =
-      targetUrl === "#"
-        ? ""
-        : `mailto:?subject=${encodeURIComponent(`A tool you might like: ${project.name}`)}&body=${encodeURIComponent(`I thought you might find this useful: ${project.name}\n${targetUrl}`)}`;
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
     const iconMarkup = project.logo
@@ -389,13 +414,6 @@ class ToolsApp {
           <p class="tool-desc">${escapeHtml(project.description)}</p>
         </a>
         ${downloadLinks}
-        ${emailShareHref ? `<a class="tool-share" href="${escapeHtml(emailShareHref)}" aria-label="Share ${escapeHtml(project.name)} by email">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <path d="m3 7 9 6 9-6"></path>
-          </svg>
-          <span>Email this tool</span>
-        </a>` : ""}
       </div>
     `;
   }
