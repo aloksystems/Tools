@@ -166,6 +166,8 @@
             var card = document.createElement('a');
             card.className = 'tool-card' + (isPopular ? ' is-popular' : '');
             card.href = tool.href;
+            card.target = "_blank";
+            card.rel = "noopener";
             card.dataset.category = tool.category;
             card.dataset.toolId = tool.id;
             card.dataset.search = [tool.title, tool.description, getCategoryLabel(tool.category), (tool.keywords || []).join(' ')].join(' ').toLowerCase();
@@ -276,7 +278,7 @@
 
     function searchDropdownItem(tool) {
         var color = getCategoryColor(tool.category);
-        return '<a class="search-dropdown-item" href="' + tool.href + '" role="option">' +
+        return '<a target="_blank" rel="noopener" class="search-dropdown-item" href="' + tool.href + '" role="option">' +
             '<div class="search-dropdown-item-icon" style="background:' + color.raw + '">' +
                 toolIconSvg(tool.id, 16) +
             '</div>' +
@@ -302,7 +304,7 @@
         var grid = document.getElementById('toolsGrid');
         var emptyState = document.getElementById('emptyState');
         var dropdown = document.getElementById('searchDropdown');
-        var searchWrapper = document.getElementById('searchWrapper');
+        var searchWrapper = searchInput && searchInput.closest('.ec-search');
         var clearBtn = document.getElementById('clearSearch');
         var activeCategory = 'all';
         var registry = getRegistry();
@@ -423,19 +425,9 @@
         }
     }
 
-    /* ===== NAVBAR SCROLL ===== */
-    function initNavbar() {
-        var navbar = document.getElementById('navbar');
-        if (!navbar) return;
-        window.addEventListener('scroll', function () {
-            navbar.classList.toggle('scrolled', window.scrollY > 10);
-        }, { passive: true });
-    }
-
     /* ===== INIT ===== */
     function init() {
         initTheme();
-        initNavbar();
         renderCategories();
         renderTools();
         initFilters();

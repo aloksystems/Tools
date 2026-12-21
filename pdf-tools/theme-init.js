@@ -103,9 +103,9 @@
         var cut = location.pathname.indexOf('/pdf-tools/');
         // Path the web server will serve, i.e. everything from /pdf-tools/ onwards.
         var served = cut === -1 ? location.pathname : location.pathname.slice(cut);
-        var httpUrl = 'http://localhost:8000' + served + location.search;
+        var httpUrl = 'http://127.0.0.1:3000' + served + location.search;
         var root = cut === -1 ? '' : toNativePath(decodeURIComponent(location.pathname.slice(0, cut)));
-        var serveCmd = (root ? 'cd "' + root + '" && ' : '') + 'python -m http.server 8000';
+        var serveCmd = (root ? 'cd "' + root + '" && ' : '') + 'python -m http.server 3000 --bind 127.0.0.1';
         var canonical = document.querySelector('link[rel="canonical"]');
         var liveUrl = canonical && /^https?:/.test(canonical.href) ? canonical.href : '';
 
@@ -122,7 +122,7 @@
             '<div class="pw-filehelp__actions">' +
             '<a class="pw-filehelp__btn pw-filehelp__btn--primary" href="' + esc(httpUrl) + '">Open over http://</a>' +
             (liveUrl ? '<a class="pw-filehelp__btn" href="' + esc(liveUrl) + '" target="_blank" rel="noopener">Open hosted site</a>' : '') +
-            '<a class="pw-filehelp__btn" href="' + (cut === -1 ? './' : location.pathname.slice(0, cut + 11)) + '">Back to all tools</a>' +
+            '<a class="pw-filehelp__btn" href="' + (cut === -1 ? './' : location.pathname.slice(0, cut) + '/pdf-tools/index.html') + '">Back to all tools</a>' +
             '</div></div>';
 
         Array.prototype.forEach.call(panel.querySelectorAll('.pw-filehelp__copy'), function (button) {

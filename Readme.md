@@ -173,7 +173,7 @@ This project is open source and available under the [MIT License](LICENSE).
 **Alok Kumar** - Developer & Software Engineer
 
 - GitHub: [@aloksystems](https://github.com/aloksystems)
-- Email: helloalokmail@gmail.com
+- Email: elseaiofficial@gmail.com
 - LinkedIn: [@alok-kumar-a3201a432](https://www.linkedin.com/in/alok-kumar-a3201a432/)
 - Twitter: [@kumar_alok39268](https://x.com/kumar_alok39268)
 

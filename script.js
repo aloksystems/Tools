@@ -85,16 +85,15 @@ class ToolsApp {
 
   init() {
     this.cacheDom();
-    this.buildCategoryPills();
+    this.buildSidebar();
     this.buildQuickChips();
     this.bindEvents();
-    this.setupTheme();
+
     this.setupHash();
     this.setupQuerySearch();
-    this.setupCategoryScroll();
+
     this.applyFilters();
-    this.updateToolTotal();
-    this.setupNavScroll();
+
   }
 
   setupQuerySearch() {
@@ -109,12 +108,11 @@ class ToolsApp {
 
   cacheDom() {
     this.navSearch = document.getElementById("search-input");
-    this.searchClear = document.getElementById("search-clear");
+    this.searchToggle = document.querySelector(".ec-search-toggle");
     this.searchContainer = this.navSearch
-      ? this.navSearch.closest(".nav-search")
+      ? this.navSearch.closest(".ec-header")
       : null;
-    this.searchToggle = document.getElementById("search-toggle");
-    this.pillsEl = document.getElementById("category-pills");
+
     this.sidebarCatsEl = document.getElementById("sidebar-categories");
     this.sidebar = document.getElementById("app-sidebar");
     this.sidebarToggle = document.getElementById("sidebar-toggle");
@@ -125,36 +123,15 @@ class ToolsApp {
     this.quickChips = document.getElementById("hero-quick-chips");
     this.noResults = document.getElementById("no-results");
     this.resultsCount = document.getElementById("results-count");
-    this.toolsStatus = document.getElementById("tools-status");
-    this.toolsTotal = document.getElementById("tools-total");
-    this.themeToggle = document.getElementById("theme-toggle");
-    this.menuToggle = document.getElementById("menu-toggle");
-    this.nav = document.getElementById("site-nav");
+
     this.form = document.getElementById("feedback-form");
   }
 
-  buildCategoryPills() {
+  buildSidebar() {
     const categories = new Set(this.projects.map((p) => p.category));
     const known = CATEGORY_ORDER.filter((c) => categories.has(c));
     const extras = [...categories].filter((c) => !CATEGORY_ORDER.includes(c));
     const ordered = ["all", ...known, ...extras];
-
-    this.pillsEl.innerHTML = ordered
-      .map((cat) => {
-        const isAll = cat === "all";
-        const label = isAll ? "All" : cat;
-        const icon = CATEGORY_ICONS[cat] || CATEGORY_ICONS["all"];
-        const count = isAll
-          ? this.projects.length
-          : this.projects.filter((p) => p.category === cat).length;
-        const active = this.filter === cat ? " is-active" : "";
-        return `<button class="category-pill${active}" type="button" data-category="${escapeHtml(cat)}" aria-pressed="${this.filter === cat}">
-          ${icon}
-          <span>${label}</span>
-          <span class="category-pill-count">${count}</span>
-        </button>`;
-      })
-      .join("");
 
     if (this.sidebarCatsEl) {
       this.sidebarCatsEl.innerHTML = ordered
@@ -178,40 +155,23 @@ class ToolsApp {
 
   buildQuickChips() {
     if (!this.quickChips) return;
-    const preferred = [
-      "PDF Tool",
-      "Image Compressor",
-      "QR Code Generator",
-      "Age Calculator",
-      "Unit Converter",
-      "Image Converter",
-      "Image Editor",
-      "Background Remover",
+    const shortcuts = [
+      ["QR Code Generator", "Create a QR code"],
+      ["Unit Converter", "Convert units"],
+      ["Age Calculator", "Calculate age"],
+      ["tempmail", "Temporary email"],
     ];
-    const byName = new Map(this.projects.map((p) => [p.name, p]));
-    const picks = preferred.map((n) => byName.get(n)).filter(Boolean);
-    const fallback = this.projects.filter((p) => !picks.includes(p)).slice(0, 8 - picks.length);
-    const chips = [...picks, ...fallback].slice(0, 8);
-
-    this.quickChips.innerHTML = chips
-      .map((p) => {
-        const url = p.demo || p.repo || "#";
-        return `<a class="quick-chip" href="${escapeHtml(url)}" target="_blank" rel="noopener">
-          <span class="quick-chip-dot" style="background:${escapeHtml(p.iconColor || colorFor(p.name))}"></span>
-          <span>${escapeHtml(p.name)}</span>
-        </a>`;
-      })
-      .join("");
+    this.quickChips.innerHTML = shortcuts.map(([name, label]) => {
+      const tool = this.projects.find((item) => item.name === name);
+      if (!tool) return "";
+      return `<a class="shortcut" target="_blank" rel="noopener" href="${escapeHtml(tool.demo)}">
+        <img src="${escapeHtml(tool.logo)}" width="32" height="32" alt="">
+        <span>${label}</span>
+      </a>`;
+    }).join("");
   }
 
   bindEvents() {
-    // Category filter
-    this.pillsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".category-pill");
-      if (!btn) return;
-      this.setFilter(btn.dataset.category);
-    });
-
     if (this.sidebarCatsEl) {
       this.sidebarCatsEl.addEventListener("click", (e) => {
         const btn = e.target.closest(".sidebar-cat");
@@ -244,44 +204,12 @@ class ToolsApp {
 
     // Search
     if (this.navSearch) {
-      const kbd = this.searchContainer
-        ? this.searchContainer.querySelector(".kbd")
-        : null;
-      const syncSearchControls = () => {
-        const hasQuery = this.navSearch.value.length > 0;
-        if (kbd) kbd.classList.toggle("is-hidden", hasQuery);
-        if (this.searchClear) this.searchClear.hidden = !hasQuery;
-      };
       this.navSearch.addEventListener("input", (e) => {
         const hadQuery = Boolean(this.search);
         this.search = e.target.value;
-        syncSearchControls();
         this.applyFilters();
         if (!hadQuery && this.search) {
           this.scrollToResults();
-        }
-      });
-      this.navSearch.addEventListener("change", syncSearchControls);
-      this.navSearch.addEventListener("search", syncSearchControls);
-      if (this.searchClear) {
-        this.searchClear.addEventListener("click", () => {
-          this.navSearch.value = "";
-          this.navSearch.dispatchEvent(new Event("input", { bubbles: true }));
-          this.navSearch.focus();
-        });
-      }
-      syncSearchControls();
-    }
-
-    // Mobile search toggle
-    if (this.searchToggle && this.searchContainer) {
-      this.searchToggle.addEventListener("click", () => {
-        const open = this.searchContainer.classList.toggle("is-open");
-        this.searchToggle.setAttribute("aria-expanded", open);
-        if (open) {
-          this.navSearch.focus();
-        } else {
-          this.navSearch.blur();
         }
       });
     }
@@ -317,7 +245,7 @@ class ToolsApp {
       }
 
       if (!input && this.navSearch && this.searchContainer) {
-        this.searchContainer.classList.add("is-open");
+        this.searchContainer.classList.add("is-search-open");
         if (this.searchToggle) {
           this.searchToggle.setAttribute("aria-expanded", "true");
         }
@@ -332,94 +260,9 @@ class ToolsApp {
       }
     });
 
-    // Theme toggle
-    this.themeToggle.addEventListener("click", () => this.toggleTheme());
-
-    // Mobile menu (only present when the header owns navigation)
-    if (this.menuToggle && this.nav) {
-      this.menuToggle.addEventListener("click", () => {
-        const open = this.nav.classList.toggle("is-open");
-        this.menuToggle.setAttribute("aria-expanded", open);
-      });
-      this.nav.addEventListener("click", (e) => {
-        if (e.target.closest(".nav-link")) {
-          this.nav.classList.remove("is-open");
-          this.menuToggle.setAttribute("aria-expanded", "false");
-        }
-      });
-    }
-  }
-
-  /* ---------- Category bar: arrows + edge auto-slide ---------- */
-  setupCategoryScroll() {
-    const pills = this.pillsEl;
-    const prev = document.getElementById("cat-prev");
-    const next = document.getElementById("cat-next");
-    if (!pills) return;
-
-    const STEP = 240;
-
-    const update = () => {
-      if (!prev || !next) return;
-      const maxScroll = pills.scrollWidth - pills.clientWidth;
-      const overflow = maxScroll > 4;
-      prev.hidden = !overflow || pills.scrollLeft <= 2;
-      next.hidden = !overflow || pills.scrollLeft >= maxScroll - 2;
-    };
-
-    if (prev) {
-      prev.addEventListener("click", () =>
-        pills.scrollBy({ left: -STEP, behavior: "smooth" }),
-      );
-    }
-    if (next) {
-      next.addEventListener("click", () =>
-        pills.scrollBy({ left: STEP, behavior: "smooth" }),
-      );
-    }
-
-    pills.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-
-    // Slide the remaining categories in when the pointer nears an edge.
-    const EDGE = 70;
-    const SPEED = 7;
-    let dir = 0;
-    let rafId = null;
-
-    const tick = () => {
-      if (!dir) {
-        rafId = null;
-        return;
-      }
-      pills.scrollLeft += dir;
-      rafId = requestAnimationFrame(tick);
-    };
-
-    const stopAuto = () => {
-      dir = 0;
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    };
-
-    pills.addEventListener("mousemove", (e) => {
-      const rect = pills.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      if (x < EDGE) dir = -SPEED;
-      else if (x > rect.width - EDGE) dir = SPEED;
-      else dir = 0;
-
-      if (dir && rafId === null) rafId = requestAnimationFrame(tick);
-      if (!dir) stopAuto();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") this.closeSidebar();
     });
-
-    pills.addEventListener("mouseleave", stopAuto);
-
-    update();
-    window.addEventListener("load", update);
-    setTimeout(update, 300);
   }
 
   closeSidebar() {
@@ -431,11 +274,6 @@ class ToolsApp {
 
   setFilter(cat) {
     this.filter = cat;
-    this.pillsEl.querySelectorAll(".category-pill").forEach((pill) => {
-      const active = pill.dataset.category === cat;
-      pill.classList.toggle("is-active", active);
-      pill.setAttribute("aria-pressed", active);
-    });
     if (this.sidebarCatsEl) {
       this.sidebarCatsEl.querySelectorAll(".sidebar-cat").forEach((btn) => {
         const active = btn.dataset.category === cat;
@@ -490,11 +328,8 @@ class ToolsApp {
       this.renderTools(filtered);
     }
 
+    this.resultsCount.hidden = grouped;
     this.resultsCount.textContent = `${filtered.length} of ${this.projects.length} tools`;
-    this.toolsStatus.textContent =
-      this.filter === "all"
-        ? "Explore every tool in one place."
-        : `Showing tools in ${this.filter}.`;
 
     if (this.toolsHeading) {
       this.toolsHeading.textContent =
@@ -570,29 +405,6 @@ class ToolsApp {
     `;
   }
 
-  /* ---------- Theme ---------- */
-  setupTheme() {
-    const saved = localStorage.getItem("tools-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = saved === "dark" || (!saved && prefersDark) ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-    this.updateMetaTheme(theme);
-  }
-
-  toggleTheme() {
-    const current = document.documentElement.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("tools-theme", next);
-    this.updateMetaTheme(next);
-  }
-
-  updateMetaTheme(theme) {
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc");
-  }
-
-  /* ---------- Hash (deep links) ---------- */
   setupHash() {
     const hash = window.location.hash;
     if (!hash.startsWith("#filter=")) return;
@@ -606,7 +418,7 @@ class ToolsApp {
 
     let found = false;
 
-    for (const btn of this.pillsEl.querySelectorAll(".category-pill")) {
+    for (const btn of this.sidebarCatsEl.querySelectorAll(".sidebar-cat")) {
       const cat = btn.dataset.category;
       if (slugify(cat) === slug || cat === slug) {
         this.setFilter(cat);
@@ -625,100 +437,6 @@ class ToolsApp {
     }
   }
 
-  /* ---------- Nav scroll animation / highlighting ---------- */
-  setupNavScroll() {
-    const sections = [
-      { id: "home", link: "home" },
-      { id: "tools", link: "tools" },
-      { id: "about", link: "about" },
-    ];
-    const navLinks = document.querySelectorAll(".nav-link");
-    const sidebarLinks = document.querySelectorAll(".sidebar-link[data-sidebar-nav]");
-
-    const setActive = (name) => {
-      navLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.dataset.nav === name);
-      });
-      sidebarLinks.forEach((link) => {
-        link.classList.toggle("is-active", link.dataset.sidebarNav === name);
-      });
-    };
-    setActive("home");
-    navLinks.forEach((l) => {
-      if (!l.dataset.nav) {
-        const href = l.getAttribute("href") || "";
-        if (href.charAt(0) === "#") l.dataset.nav = href.slice(1);
-      }
-    });
-
-    // Clicking a nav link should immediately highlight that link and
-    // suppress scroll-spy until the smooth scroll settles, otherwise the
-    // indicator jumps to the wrong section while scrolling.
-    let clickLockUntil = 0;
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        const name = link.dataset.nav;
-        if (name) {
-          setActive(name);
-          clickLockUntil = Date.now() + 900;
-        }
-        const targetId = link.getAttribute("href") || "";
-        if (targetId === "#home") {
-          window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-        }
-      });
-    });
-
-    sidebarLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        const name = link.dataset.sidebarNav;
-        if (name) {
-          setActive(name);
-          clickLockUntil = Date.now() + 900;
-        }
-        if (link.getAttribute("href") === "#home") {
-          window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-        }
-      });
-    });
-
-    const updateActive = () => {
-      if (Date.now() < clickLockUntil) return;
-      const y = window.scrollY;
-      const doc = document.documentElement;
-      const atBottom = window.innerHeight + y >= doc.scrollHeight - 2;
-      let current = "home";
-      if (atBottom) {
-        current = "about";
-      } else {
-        for (const s of sections) {
-          const el = document.getElementById(s.id);
-          if (el && el.getBoundingClientRect().top + window.scrollY - 120 <= y) {
-            current = s.link;
-          }
-        }
-      }
-      setActive(current);
-    };
-
-    let ticking = false;
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          updateActive();
-          ticking = false;
-        });
-      },
-      { passive: true },
-    );
-    window.addEventListener("resize", updateActive, { passive: true });
-    updateActive();
-  }
-
-  /* ---------- Search inputs ---------- */
   visibleSearchInput() {
     if (this.navSearch && this.navSearch.offsetParent !== null) {
       return this.navSearch;
@@ -736,37 +454,15 @@ class ToolsApp {
     }
   }
 
-  /* ---------- Tool counter ---------- */
-  updateToolTotal() {
-    const counter = document.getElementById("tools-total");
-    if (counter) counter.textContent = this.projects.length;
-
-    const statTools = document.getElementById("stat-tools");
-    if (statTools) statTools.textContent = this.projects.length;
-
-    const statCategories = document.getElementById("stat-categories");
-    if (statCategories) {
-      statCategories.textContent = new Set(
-        this.projects.map((p) => p.category),
-      ).size;
-    }
-  }
 }
 
 /* ============================================================
-   Feedback form — Google Apps Script Web App
+   Feedback form
    ============================================================ */
-const FEEDBACK_ENDPOINT =
-  "https://script.google.com/macros/s/AKfycbyzFFNtYFjlEVfQg3MILkeujACfh1fr-J9GrcXwbeMEEmqsBPH22QPZMorxwO8OM2Fh/exec";
-
 function initFeedbackForm() {
   const form = document.getElementById("feedback-form");
   if (!form) return;
 
-  const stars = document.querySelectorAll(".rating-star");
-  const ratingInput = document.getElementById("rating-value");
-  const statusBox = document.getElementById("form-status");
-  const submitBtn = document.getElementById("feedback-submit");
   const typeInput = document.getElementById("feedback-type-value");
   const typeOptions = document.querySelectorAll(".type-option");
 
@@ -783,91 +479,13 @@ function initFeedbackForm() {
     option.addEventListener("click", () => setType(option.dataset.value));
   });
 
-  function setRating(value) {
-    ratingInput.value = value;
-    stars.forEach((star) => {
-      const active = Number(star.dataset.value) <= value;
-      star.classList.toggle("is-active", active);
-      star.setAttribute("aria-pressed", active);
-    });
-  }
-
-  stars.forEach((star) => {
-    star.setAttribute("aria-pressed", "false");
-    star.addEventListener("click", () => setRating(Number(star.dataset.value)));
-    star.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setRating(Number(star.dataset.value));
-      }
-    });
-  });
-
-  function setStatus(text, isError) {
-    statusBox.hidden = false;
-    statusBox.textContent = text;
-    statusBox.className = isError
-      ? "form-status form-status--error"
-      : "form-status form-status--success";
-  }
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById("feedback-name").value.trim();
-    const message = document.getElementById("feedback-message").value.trim();
-    const type = typeInput.value;
-    const rating = ratingInput.value;
-
-    statusBox.hidden = true;
-    statusBox.textContent = "";
-
-    if (!message) {
-      setStatus("Please tell us what you think in the message box.", true);
-      document.getElementById("feedback-message").focus();
-      return;
-    }
-
-    if (FEEDBACK_ENDPOINT.startsWith("YOUR_")) {
-      setStatus(
-        "Feedback service is not configured yet. Please email us directly at helloalokmail@gmail.com instead.",
-        true,
-      );
-      return;
-    }
-
-    submitBtn.disabled = true;
-    const original = submitBtn.innerHTML;
-    submitBtn.innerHTML = "Sending...";
-
-    try {
-      const payload = new URLSearchParams({
-        name,
-        rating,
-        type,
-        message,
-      });
-      const res = await fetch(FEEDBACK_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: payload.toString(),
-      });
-      const data = await res.json();
-
-      if (data.success === "true" || data.success === true) {
-        setStatus("Thank you! Your feedback has been sent. We read every message.", false);
-        form.reset();
-        setRating(0);
-        setType("General Feedback");
-      } else {
-        const detail = data && data.message ? data.message : "Something went wrong.";
-        setStatus(`${detail} If it keeps failing, email us at helloalokmail@gmail.com.`, true);
-      }
-    } catch (error) {
-      setStatus("Could not reach the server. Please email us at helloalokmail@gmail.com", true);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = original;
+  const message = document.getElementById("feedback-message");
+  message.addEventListener("input", () => message.setCustomValidity(""));
+  form.addEventListener("submit", (event) => {
+    if (!message.value.trim()) {
+      event.preventDefault();
+      message.setCustomValidity("Please enter a message.");
+      message.reportValidity();
     }
   });
 }

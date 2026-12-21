@@ -9,7 +9,7 @@
      <script src="../site-chrome.js" defer></script>
 
    Behaviour:
-   - Skips the homepage (elseai.in root).
+   - Keeps the homepage footer and attaches its live directory search.
    - Removes any legacy site header/footer the tool shipped with
      (elements marked [data-ec-legacy] or the old .global-shell /
      .global-tool-footer / .site-header / .site-footer chrome),
@@ -23,30 +23,30 @@
 (function () {
   "use strict";
 
-  var MAIN_SITE = "https://elseai.in/";
+  // Resolve from this script so Windows file previews stay inside the project.
+  var siteRoot = new URL("./", document.currentScript.src);
+  var filePreview = siteRoot.protocol === "file:";
+  var MAIN_SITE = filePreview ? new URL("index.html", siteRoot).href : siteRoot.pathname;
   var THEME_KEY = "tools-theme";
 
   function isHomepage() {
-    try {
-      var path = window.location.pathname || "/";
-      var parts = path.split("/").filter(function (s) { return s.length > 0; });
-      if (parts.length === 0) return true;
-      if (parts.length === 1 && parts[0].toLowerCase() === "index.html") return true;
-      return false;
-    } catch (e) {
-      return false;
-    }
+    return location.pathname === siteRoot.pathname ||
+      location.pathname === siteRoot.pathname + "index.html";
   }
 
   function resolveSibling(file) {
-    var script = document.currentScript;
-    if (!script) script = document.querySelector('script[src$="/site-chrome.js"], script[src="site-chrome.js"]');
-    if (script && script.src) return new URL(file, script.src).href;
-    return file;
+    return new URL(file, siteRoot).href;
+  }
+
+  function fixPreviewLinks() {
+    if (!filePreview) return;
+    document.querySelectorAll('a[href$="/"]').forEach(function (link) {
+      if (link.protocol === "file:") link.href = new URL("index.html", link.href).href;
+    });
   }
 
   function ensureStylesheet() {
-    if (document.querySelector('link[data-ec-chrome]')) return;
+    if (document.querySelector('link[data-ec-chrome],link[href$="site-chrome.css"]')) return;
     var link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = resolveSibling("site-chrome.css");
@@ -122,45 +122,33 @@
   }
 
   function buildHeader() {
+    const favicon = document.querySelector('link[rel="icon"]') || document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/svg+xml";
+    favicon.href = resolveSibling("favicon.svg");
+    if (!favicon.isConnected) document.head.appendChild(favicon);
+
     var header = document.createElement("header");
     header.className = "ec-header";
     header.setAttribute("data-ec-header", "");
     var onImageTools = isImageToolsSite();
-    var imageToolsHref = onImageTools ? "./" : MAIN_SITE + "image-tools/";
-    var imageToolsAttrs = onImageTools ? ' aria-current="page"' : "";
+    var onPdfTools = location.pathname.startsWith(siteRoot.pathname + "pdf-tools/");
+    if (isHomepage()) header.id = "home";
     header.innerHTML =
       '<div class="ec-container ec-header-inner">' +
         '<a class="ec-brand" href="' + MAIN_SITE + '" aria-label="ElseAI Tools — home">' +
-          '<span class="ec-brand-mark" aria-hidden="true">' +
-          '<svg viewBox="0 0 64 64" width="100%" height="100%" focusable="false">' +
-            '<g fill="currentColor">' +
-              '<rect x="17" y="17" width="30" height="7" rx="3.5"></rect>' +
-              '<rect x="17" y="28.5" width="21" height="7" rx="3.5"></rect>' +
-              '<rect x="17" y="40" width="30" height="7" rx="3.5"></rect>' +
-            '</g>' +
-            '<circle cx="45.5" cy="32" r="4.5" fill="currentColor"></circle>' +
-          '</svg>' +
-        '</span>' +
+          '<span class="ec-brand-mark" aria-hidden="true"></span>' +
           '<span class="ec-brand-text">' +
             '<span class="ec-brand--top">ElseAI</span>' +
             '<span class="ec-brand--bottom">Tools</span>' +
           '</span>' +
         '</a>' +
         '<nav class="ec-nav" aria-label="Primary">' +
-          '<a class="ec-nav-link" href="' + MAIN_SITE + '">Home</a>' +
-          '<a class="ec-nav-link" href="' + MAIN_SITE + '#tools">All Tools</a>' +
-          '<a class="ec-nav-link" href="' + MAIN_SITE + '#about">About</a>' +
+          '<a class="ec-nav-link" href="' + MAIN_SITE + "#tools" + '">All tools</a>' +
+          '<a class="ec-nav-link" href="' + resolveSibling("image-tools/") + '" target="_blank" rel="noopener"' + (onImageTools ? ' aria-current="page"' : '') + '>Image tools</a>' +
+          '<a class="ec-nav-link" href="' + resolveSibling("pdf-tools/") + '" target="_blank" rel="noopener"' + (onPdfTools ? ' aria-current="page"' : '') + '>PDF tools</a>' +
+          '<a class="ec-nav-link" href="' + MAIN_SITE + "#feedback" + '">Feedback</a>' +
         '</nav>' +
-        '<div class="ec-site-links" aria-label="ElseAI websites">' +
-          '<a class="ec-site-link" href="https://pdf-tools.elseai.in/" target="_blank" rel="noopener noreferrer">' +
-            '<svg class="ec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>' +
-            '<span>PDF Tools</span>' +
-          '</a>' +
-          '<a class="ec-site-link' + (onImageTools ? ' is-active' : '') + '" href="' + imageToolsHref + '"' + imageToolsAttrs + '>' +
-            '<svg class="ec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>' +
-            '<span>Image Tools</span>' +
-          '</a>' +
-        '</div>' +
         '<div class="ec-header-actions">' +
           '<div class="ec-search">' +
             '<svg class="ec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>' +
@@ -213,7 +201,7 @@
   // dropping that functionality, move the existing input into the shared
   // header so the chrome looks identical while the tool keeps filtering.
   function adoptToolSearch(header) {
-    var toolInput = document.getElementById("searchInput");
+    var toolInput = document.querySelector("#imageToolSearch, #searchInput");
     if (!toolInput) return false;
     var slot = header.querySelector(".ec-search");
     if (!slot) return false;
@@ -221,6 +209,8 @@
     var oldInput = slot.querySelector("input");
     if (oldInput) oldInput.remove();
 
+    var imageSearch = toolInput.closest(".image-search");
+    if (imageSearch) imageSearch.style.display = "none";
     toolInput.classList.add("ec-search-input");
     toolInput.setAttribute("placeholder", "Search tools...");
     slot.appendChild(toolInput);
@@ -232,7 +222,7 @@
       slot.appendChild(dropdown);
     }
     var wrapper = document.getElementById("searchWrapper");
-    if (wrapper) wrapper.classList.add("ec-search-adopted");
+    if (wrapper) wrapper.remove();
     return true;
   }
 
@@ -289,19 +279,24 @@
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
         e.preventDefault();
+        if (input && !input.offsetParent && searchToggle) searchToggle.click();
         if (input) input.focus();
       }
+    });
+    header.querySelector(".ec-nav").addEventListener("click", function () {
+      header.classList.remove("is-menu-open");
+      menuBtn.setAttribute("aria-expanded", "false");
     });
   }
 
   function inject() {
     if (!document.body) return;
-    if (isHomepage()) return;
+
     if (document.querySelector("[data-ec-header]")) return;
 
     ensureStylesheet();
     applyStoredTheme();
-    removeLegacyChrome();
+    if (!isHomepage()) removeLegacyChrome();
 
     var header = buildHeader();
     var footer = buildFooter();
@@ -312,10 +307,14 @@
     } else {
       document.body.insertBefore(header, first);
     }
-    document.body.appendChild(footer);
+    if (!isHomepage()) document.body.appendChild(footer);
 
-    if (adoptToolSearch(header)) header.setAttribute("data-ec-tool-search", "");
+    if (isHomepage()) {
+      header.querySelector(".ec-search input").id = "search-input";
+      header.setAttribute("data-ec-tool-search", "");
+    } else if (adoptToolSearch(header)) header.setAttribute("data-ec-tool-search", "");
 
+    fixPreviewLinks();
     wireHeader(header);
   }
 

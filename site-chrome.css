@@ -1,5 +1,11 @@
-/* ============================================================
-   ElseAI Tools — Shared Site Chrome (header + footer)
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ElseAI Tools — Shared Site Chrome (header + footer)
    ------------------------------------------------------------
    One canonical header + footer used by every tool subpage so
    they match the main site (https://elseai.in/) exactly.
@@ -9,39 +15,38 @@
    not define the main-site design tokens.
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 
 /* ---------- Token fallbacks (only apply if host lacks them) ---------- */
 :root {
-  --ec-bg: var(--bg, #f8fafc);
-  --ec-surface: var(--surface, #ffffff);
-  --ec-text: var(--text, #0f172a);
-  --ec-text-secondary: var(--text-secondary, #64748b);
-  --ec-text-tertiary: var(--text-tertiary, #94a3b8);
-  --ec-border: var(--border, #e2e8f0);
-  --ec-border-strong: var(--border-strong, #cbd5e1);
-  --ec-brand: var(--brand, #14b8a6);
-  --ec-brand-strong: var(--brand-strong, #0d9488);
-  --ec-brand-deep: var(--brand-deep, #0f766e);
-  --ec-brand-soft: var(--brand-soft, rgba(20, 184, 166, 0.09));
-  --ec-shadow-brand: var(--shadow-brand, 0 8px 24px -8px rgba(20, 184, 166, 0.5));
-  --ec-radius-sm: var(--radius-sm, 8px);
-  --ec-header-h: var(--header-h, 68px);
-  --ec-font: var(--font-sans, "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif);
+  --ec-bg: #f8fafc;
+  --ec-surface: #ffffff;
+  --ec-text: #0f172a;
+  --ec-text-secondary: #64748b;
+  --ec-text-tertiary: #94a3b8;
+  --ec-border: #e2e8f0;
+  --ec-border-strong: #cbd5e1;
+  --ec-brand: #4858db;
+  --ec-brand-strong: #3648cd;
+  --ec-brand-deep: #303eb5;
+  --ec-brand-soft: rgba(69, 88, 222, 0.09);
+  --ec-shadow-brand: 0 8px 24px -8px rgba(69, 88, 222, 0.5);
+  --ec-radius-sm: 8px;
+  --ec-header-h: 68px;
+  --ec-font: "DM Sans", system-ui, sans-serif;
 }
 
 [data-theme="dark"] {
-  --ec-bg: var(--bg, #0b1120);
-  --ec-surface: var(--surface, #101a2e);
-  --ec-text: var(--text, #e2e8f0);
-  --ec-text-secondary: var(--text-secondary, #94a3b8);
-  --ec-text-tertiary: var(--text-tertiary, #64748b);
-  --ec-border: var(--border, #1e293b);
-  --ec-border-strong: var(--border-strong, #334155);
-  --ec-brand: var(--brand, #2dd4bf);
-  --ec-brand-strong: var(--brand-strong, #14b8a6);
-  --ec-brand-deep: var(--brand-deep, #2dd4bf);
-  --ec-brand-soft: var(--brand-soft, rgba(45, 212, 191, 0.1));
+  --ec-bg: #0b1120;
+  --ec-surface: #101a2e;
+  --ec-text: #e2e8f0;
+  --ec-text-secondary: #94a3b8;
+  --ec-text-tertiary: #64748b;
+  --ec-border: #1e293b;
+  --ec-border-strong: #334155;
+  --ec-brand: #95adff;
+  --ec-brand-strong: #9eb5ff;
+  --ec-brand-deep: #95adff;
+  --ec-brand-soft: rgba(129, 155, 255, 0.1);
 }
 
 /* ============================================================
@@ -532,4 +537,30 @@
   .ec-footer-right {
     align-items: flex-start;
   }
+}
+
+.ec-brand-mark {
+  background: center / contain no-repeat url("./assets/logo/fox-light.png");
+  box-shadow: none;
+  border-radius: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+}
+[data-theme="dark"] .ec-brand-mark {
+  background-image: url("./assets/logo/fox-dark.png");
+}
+.ec-brand-text { flex-direction: row; gap: 4px; }
+.ec-brand--top, .ec-brand--bottom { font-size: 17px; letter-spacing: -.04em; }
+
+.ec-header { line-height: 1.5; font-size: 15px; }
+.ec-header .ec-nav-link { font-size: 14px; font-weight: 575; text-decoration: none; }
+.ec-nav-link[aria-current] { background: var(--ec-brand-soft); color: var(--ec-brand-strong); }
+.ec-header .ec-brand { text-decoration: none; }
+.ec-header .ec-search input { font-family: inherit; font-size: 14px; }
+.ec-header .ec-header-inner { width: min(1480px, 100% - 48px); }
+@media (max-width: 640px) {
+  .ec-header .ec-header-inner { width: calc(100% - 24px); gap: 6px; }
+  .ec-header .ec-brand { gap: 5px; }
+  .ec-brand--top, .ec-brand--bottom { font-size: 15px; }
 }

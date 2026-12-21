@@ -1,3 +1,5 @@
+> Legacy setup. The homepage now uses FormSubmit. Activate delivery from elseaiofficial@gmail.com after the first submission. No Google deployment is required.
+
 # Google Apps Script Setup Guide
 
 ## Step 1: Create Google Sheet
@@ -13,7 +15,7 @@
 ```javascript
 // Google Apps Script Code
 const SHEET_ID = "YOUR_SHEET_ID"; // Copy from URL: docs.google.com/spreadsheets/d/{SHEET_ID}
-const EMAIL = "helloalokmail@gmail.com"; // Your email
+const EMAIL = "elseaiofficial@gmail.com"; // Your email
 
 function doPost(e) {
   try {

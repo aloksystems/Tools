@@ -84,7 +84,7 @@
             if (!tool) {
                 return '';
             }
-            return '<a class="tool-sidebar__link" href="../' + tool.href + '">' + iconSvg(tool.icon) + '<span>' + tool.title + '</span></a>';
+            return '<a class="tool-sidebar__link" target="_blank" rel="noopener" href="../' + tool.href + '">' + iconSvg(tool.icon) + '<span>' + tool.title + '</span></a>';
         }).filter(Boolean);
         container.innerHTML = '<strong>Recent tools</strong><div class="tool-sidebar__links">' + items.join('') + '</div>';
     }
@@ -100,7 +100,7 @@
             html += '<li>' + tip + '</li>';
         });
         html += '</ol>';
-        html += '<a class="tool-sidebar__all" href="../index.html">' + iconSvg('layers') + ' All PDF tools</a>';
+        html += '<a class="tool-sidebar__all" target="_blank" rel="noopener" href="/pdf-tools/">' + iconSvg('layers') + ' All PDF tools</a>';
         container.innerHTML = html;
     }
 
@@ -115,7 +115,7 @@
             return;
         }
         if (!tool) {
-            panel.innerHTML = '<div class="pw-empty">Tool not found. <a href="../index.html">Browse all PDF tools</a>.</div>';
+            panel.innerHTML = '<div class="pw-empty">Tool not found. <a target="_blank" rel="noopener" href="/pdf-tools/">Browse all PDF tools</a>.</div>';
             return;
         }
 

@@ -6,7 +6,7 @@
     description:
       "A privacy-first desktop converter that turns images, documents, audio, video and archives into other formats entirely offline — files never leave your PC. Built with Tauri and Rust for fast, native performance.",
     tags: ["Windows", "Desktop", "Offline", "Rust", "Tauri"],
-    demo: "https://elseai.in/universal-converter-download/",
+    demo: "/universal-converter-download/",
     repo: "https://github.com/aloksystems/Tools/tree/main/universal-converter",
     icon: "⇄",
     iconColor: "#14B8A6",
@@ -21,7 +21,7 @@
     description:
       "A secure and lightweight temporary email service that lets users generate disposable email addresses instantly for OTPs, testing, signups, and privacy protection. Fast, clean, and easy to use with real-time inbox support.",
     tags: ["JavaScript", "Temp Mail", "Email"],
-    demo: "https://elseai.in/tempmail/",
+    demo: "/tempmail/",
     icon: "@",
     iconColor: "#0EA5E9",
     pinned: true,
@@ -33,7 +33,7 @@
     description:
       "A comprehensive suite of browser-based PDF manipulation tools that allow you to convert, edit, protect, and optimize PDF documents. All processing happens locally in your browser — your files never leave your computer!",
     tags: ["JavaScript", "PDF", "Document Processing"],
-    demo: "https://elseai.in/pdf-tools/",
+    demo: "/pdf-tools/",
     icon: "PDF",
     iconColor: "#EF4444",
     pinned: true,
@@ -46,7 +46,7 @@
     description:
       "Generate QR codes instantly for URLs, text, WiFi networks, and vCards. Fully customizable with color, size options and PNG/SVG download.",
     tags: ["JavaScript", "QR Code", "Utilities"],
-    demo: "https://elseai.in/qr-generator/",
+    demo: "/qr-generator/",
     icon: "▣",
     iconColor: "#0D9488",
     pinned: true,
@@ -72,7 +72,7 @@
     description:
       "A paced writing assistant for handwritten assignments. Paste an assignment, choose how much text to see at once — word, phrase, or sentence — and follow a moving highlight as you write it out by hand at your own speed. Runs entirely in the browser with no uploads.",
     tags: ["Assignments", "Writing", "Productivity", "Study"],
-    demo: "https://elseai.in/assignment-writer/",
+    demo: "/assignment-writer/",
     icon: "A",
     iconColor: "#14B8A6",
     pinned: true,
@@ -91,7 +91,7 @@
       "N-up Printing",
       "Productivity",
     ],
-    demo: "https://elseai.in/one-page-print/",
+    demo: "/one-page-print/",
     icon: "≡",
     iconColor: "#3B82F6",
     pinned: true,
@@ -123,7 +123,7 @@
     description:
       "Bundle photos and videos into a self-destructing share link with a password, an expiry timer and one-time view — everything stays in your browser.",
     tags: ["TypeScript", "Express", "Vite", "File Sharing", "Security"],
-    demo: "https://elseai.in/snapshare/",
+    demo: "/snapshare/",
     icon: "S",
     iconColor: "#6366F1",
     pinned: true,
@@ -136,7 +136,7 @@
     description:
       "Calculate your exact age down to the second with a clean, instant interface. Supports multiple birth dates and provides years, months, and days breakdown.",
     tags: ["JavaScript", "Date", "Calculator"],
-    demo: "https://elseai.in/age-calculator/",
+    demo: "/age-calculator/",
     icon: "A",
     iconColor: "#F97316",
   },
@@ -147,7 +147,7 @@
     description:
       "A privacy-first bulk document preparation tool for converting, resizing, and compressing photos, signatures, certificates, and PDFs for government and non-government forms. Process multiple files at once, customize requirements for each document, and download everything individually or as a ZIP — entirely in your browser.",
     tags: ["PDF", "Image", "Converter", "Compressor", "Documents"],
-    demo: "https://elseai.in/formready/",
+    demo: "/formready/",
     icon: "F",
     iconColor: "#0D9488",
     pinned: true,
@@ -159,7 +159,7 @@
     description:
       "Convert between units of length, mass, temperature, and volume instantly. Accurate SI-based conversions with a clean interface.",
     tags: ["JavaScript", "Utilities", "Converter"],
-    demo: "https://elseai.in/unit-converter/",
+    demo: "/unit-converter/",
     icon: "U",
     iconColor: "#6366F1",
   },
@@ -172,7 +172,7 @@
     description:
       "An interactive number counting application for learning and practicing number skills with engaging visual feedback.",
     tags: ["JavaScript", "Educational", "Interactive"],
-    demo: "https://elseai.in/number-count/",
+    demo: "/number-count/",
     icon: "N",
     iconColor: "#F43F5E",
   },
@@ -186,7 +186,7 @@
     description:
       "A privacy-friendly, browser-based image resizing tool that lets users resize images to exact pixel dimensions while maintaining aspect ratio when needed. All processing happens locally in the browser without uploading images to any server.",
     tags: ["JavaScript", "Image Processing", "Resizer"],
-    demo: "https://elseai.in/image-pixel-resizer/",
+    demo: "/image-pixel-resizer/",
     icon: "P",
     iconColor: "#8B5CF6",
     featured: true,
@@ -199,7 +199,7 @@
     description:
       "A browser-based passport photo maker that allows users to create properly sized passport and ID photos, adjust dimensions, crop images, and generate printable photo sheets. All image processing happens locally in the browser without uploading photos to any server.",
     tags: ["JavaScript", "Image Processing", "Passport Photo"],
-    demo: "https://elseai.in/passport-size-image-maker/",
+    demo: "/passport-size-image-maker/",
     icon: "ID",
     iconColor: "#14B8A6",
     featured: true,
@@ -212,7 +212,7 @@
     description:
       "A modern, client-side image compression tool that allows users to compress images without uploading them to any server. All processing happens directly in the browser for maximum privacy and security.",
     tags: ["JavaScript", "Image Processing", "Compression"],
-    demo: "https://elseai.in/image-compressor/",
+    demo: "/image-compressor/",
     icon: "C",
     iconColor: "#F59E0B",
     featured: true,
@@ -225,7 +225,7 @@
     description:
       "A powerful, browser-based image conversion tool that allows users to convert images between multiple formats (PNG, JPG, WebP, AVIF) with customizable quality settings.",
     tags: ["JavaScript", "Image Processing", "Converter"],
-    demo: "https://elseai.in/image-converter/",
+    demo: "/image-converter/",
     icon: "⌁",
     iconColor: "#6366F1",
   },
@@ -237,7 +237,7 @@
     description:
       "Convert images containing text into editable text using OCR technology powered by Tesseract.js. Supports drag-and-drop image uploading and a clean, modern UI.",
     tags: ["JavaScript", "OCR", "AI"],
-    demo: "https://elseai.in/image-to-text/",
+    demo: "/image-to-text/",
     icon: "OCR",
     iconColor: "#0EA5E9",
     pinned: true,
@@ -250,7 +250,7 @@
     description:
       "Edit images with resize, rotate, crop, filters, and text overlays. Built with HTML, CSS, and JavaScript using the Canvas API and Cropper.js.",
     tags: ["JavaScript", "Image Processing", "Editing"],
-    demo: "https://elseai.in/image-editor/",
+    demo: "/image-editor/",
     icon: "E",
     iconColor: "#EC4899",
   },
@@ -262,7 +262,7 @@
     description:
       "A powerful, client-side YouTube thumbnail downloader that allows users to extract and download thumbnails from any YouTube video in multiple resolutions without requiring any server-side processing.",
     tags: ["JavaScript", "YouTube API", "Downloader"],
-    demo: "https://elseai.in/thumbnail-downloader/",
+    demo: "/thumbnail-downloader/",
     icon: "▶",
     iconColor: "#F97316",
   },
@@ -274,7 +274,7 @@
     description:
       "A browser-based image background removal tool that instantly removes the background from any image with AI-powered precision. No uploads required — all processing happens locally.",
     tags: ["JavaScript", "Image Processing", "AI"],
-    demo: "https://elseai.in/bg-remove/",
+    demo: "/bg-remove/",
     icon: "⊗",
     iconColor: "#10B981",
   },
@@ -287,7 +287,7 @@
     description:
       "A modern web application for chatting with various AI models using the OpenRouter.ai API. The app allows users to select from multiple AI models and maintains chat history for each model.",
     tags: ["Python", "AI", "NLP"],
-    demo: "https://elseai.in/ai-chatbot/",
+    demo: "/ai-chatbot/",
     icon: "AI",
     iconColor: "#8B5CF6",
     featured: true,
@@ -300,7 +300,7 @@
     description:
       "Real-time chat with a global room and private rooms. Sign in, reply, react, edit, and delete messages, with presence and typing indicators.",
     tags: ["JavaScript", "Firebase", "Realtime"],
-    demo: "https://elseai.in/global-chatbot/",
+    demo: "/global-chatbot/",
     icon: "G",
     iconColor: "#14B8A6",
   },
@@ -313,7 +313,7 @@
     description:
       "Calculate milk delivery accounts, track schedules, account for missed deliveries, and generate reports for specific date ranges.",
     tags: ["JavaScript", "Agriculture", "Finance"],
-    demo: "https://elseai.in/dairy-management/",
+    demo: "/dairy-management/",
     icon: "D",
     iconColor: "#F59E0B",
   },
@@ -324,7 +324,7 @@
     description:
       "Track work hours, manage productivity, analyze work patterns, and monitor earnings with a clean, responsive interface.",
     tags: ["JavaScript", "Productivity", "Time Tracking"],
-    demo: "https://elseai.in/work-hour/",
+    demo: "/work-hour/",
     icon: "W",
     iconColor: "#3B82F6",
   },
@@ -348,7 +348,7 @@
     description:
       "A catalogue of Android apps from ElseAI, with app details, release information, and APK downloads.",
     tags: ["Android", "APK", "Apps"],
-    demo: "https://elseai.in/android-apps/",
+    demo: "/android-apps/",
     icon: "A",
     iconColor: "#3B82F6",
     pinned: true,
@@ -361,7 +361,7 @@
     description:
       "A minimal, distraction-free counter with preset quick-add amounts, live count history, and persistent localStorage — great for tallying reps, stock, or any repeated count.",
     tags: ["JavaScript", "Counter", "Utilities"],
-    demo: "https://elseai.in/count/",
+    demo: "/count/",
     icon: "+1",
     iconColor: "#F43F5E",
   },
@@ -392,3 +392,15 @@
     featured: true,
   },
 ];
+
+// Local folders have no automatic directory index when opened without HTTP.
+if (typeof document !== "undefined" && document.currentScript?.src) {
+  const root = new URL("./", document.currentScript.src);
+  for (const project of projectsData) {
+    if (!project.demo?.startsWith("/")) continue;
+    const path = project.demo.slice(1);
+    project.demo = root.protocol === "file:"
+      ? new URL(path + "index.html", root).href
+      : root.pathname + path;
+  }
+}

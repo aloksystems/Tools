@@ -40,16 +40,10 @@
     </script>
 </head>
 <body>
-    <nav class="navbar" id="navbar" hidden aria-hidden="true">
-        <div class="navbar-inner">
-            <div class="navbar-search" id="searchWrapper">
-                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="search" id="searchInput" placeholder="Search tools, categories, or keywords..." autocomplete="off" aria-label="Search tools">
-                <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
-                <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search suggestions"></div>
-            </div>
-        </div>
-    </nav>
+    <div id="searchWrapper" hidden>
+        <input type="search" id="searchInput" autocomplete="off" aria-label="Search PDF tools">
+        <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search suggestions"></div>
+    </div>
 
     <main class="main">
         <section class="hero" aria-labelledby="pageTitle">
@@ -64,13 +58,6 @@
             </div>
         </section>
 
-        <section class="categories-section" id="categories" aria-label="Browse tools by category">
-            <div class="categories-inner">
-                <div class="categories-scroll" id="categoriesScroll" role="group" aria-label="Tool categories"></div>
-                <div class="categories-meta" id="categoriesMeta"></div>
-            </div>
-        </section>
-
         <section class="tools-section" id="tools">
             <div class="tools-inner">
                 <div class="tools-header" id="toolsHeader">
@@ -80,6 +67,12 @@
                     </div>
                     <span class="tools-count" id="toolsCount"></span>
                 </div>
+                <section class="categories-section" id="categories" aria-label="Browse tools by category">
+                    <div class="categories-inner">
+                        <div class="categories-scroll" id="categoriesScroll" role="group" aria-label="Tool categories"></div>
+                        <div class="categories-meta" id="categoriesMeta"></div>
+                    </div>
+                </section>
                 <div class="tools-grid" id="toolsGrid"></div>
                 <div class="empty-state" id="emptyState" style="display:none;">
                     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>

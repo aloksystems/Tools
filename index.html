@@ -24,10 +24,10 @@
     <meta name="twitter:description" content="Fast, free and privacy-friendly online tools for developers, students, creators and everyday productivity.">
     <meta name="twitter:image" content="https://elseai.in/assets/logo/og-image.svg">
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/assets/logo/elseai-mark.svg" />
-    <link rel="mask-icon" href="/favicon.svg" color="#14b8a6" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./assets/logo/fox-light.png" />
+    <link rel="mask-icon" href="./favicon.svg" color="#14b8a6" />
+    <link rel="manifest" href="./site.webmanifest" />
 
     <script>
       ;(function () {
@@ -40,13 +40,8 @@
       })()
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css?v=search-controls" />
+    <link rel="stylesheet" href="./site-chrome.css" data-ec-chrome />
+    <link rel="stylesheet" href="styles.css?v=directory-2" />
 
     <script type="application/ld+json">
       {
@@ -61,7 +56,7 @@
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
     <link rel="canonical" href="https://elseai.in/">
     <meta name="author" content="ElseAI">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; manifest-src 'self'; connect-src 'self' ws://127.0.0.1:3001 ws://localhost:3001; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="permissions-policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
@@ -71,80 +66,6 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- ======== NAVBAR ======== -->
-    <header class="site-header" id="home">
-      <div class="container header-inner">
-        <a class="brand" href="https://elseai.in/" aria-label="ElseAI Tools — home">
-          <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="100%" height="100%" focusable="false">
-            <g fill="currentColor">
-              <rect x="17" y="17" width="30" height="7" rx="3.5"/>
-              <rect x="17" y="28.5" width="21" height="7" rx="3.5"/>
-              <rect x="17" y="40" width="30" height="7" rx="3.5"/>
-            </g>
-            <circle cx="45.5" cy="32" r="4.5" fill="currentColor"/>
-          </svg>
-        </span>
-          <span class="brand-text">
-            <span class="brand--top">ElseAI</span>
-            <span class="brand--bottom">Tools</span>
-          </span>
-        </a>
-
-        <div class="header-actions">
-          <div class="nav-search">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.35-4.35"></path>
-            </svg>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="Search tools..."
-              autocomplete="off"
-              spellcheck="false"
-              aria-label="Search tools"
-            />
-            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" title="Clear search" hidden>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
-              </svg>
-            </button>
-            <kbd class="kbd" aria-hidden="true">Ctrl K</kbd>
-          </div>
-
-          <button id="theme-toggle" class="icon-btn theme-toggle" type="button" aria-label="Toggle color theme">
-            <svg class="icon theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path><path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path><path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
-            </svg>
-            <svg class="icon theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </svg>
-          </button>
-
-          <button id="search-toggle" class="icon-btn search-toggle" type="button" aria-label="Search tools" aria-expanded="false" aria-controls="search-input">
-            <svg class="icon search-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.35-4.35"></path>
-            </svg>
-            <svg class="icon search-toggle-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
-            </svg>
-          </button>
-
-          <button id="sidebar-toggle" class="icon-btn sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="app-sidebar">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-              <path d="M9 4v16"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
     <main id="main">
       <div class="app-shell">
         <aside class="app-sidebar" id="app-sidebar" aria-label="Tool navigation">
@@ -154,12 +75,12 @@
           </div>
 
           <div class="sidebar-section">
-            <span class="sidebar-section-title">ElseAI Websites</span>
-            <a class="sidebar-link sidebar-link-external" href="https://pdf-tools.elseai.in/" target="_blank" rel="noopener noreferrer">
+            <span class="sidebar-section-title">Collections</span>
+            <a class="sidebar-link sidebar-link-external" href="./pdf-tools/" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
               <span>PDF Tools</span>
             </a>
-            <a class="sidebar-link sidebar-link-external" href="/image-tools/">
+            <a class="sidebar-link sidebar-link-external" href="./image-tools/" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
               <span>Image Tools</span>
             </a>
@@ -177,115 +98,25 @@
 
         <div class="app-content">
       <!-- ======== HERO ======== -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-main">
-            <p class="hero-pill">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
-              </svg>
-              Free&nbsp;<span class="hero-pill-sep">·</span>&nbsp;No Sign Up&nbsp;<span class="hero-pill-sep">·</span>&nbsp;Privacy First
-            </p>
-
-            <h1 class="hero-title">
-              Tools that help<br />
-              you get <span class="hero-title-accent">unstuck.</span>
-            </h1>
-
-            <p class="hero-subtitle">
-              Free, focused tools for the little jobs that interrupt the big ones.
-              Find what you need, get it done, and get on with your day.
-            </p>
-
-            <div class="hero-actions">
-              <a class="hero-action hero-action-primary" href="#tools">
-                Explore the tools
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
-                </svg>
-              </a>
-              <a class="hero-action hero-action-secondary" href="#categories">Browse categories</a>
-            </div>
-
-            <div class="hero-quick" aria-label="Quick actions">
-              <span class="hero-quick-label">Quick actions</span>
-              <div class="hero-quick-chips" id="hero-quick-chips"></div>
-            </div>
-          </div>
-
-          <div class="hero-feature">
-            <article class="stats-card">
-              <p class="stats-kicker">THE ELSEAI TOOLBOX</p>
-              <h2 class="stats-title">A little help for a lot of tasks.</h2>
-              <p class="stats-sub">
-                Open a tool, make progress, and move on with your day.
-              </p>
-
-              <div class="stats-grid">
-                <div class="stat">
-                  <span class="stat-value" id="stat-tools">28</span>
-                  <span class="stat-label">Free Tools</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-value" id="stat-categories">5</span>
-                  <span class="stat-label">Categories</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-value">100%</span>
-                  <span class="stat-label">In-Browser</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-value">0</span>
-                  <span class="stat-label">Sign-Ups</span>
-                </div>
-              </div>
-
-            </article>
-          </div>
+      <section class="container intro" aria-labelledby="intro-title">
+        <div>
+          <p class="intro-label">ElseAI workspace</p>
+          <h1 id="intro-title">What do you need to do?</h1>
+          <p class="intro-copy">Pick a shortcut or browse the tools below.</p>
+          <button id="sidebar-toggle" class="browse" type="button" aria-expanded="false" aria-controls="app-sidebar">Browse categories</button>
         </div>
-
-        <div class="container">
-          <a class="scroll-cue" href="#tools" aria-label="Scroll down to explore tools">
-            <span class="scroll-cue-mouse" aria-hidden="true">
-              <span class="scroll-cue-dot"></span>
-            </span>
-            <span class="scroll-cue-text">Scroll to explore</span>
-            <svg class="scroll-cue-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </a>
+        <div>
+          <div id="hero-quick-chips"></div>
         </div>
       </section>
 
-      <!-- ======== CATEGORY NAV ======== -->
-      <nav class="category-bar" id="categories" aria-label="Tool categories">
-        <div class="container category-bar-inner">
-          <button class="cat-scroll-btn" id="cat-prev" type="button" aria-label="Scroll categories left" aria-controls="category-pills">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="m15 18-6-6 6-6"></path>
-            </svg>
-          </button>
-          <div class="category-pills" id="category-pills" role="group" aria-label="Filter tools by category"></div>
-          <button class="cat-scroll-btn" id="cat-next" type="button" aria-label="Scroll categories right" aria-controls="category-pills">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="m9 18 6-6-6-6"></path>
-            </svg>
-          </button>
-          <div class="category-meta">
-            <span class="tools-total"><strong id="tools-total">0</strong> tools</span>
-          </div>
-        </div>
-      </nav>
-
-      <!-- ======== ALL TOOLS / TOOL GRID ======== -->
       <section class="section" id="tools">
         <div class="container">
           <div class="section-head">
             <div class="section-head-copy">
               <h2 class="section-title" id="tools-heading">All Tools</h2>
-              <p class="section-subtitle" id="tools-status">Explore every tool in one place.</p>
             </div>
-            <span class="results-count" id="results-count"></span>
+            <span class="results-count" id="results-count" aria-live="polite"></span>
           </div>
 
           <div class="tools-grid" id="tools-grid"></div>
@@ -417,52 +248,18 @@
                 </a>
               </li>
               <li>
-                <a class="contact-list-link" href="mailto:helloalokmail@gmail.com">
+                <a class="contact-list-link" href="mailto:elseaiofficial@gmail.com">
                   <span class="contact-list-label">Email</span>
-                  <span class="visually-hidden">helloalokmail@gmail.com</span>
+                  <span class="visually-hidden">elseaiofficial@gmail.com</span>
                   <svg class="contact-list-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
                 </a>
               </li>
             </ul>
           </div>
 
-          <form class="feedback-form" id="feedback-form" novalidate>
+          <form class="feedback-form" id="feedback-form" method="post" action="https://formsubmit.co/elseaiofficial@gmail.com">
             <div class="form-group">
               <input id="feedback-name" name="name" type="text" placeholder="Your Name" autocomplete="name" />
-            </div>
-
-            <div class="form-group">
-              <div class="rating-row">
-                <span class="rating-label" id="rating-label">Your Rating</span>
-                <div class="rating-input" id="rating-input" role="radiogroup" aria-labelledby="rating-label">
-                  <input type="hidden" id="rating-value" name="rating" value="0" />
-                  <button type="button" class="rating-star" data-value="1" aria-label="1 star">
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </button>
-                  <button type="button" class="rating-star" data-value="2" aria-label="2 stars">
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </button>
-                  <button type="button" class="rating-star" data-value="3" aria-label="3 stars">
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </button>
-                  <button type="button" class="rating-star" data-value="4" aria-label="4 stars">
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </button>
-                  <button type="button" class="rating-star" data-value="5" aria-label="5 stars">
-                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                    </svg>
-                  </button>
-                </div>
-              </div>
             </div>
 
             <div class="form-group">
@@ -479,7 +276,7 @@
               <textarea id="feedback-message" name="message" rows="4" placeholder="Tell us what you think... or which tool you were looking for..." required></textarea>
             </div>
 
-            <div class="form-status" id="form-status" role="status" hidden></div>
+            <p class="form-note">Feedback goes through FormSubmit. You can also email <a href="mailto:elseaiofficial@gmail.com">elseaiofficial@gmail.com</a>.</p>
 
             <button type="submit" class="btn btn-primary btn-block" id="feedback-submit">Send Feedback</button>
           </form>
@@ -499,6 +296,7 @@
         </div>
 
         <div class="footer-right">
+          <a class="support-link" href="https://buymeacoffee.com/elseai">Buy me a coffee</a>
           <a class="footer-social" href="https://www.instagram.com/elseaiofficial" target="_blank" rel="noopener noreferrer" aria-label="ElseAI on Instagram (@elseaiofficial)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <rect x="2" y="2" width="20" height="20" rx="5.5"></rect>
@@ -512,7 +310,8 @@
       </div>
     </footer>
 
+    <script src="./site-chrome.js" defer></script>
     <script src="projects-data.js" defer></script>
-    <script src="script.js?v=search-controls" defer></script>
+    <script src="script.js?v=directory-2" defer></script>
   </body>
 </html>

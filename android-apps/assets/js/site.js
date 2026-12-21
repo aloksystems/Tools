@@ -141,7 +141,7 @@ function card(app) {
   const available = app.status === 'available' && Boolean(app.downloadUrl);
   const href = siteUrl(`apps/${encodeURIComponent(app.slug)}.html`);
   const iconAlt = app.iconIsPlaceholder ? `${app.name} placeholder mark` : `${app.name} app icon`;
-  return `<article class="app-card"><div class="card-top"><img class="app-icon" src="${escapeAttr(app.icon)}" alt="${escapeAttr(iconAlt)}" loading="lazy"><span class="badge">${escapeHtml(app.category)}</span></div><h3>${escapeHtml(app.name)}</h3><p>${escapeHtml(app.shortDescription)}</p>${featureTags ? `<div class="tag-row">${featureTags}</div>` : ''}<div class="card-bottom"><span class="status">${available ? 'APK available' : 'Download unavailable'}</span><a class="button button-primary" href="${href}">View app<span class="sr-only"> ${escapeHtml(app.name)}</span> →</a></div></article>`;
+  return `<article class="app-card"><div class="card-top"><img class="app-icon" src="${escapeAttr(app.icon)}" alt="${escapeAttr(iconAlt)}" loading="lazy"><span class="badge">${escapeHtml(app.category)}</span></div><h3>${escapeHtml(app.name)}</h3><p>${escapeHtml(app.shortDescription)}</p>${featureTags ? `<div class="tag-row">${featureTags}</div>` : ''}<div class="card-bottom"><span class="status">${available ? 'APK available' : 'Download unavailable'}</span><a class="button button-primary" target="_blank" rel="noopener" href="${href}">View app<span class="sr-only"> ${escapeHtml(app.name)}</span> →</a></div></article>`;
 }
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function escapeAttr(value) { return escapeHtml(value); }

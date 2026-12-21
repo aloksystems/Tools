@@ -114,7 +114,7 @@
 
     function appHref(href) {
         var target = new URL(href, getAppRootUrl());
-        return target.pathname + target.search + target.hash;
+        return target.protocol === 'file:' ? target.href : target.pathname + target.search + target.hash;
     }
 
     function ensureToastStack() {
@@ -474,157 +474,6 @@
         writeStorage(STORAGE_KEY_HISTORY, history.slice(0, 30));
     }
 
-    function createTopbarForTool(tool) {
-        var registry = getRegistry();
-        var category = registry.categories.find(function (item) {
-            return item.id === (tool ? tool.category : '');
-        });
-        var breadcrumb = category ? category.label : 'Tools';
-        var toolTitle = tool ? tool.title : 'Tool';
-
-        var nav = document.createElement('nav');
-        nav.className = 'topbar topbar--tool';
-        nav.innerHTML =
-            '<div class="topbar__left">' +
-                '<a class="logo" href="' + appHref('index.html') + '" aria-label="PDF Studio home">' +
-                    '<span class="logo-mark">' + iconSvg('layers') + '</span>' +
-                    '<span class="logo-text">PDF Studio</span>' +
-                '</a>' +
-                '<div class="nav-links">' +
-                    '<a class="nav-link" href="' + appHref('index.html#tools') + '">Tools</a>' +
-                    '<a class="nav-link" href="' + appHref('Merge-PDF/index.html') + '">Workflows</a>' +
-                    '<a class="nav-link" href="' + appHref('PDF-Metadata-Editor/index.html') + '">Metadata</a>' +
-                '</div>' +
-            '</div>' +
-            '<div class="topbar__center topbar__center--breadcrumb">' +
-                '<div class="breadcrumb">' +
-                    '<a href="' + appHref('index.html') + '">Home</a>' +
-                    '<span>/</span>' +
-                    '<span>' + breadcrumb + '</span>' +
-                    '<span>/</span>' +
-                    '<span>' + toolTitle + '</span>' +
-                '</div>' +
-            '</div>' +
-            '<div class="topbar__right">' +
-                '<button class="icon-btn" type="button" aria-label="Back" data-back-button>' +
-                    iconSvg('arrow-left') +
-                '</button>' +
-                '<button class="icon-btn" type="button" aria-label="Open command palette" data-command-toggle>' +
-                    iconSvg('command') +
-                '</button>' +
-                '<button class="icon-btn" type="button" aria-label="Toggle theme" data-theme-toggle>' +
-                    iconSvg('moon') +
-                '</button>' +
-                '<button class="icon-btn" type="button" aria-label="Open navigation" data-drawer-toggle>' +
-                    iconSvg('menu') +
-                '</button>' +
-            '</div>';
-
-        return nav;
-    }
-
-    function injectTopbar(tool) {
-        if (document.querySelector('.topbar')) {
-            return;
-        }
-        var page = document.querySelector('.page') || document.body;
-        var nav = createTopbarForTool(tool);
-        if (page.firstChild) {
-            page.insertBefore(nav, page.firstChild);
-        } else {
-            page.appendChild(nav);
-        }
-    }
-
-    function initBackButton() {
-        var backButton = document.querySelector('[data-back-button]');
-        if (!backButton) {
-            return;
-        }
-        backButton.addEventListener('click', function () {
-            if (window.history.length > 1) {
-                window.history.back();
-            } else {
-                window.location.href = appHref('index.html');
-            }
-        });
-    }
-
-    function buildDrawer() {
-        if (document.querySelector('.nav-drawer')) {
-            return;
-        }
-        var registry = getRegistry();
-        var drawer = document.createElement('div');
-        drawer.className = 'nav-drawer';
-        var links = registry.categories.map(function (category) {
-            return '<a class="drawer-link" href="' + appHref('index.html#' + category.id) + '">' + category.label + '</a>';
-        }).join('');
-
-        var featured = registry.tools.slice(0, 8).map(function (tool) {
-            return '<a class="drawer-link drawer-link--tool" href="' + appHref(tool.href) + '">' + iconSvg(tool.icon || 'file-text') + '<span>' + tool.title + '</span></a>';
-        }).join('');
-
-        drawer.innerHTML =
-            '<div class="nav-drawer__backdrop" data-drawer-close></div>' +
-            '<div class="nav-drawer__panel" role="dialog" aria-modal="true" aria-label="Navigation">' +
-                '<div class="nav-drawer__header">' +
-                    '<div class="logo">' +
-                        '<span class="logo-mark">' + iconSvg('layers') + '</span>' +
-                        '<span class="logo-text">PDF Studio</span>' +
-                    '</div>' +
-                    '<button class="icon-btn" type="button" aria-label="Close navigation" data-drawer-close>' + iconSvg('x') + '</button>' +
-                '</div>' +
-                '<div class="drawer-section-label">Categories</div>' +
-                '<div class="drawer-links">' + links + '</div>' +
-                '<div class="drawer-section-label">Popular tools</div>' +
-                '<div class="drawer-links">' + featured + '</div>' +
-                '<div class="drawer-links">' +
-                    '<a class="drawer-link" href="' + appHref('index.html') + '">All tools</a>' +
-                '</div>' +
-            '</div>';
-
-        document.body.appendChild(drawer);
-    }
-
-    function initDrawer() {
-        buildDrawer();
-        var drawer = document.querySelector('.nav-drawer');
-        var toggle = document.querySelector('[data-drawer-toggle]');
-        if (!drawer || !toggle) {
-            return;
-        }
-
-        function closeDrawer() {
-            drawer.classList.remove('is-open');
-            document.body.classList.remove('drawer-open');
-            toggle.setAttribute('aria-expanded', 'false');
-        }
-
-        toggle.addEventListener('click', function () {
-            var open = !drawer.classList.contains('is-open');
-            drawer.classList.toggle('is-open', open);
-            document.body.classList.toggle('drawer-open', open);
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-
-        drawer.addEventListener('click', function (event) {
-            if (event.target && event.target.hasAttribute('data-drawer-close')) {
-                closeDrawer();
-            }
-            if (event.target && event.target.closest('.drawer-link')) {
-                closeDrawer();
-            }
-        });
-
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
-                closeDrawer();
-                toggle.focus();
-            }
-        });
-    }
-
     function initIconObserver() {
         normalizeIcons(document);
         if (!window.MutationObserver) {
@@ -680,7 +529,7 @@
 
         list.innerHTML = tools.map(function (tool) {
             var categoryLabel = getCategoryLabel(tool.category || '');
-            return '<a class="command-item" href="' + tool.href + '">' +
+            return '<a class="command-item" target="_blank" rel="noopener" href="' + appHref(tool.href) + '">' +
                 '<span>' + tool.title + '<br><small>' + tool.description + '</small></span>' +
                 '<small>' + categoryLabel.toUpperCase() + '</small>' +
             '</a>';
@@ -729,7 +578,7 @@
 
         document.addEventListener('keydown', function (event) {
             var isCmdK = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k';
-            if (isCmdK) {
+            if (isCmdK && !document.querySelector("[data-ec-header]")) {
                 event.preventDefault();
                 openPalette();
             }
@@ -776,13 +625,13 @@
             if (event.target.closest('[data-favorite-toggle]')) {
                 return;
             }
-            window.location.href = tool.href;
+            window.open(appHref(tool.href), '_blank', 'noopener');
         });
 
         card.addEventListener('keydown', function (event) {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-                window.location.href = tool.href;
+                window.open(appHref(tool.href), '_blank', 'noopener');
             }
         });
 
@@ -1030,11 +879,15 @@
             document.body.classList.add('app-tool');
         }
 
-        var tool = getCurrentTool();
-        injectTopbar(tool);
-        initBackButton();
-        initThemeToggle();
-        initDrawer();
+        var actions = document.querySelector('.tool-hero__actions');
+        if (actions) {
+            var picker = document.createElement('button');
+            picker.type = 'button';
+            picker.className = 'btn btn-ghost';
+            picker.dataset.commandToggle = '';
+            picker.textContent = 'Find PDF tools';
+            actions.appendChild(picker);
+        }
         initCommandPalette();
 
         renderCategoryTabs();

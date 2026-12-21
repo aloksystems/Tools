@@ -73,6 +73,8 @@
     const card = document.createElement("a");
     card.className = "image-tool-card";
     card.href = tool.demo;
+    card.target = "_blank";
+    card.rel = "noopener";
     card.setAttribute("aria-label", `Open ${tool.name}`);
 
     const top = document.createElement("div");
@@ -189,6 +191,7 @@
     }
 
     event.preventDefault();
+    if (!search.offsetParent) document.querySelector(".ec-search-toggle")?.click();
     search.focus();
     search.value += event.key;
     search.dispatchEvent(new Event("input", { bubbles: true }));

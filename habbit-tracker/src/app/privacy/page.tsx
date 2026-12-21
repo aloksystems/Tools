@@ -83,8 +83,8 @@ export default function PrivacyPage() {
         <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
           This app is a personal productivity tool. This policy explains what data we
           process and how we protect it. Contact us at{" "}
-          <a href="mailto:helloalokmail@gmail.com" className="font-medium text-accent underline">
-            helloalokmail@gmail.com
+          <a href="mailto:elseaiofficial@gmail.com" className="font-medium text-accent underline">
+            elseaiofficial@gmail.com
           </a>{" "}
           for any privacy request.
         </p>
@@ -110,8 +110,8 @@ export default function PrivacyPage() {
 
       <p className="mt-10 border-t border-zinc-200 pt-6 text-sm text-zinc-400 dark:border-zinc-800">
         Questions? Contact{" "}
-        <a href="mailto:helloalokmail@gmail.com" className="font-medium text-accent underline">
-          helloalokmail@gmail.com
+        <a href="mailto:elseaiofficial@gmail.com" className="font-medium text-accent underline">
+          elseaiofficial@gmail.com
         </a>{" "}
         · <Link href="/" className="font-medium text-accent underline">Back to app</Link>
       </p>
