@@ -35,15 +35,18 @@ jobs:
           foreach ($engine in '7zip','ffmpeg','libreoffice','pdfium','qpdf','tesseract') {
             Copy-Item -LiteralPath (Join-Path $root $engine) -Destination resources -Recurse -ErrorAction Stop
           }
-      - run: npm run tauri build
+      - name: Build lightweight installer
+        run: |
+          $config = Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json
+          $config.bundle.resources = @{ '../resources/licenses' = 'resources/licenses/'; '../THIRD-PARTY-NOTICES.md' = 'resources/licenses/THIRD-PARTY-NOTICES.md' }
+          $config | ConvertTo-Json -Depth 20 | Set-Content src-tauri/tauri.conf.json
+          npm run tauri build
       - name: Prepare installer and checksum
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $setup = Get-Item src-tauri/target/release/bundle/nsis/*.exe -ErrorAction Stop
-          $name = "Universal-Converter-Setup-$version.exe"
-          New-Item -ItemType Directory release
-          Copy-Item $setup.FullName "release/$name"
-          "$((Get-FileHash "release/$name").Hash.ToLower())  $name" | Set-Content release/checksums.txt
+          node scripts/package-release.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
+          if (!(Test-Path "release/Universal-Converter-Setup-$version.exe")) { throw 'Installer missing' }
           $version | Set-Content release/version.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -65,4 +68,4 @@ jobs:
         run: |
           version=$(tr -d '\r\n' < version.txt)
           sha256sum -c checksums.txt
-          gh release create "converter-v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Universal Converter $version for Windows" --notes "Unsigned Windows x64 installer with bundled conversion engines. Includes improved back navigation, engine download links, and new clear controls." *.exe checksums.txt
+          gh release create "converter-v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Universal Converter $version for Windows" --notes "Unsigned Windows x64. Setup.exe is lightweight and requires separate external engines. The portable ZIP includes engines. Extract the entire ZIP before running. Includes improved back navigation, engine download links, and new clear controls." *.exe *.zip checksums.txt
