@@ -151,3 +151,48 @@
     background-clip: content-box;
   }
 }
+
+@media (max-width: 640px) {
+  #root > div {
+    height: 100dvh;
+    flex-direction: column;
+  }
+
+  #root > div > nav {
+    width: 100%;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0.75rem 0;
+  }
+
+  #root > div > nav > div:first-child {
+    margin-bottom: 0.35rem;
+    padding: 0 0.25rem;
+  }
+
+  #root > div > nav > ul {
+    max-width: 100%;
+    flex-direction: row;
+    gap: 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.5rem;
+    scrollbar-width: thin;
+  }
+
+  #root > div > nav > ul > li {
+    flex: 0 0 auto;
+  }
+
+  #root > div > main {
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  #root > div > main > .mx-auto {
+    padding: 1rem;
+  }
+}

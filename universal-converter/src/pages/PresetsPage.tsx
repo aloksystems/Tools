@@ -1,6 +1,8 @@
+import { BackButton } from '@/components/layout/BackButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog-context'
 import { Input } from '@/components/ui/input'
 import { SettingsJsonField, FormatSelect, formatError, parseSettingsJson, settingsText } from '@/features/tools/shared'
 import { pickAnyFilesDialog, pickSavePath } from '@/hooks/useFilesDrop'
@@ -58,6 +60,7 @@ function draftFrom(preset: Preset): Draft {
 }
 
 export function PresetsPage() {
+  const confirm = useConfirmDialog()
   const [presets, setPresets] = useState<Preset[]>([])
   const [query, setQuery] = useState('')
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -132,7 +135,12 @@ export function PresetsPage() {
   }
 
   const remove = async (preset: Preset) => {
-    if (!window.confirm(`Delete the preset “${preset.name}”?`)) return
+    const confirmed = await confirm(`Delete the preset “${preset.name}”?`, {
+      title: 'Delete preset',
+      kind: 'warning',
+      confirmLabel: 'Delete preset',
+    })
+    if (!confirmed) return
     try {
       await api.deletePreset(preset.id)
       if (draft?.id === preset.id) setDraft(null)
@@ -191,6 +199,7 @@ export function PresetsPage() {
     <div className="mx-auto flex max-w-4xl flex-col gap-5 p-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
+          <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
           <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
             <Sparkles className="size-5" />
             Presets

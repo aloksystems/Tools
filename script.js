@@ -359,6 +359,10 @@ class ToolsApp {
 
   card(project) {
     const targetUrl = project.demo || project.repo || "#";
+    const emailShareHref =
+      targetUrl === "#"
+        ? ""
+        : `mailto:?subject=${encodeURIComponent(`A tool you might like: ${project.name}`)}&body=${encodeURIComponent(`I thought you might find this useful: ${project.name}\n${targetUrl}`)}`;
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
     const iconMarkup = project.logo
@@ -385,6 +389,13 @@ class ToolsApp {
           <p class="tool-desc">${escapeHtml(project.description)}</p>
         </a>
         ${downloadLinks}
+        ${emailShareHref ? `<a class="tool-share" href="${escapeHtml(emailShareHref)}" aria-label="Share ${escapeHtml(project.name)} by email">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
+          <span>Email this tool</span>
+        </a>` : ""}
       </div>
     `;
   }

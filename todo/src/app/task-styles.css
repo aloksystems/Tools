@@ -895,6 +895,22 @@ kbd {
   border-top: 1px solid var(--border);
   background: var(--surface-2);
 }
+.panel-footer-actions { display: flex; align-items: center; gap: 8px; }
+.detail-read-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.detail-read-title { font-size: 1.15rem; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.detail-read-title.completed { color: var(--text-3); text-decoration: line-through; }
+.detail-read-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.detail-read-notes { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.6; color: var(--text-2); padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.detail-read-empty { font-size: .88rem; color: var(--text-3); font-style: italic; }
+.meta-reminder { color: var(--accent); font-weight: 600; }
+.reminder-current { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); border-radius: var(--radius-sm); background: var(--accent-soft); }
+.reminder-current-text { display: inline-flex; align-items: center; gap: 7px; font-size: .86rem; font-weight: 600; color: var(--accent); }
+.reminder-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.reminder-editor input[type="datetime-local"] { flex: 1 1 190px; min-width: 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font-size: .86rem; }
+.reminder-editor input[type="datetime-local"]:focus { border-color: var(--accent); box-shadow: var(--ring); }
+.reminder-permission-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 0; font-size: .8rem; font-weight: 600; color: var(--accent); }
+.reminder-permission-link:hover { text-decoration: underline; }
+.reminder-permission-note { margin-top: 6px; font-size: .78rem; color: var(--text-3); }
 
 /* ============================================================
    TOAST

@@ -1,3 +1,4 @@
+import { BackButton } from '@/components/layout/BackButton'
 import { Dropzone } from '@/components/conversion/Dropzone'
 import { FileList } from '@/components/conversion/FileList'
 import { Button } from '@/components/ui/button'
@@ -156,16 +157,19 @@ export function QuickPage() {
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-5 p-6">
-      <header className="flex items-start gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-          <Zap className="size-5" />
-        </div>
-        <div>
-          <h1 className="text-xl font-semibold tracking-tight">Quick convert</h1>
-          <p className="text-sm text-muted-foreground">
-            Drop anything and each group converts with its engine&apos;s defaults. For page
-            ranges, encryption, trimming or OCR, open the dedicated page instead.
-          </p>
+      <header>
+        <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
+        <div className="flex items-start gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+            <Zap className="size-5" />
+          </div>
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight">Quick convert</h1>
+            <p className="text-sm text-muted-foreground">
+              Drop anything and each group converts with its engine&apos;s defaults. For page
+              ranges, encryption, trimming or OCR, open the dedicated page instead.
+            </p>
+          </div>
         </div>
       </header>
 

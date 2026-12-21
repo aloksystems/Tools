@@ -1,3 +1,4 @@
+import { BackButton } from '@/components/layout/BackButton'
 import { EngineNotice } from '@/components/conversion-settings/EngineNotice'
 import { Dropzone } from '@/components/conversion/Dropzone'
 import { FileList } from '@/components/conversion/FileList'
@@ -180,12 +181,13 @@ export function ConverterPage({
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-5 p-6">
       <header>
+        <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
         <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
         <p className="text-sm text-muted-foreground">{description}</p>
       </header>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="flex flex-col gap-4">
+      <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="flex min-w-0 flex-col gap-4">
           <Dropzone page={page} accepts={accepts} fileCount={workspace.files.length} />
           <FileList page={page} files={workspace.files} />
           {Studio ? (
@@ -198,7 +200,7 @@ export function ConverterPage({
           ) : null}
         </div>
 
-        <Card className="h-fit">
+        <Card className="h-fit min-w-0">
           <CardHeader>
             <CardTitle className="text-sm">Output</CardTitle>
             <CardDescription>

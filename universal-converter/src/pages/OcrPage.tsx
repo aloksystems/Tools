@@ -1,3 +1,4 @@
+import { BackButton } from '@/components/layout/BackButton'
 import { EngineNotice } from '@/components/conversion-settings/EngineNotice'
 import { Dropzone } from '@/components/conversion/Dropzone'
 import { FileList } from '@/components/conversion/FileList'
@@ -123,6 +124,7 @@ export function OcrPage() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-5 p-6">
       <header>
+        <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
         <h1 className="text-xl font-semibold tracking-tight">OCR</h1>
         <p className="text-sm text-muted-foreground">
           Read text from images and scanned PDFs with the bundled Tesseract engine. Everything runs

@@ -12,6 +12,7 @@ import SavedLinks from "@/components/links/SavedLinks";
 import Vault from "@/components/vault/Vault";
 import EnvVars from "@/components/env/EnvVars";
 import PromptLibrary from "@/components/prompts/PromptLibrary";
+import ReminderScheduler from "@/components/todo/ReminderScheduler";
 
 interface WorkspaceShellProps {
   taskContent: ReactNode;
@@ -53,6 +54,7 @@ export default function WorkspaceShell({ taskContent, defaultTab = "tasks" }: Wo
 
   return (
     <TasksProvider>
+    <ReminderScheduler />
     <div className="app">
       <Sidebar menuOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 

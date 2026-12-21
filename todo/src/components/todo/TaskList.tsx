@@ -5,8 +5,21 @@ import { useTasks } from "@/hooks/useTasks";
 import { Task, TaskFormData, Priority } from "@/types/task";
 import { useToast } from "@/components/ui/Toast";
 import SubtaskList from "@/components/todo/SubtaskList";
-import { Search } from "lucide-react";
+import { Bell, BellOff, Search } from "lucide-react";
 import { getCompletedTasks, selectTasks } from "@/utils/task-views.mjs";
+import {
+  REMINDERS_CHANGED_EVENT,
+  clearRemindersFor,
+  defaultReminderTime,
+  formatReminder,
+  fromLocalInputValue,
+  loadReminders,
+  notificationPermission,
+  requestNotificationPermission,
+  setReminder,
+  toLocalInputValue,
+  type ReminderMap,
+} from "@/utils/reminders";
 
 type Filter = "all" | "active" | "completed";
 type Sort = "manual" | "created" | "due" | "priority" | "alpha";
@@ -120,6 +133,7 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
   const [searchOpen, setSearchOpen] = useState(false);
   const [quickTitle, setQuickTitle] = useState("");
   const [editing, setEditing] = useState<Task | null>(null);
+  const [isEditingDetail, setIsEditingDetail] = useState(false);
   const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
   const [newTaskOpen, setNewTaskOpen] = useState(false);
   const [clearCompletedOpen, setClearCompletedOpen] = useState(false);
@@ -127,8 +141,26 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
   const [newTaskProjectName, setNewTaskProjectName] = useState("");
   const activeProject = initialProject;
   const [detail, setDetail] = useState<TaskFormData>({ title: "", description: "", priority: "medium", due_date: "" });
+  const [reminders, setRemindersState] = useState<ReminderMap>({});
+  const [reminderInput, setReminderInput] = useState("");
+  const [notifPermission, setNotifPermission] = useState<NotificationPermission | "unsupported">("default");
   const quickInputRef = useRef<HTMLInputElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      setRemindersState(loadReminders());
+      setNotifPermission(notificationPermission());
+    };
+    const frame = window.requestAnimationFrame(sync);
+    window.addEventListener(REMINDERS_CHANGED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener(REMINDERS_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
 
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
@@ -196,6 +228,8 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
         return;
       }
     }
+    clearRemindersFor(completedTasks.map((task) => task.id));
+    setRemindersState(loadReminders());
     addToast(`Cleared ${completedTasks.length} completed task${completedTasks.length === 1 ? "" : "s"}`, "success");
   };
 
@@ -217,9 +251,59 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
     }
   };
 
-  const openDetail = (task: Task) => {
+  const openDetail = (task: Task, edit = false) => {
     setEditing(task);
+    setIsEditingDetail(edit);
     setDetail({ title: task.title, description: task.description || "", priority: task.priority, due_date: task.due_date ? task.due_date.slice(0, 10) : "", project: task.project || "" });
+    const existing = loadReminders()[task.id];
+    setReminderInput(existing ? toLocalInputValue(new Date(existing)) : "");
+  };
+
+  const enableNotifications = async () => {
+    const result = await requestNotificationPermission();
+    setNotifPermission(result);
+    if (result === "granted") addToast("Notifications enabled", "success");
+    else if (result === "denied") addToast("Notifications are blocked in your browser settings", "error");
+    else if (result === "unsupported") addToast("This browser does not support notifications", "error");
+  };
+
+  const saveReminder = async (taskId: string, value: string) => {
+    const iso = fromLocalInputValue(value);
+    if (!iso) {
+      setReminder(taskId, null);
+      setRemindersState(loadReminders());
+      addToast("Reminder removed", "info");
+      return;
+    }
+    if (new Date(iso).getTime() <= Date.now()) {
+      addToast("Pick a time in the future", "error");
+      return;
+    }
+    setReminder(taskId, iso);
+    setRemindersState(loadReminders());
+    if (notificationPermission() === "default") {
+      const result = await requestNotificationPermission();
+      setNotifPermission(result);
+    }
+    addToast(`Reminder set for ${formatReminder(iso)}`, "success");
+  };
+
+  const removeReminder = (taskId: string) => {
+    setReminder(taskId, null);
+    setRemindersState(loadReminders());
+    setReminderInput("");
+    addToast("Reminder removed", "info");
+  };
+
+  const closeDetail = () => {
+    setEditing(null);
+    setIsEditingDetail(false);
+  };
+
+  const startEditingDetail = () => {
+    if (!editing) return;
+    setDetail({ title: editing.title, description: editing.description || "", priority: editing.priority, due_date: editing.due_date ? editing.due_date.slice(0, 10) : "", project: editing.project || "" });
+    setIsEditingDetail(true);
   };
 
   const saveDetail = async () => {
@@ -233,7 +317,7 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
     });
     if (result.error) addToast(result.error, "error");
     else {
-      setEditing(null);
+      closeDetail();
       addToast("Task updated", "success");
     }
   };
@@ -241,7 +325,11 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
   const removeTask = async (task: Task) => {
     const result = await deleteTask(task.id);
     if (result.error) addToast(result.error, "error");
-    else addToast("Task deleted", "success");
+    else {
+      clearRemindersFor([task.id]);
+      setRemindersState(loadReminders());
+      addToast("Task deleted", "success");
+    }
   };
 
   const confirmTaskDelete = async () => {
@@ -369,10 +457,15 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
                       {task.due_date && <span className={"meta-item meta-due " + dueClass(task.due_date.slice(0, 10))}><CalendarIcon /> {formatDue(task.due_date.slice(0, 10))}</span>}
                       <span className={"badge " + badgeClass[task.priority]}>{task.priority}</span>
                       {task.project && <span className="project-pill"><span className="dot" style={{ background: projectColor(task.project) }} />{task.project}</span>}
+                      {reminders[task.id] && !task.completed && (
+                        <span className="meta-item meta-reminder" title={`Reminder: ${formatReminder(reminders[task.id])}`}>
+                          <Bell size={12} /> {formatReminder(reminders[task.id])}
+                        </span>
+                      )}
                     </div>
                   </div>
                   <div className="task-actions">
-                    <button className="icon-btn" aria-label="Edit task" title="Edit task" onClick={() => openDetail(task)}><EditIcon /></button>
+                    <button className="icon-btn" aria-label="Edit task" title="Edit task" onClick={() => openDetail(task, true)}><EditIcon /></button>
                     <button className="task-delete-btn" aria-label="Delete task" onClick={() => setTaskToDelete(task)}><TrashIcon /><span>Delete</span></button>
                   </div>
                 </li>
@@ -402,60 +495,150 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
 
       {editing && (
         <>
-          <div className="panel-backdrop" onClick={() => setEditing(null)} />
+          <div className="panel-backdrop" onClick={closeDetail} />
           <aside className="detail-panel" aria-label="Task details">
             <div className="panel-header">
               <div className="panel-heading">
                 <span className="view-icon-badge small" aria-hidden="true"><CheckSquareIcon /></span>
-                <h2>Task details</h2>
+                <h2>{isEditingDetail ? "Edit task" : "Task details"}</h2>
               </div>
-              <button className="icon-btn" onClick={() => setEditing(null)} aria-label="Close panel"><CloseIcon /></button>
+              <button className="icon-btn" onClick={closeDetail} aria-label="Close panel"><CloseIcon /></button>
             </div>
-            <div className="panel-body">
-              <label className="field">
-                <span className="field-label">Title</span>
-                <input value={detail.title} onChange={(e) => setDetail({ ...detail, title: e.target.value })} maxLength={200} />
-              </label>
-              <label className="field">
-                <span className="field-label">Notes</span>
-                <textarea value={detail.description} onChange={(e) => setDetail({ ...detail, description: e.target.value })} rows={4} placeholder="Add details…" />
-              </label>
-              <div className="field">
-                <span className="field-label">Subtasks</span>
-                <SubtaskList
-                  subtasks={tasks.find((task) => task.id === editing.id)?.subtasks || []}
-                  onAdd={(title) => addSubtask(editing.id, title)}
-                  onToggle={(id, completed) => toggleSubtask(id, editing.id, completed)}
-                  onDelete={(id) => deleteSubtask(id, editing.id)}
-                  onUpdate={(id, title) => updateSubtask(id, title)}
-                />
-              </div>
-              <div className="field-row">
-                <label className="field">
-                  <span className="field-label">Due date</span>
-                  <input type="date" value={detail.due_date} onChange={(e) => setDetail({ ...detail, due_date: e.target.value })} />
-                </label>
-                <label className="field">
-                  <span className="field-label">Priority</span>
-                  <select value={detail.priority} onChange={(e) => setDetail({ ...detail, priority: e.target.value as Priority })}>
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                  </select>
-                </label>
-              </div>
-              <label className="field">
-                <span className="field-label">Project</span>
-                <select value={detail.project || ""} onChange={(e) => setDetail({ ...detail, project: e.target.value })}>
-                  <option value="">Inbox</option>
-                  {projects.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
-                </select>
-              </label>
-            </div>
-            <div className="panel-footer">
-              <button className="btn btn-danger-ghost" onClick={() => { setTaskToDelete(editing); setEditing(null); }}>Delete</button>
-              <button className="btn btn-primary" onClick={() => { void saveDetail(); }}>Save changes</button>
-            </div>
+            {isEditingDetail ? (
+              <>
+                <div className="panel-body">
+                  <label className="field">
+                    <span className="field-label">Title</span>
+                    <input value={detail.title} onChange={(e) => setDetail({ ...detail, title: e.target.value })} maxLength={200} />
+                  </label>
+                  <label className="field">
+                    <span className="field-label">Notes</span>
+                    <textarea value={detail.description} onChange={(e) => setDetail({ ...detail, description: e.target.value })} rows={4} placeholder="Add details…" />
+                  </label>
+                  <div className="field">
+                    <span className="field-label">Subtasks</span>
+                    <SubtaskList
+                      subtasks={tasks.find((task) => task.id === editing.id)?.subtasks || []}
+                      onAdd={(title) => addSubtask(editing.id, title)}
+                      onToggle={(id, completed) => toggleSubtask(id, editing.id, completed)}
+                      onDelete={(id) => deleteSubtask(id, editing.id)}
+                      onUpdate={(id, title) => updateSubtask(id, title)}
+                    />
+                  </div>
+                  <div className="field-row">
+                    <label className="field">
+                      <span className="field-label">Due date</span>
+                      <input type="date" value={detail.due_date} onChange={(e) => setDetail({ ...detail, due_date: e.target.value })} />
+                    </label>
+                    <label className="field">
+                      <span className="field-label">Priority</span>
+                      <select value={detail.priority} onChange={(e) => setDetail({ ...detail, priority: e.target.value as Priority })}>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label className="field">
+                    <span className="field-label">Project</span>
+                    <select value={detail.project || ""} onChange={(e) => setDetail({ ...detail, project: e.target.value })}>
+                      <option value="">Inbox</option>
+                      {projects.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <div className="panel-footer">
+                  <button className="btn btn-danger-ghost" onClick={() => { setTaskToDelete(editing); closeDetail(); }}>Delete</button>
+                  <div className="panel-footer-actions">
+                    <button className="btn btn-ghost" onClick={() => setIsEditingDetail(false)}>Cancel</button>
+                    <button className="btn btn-primary" onClick={() => { void saveDetail(); }}>Save changes</button>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="panel-body">
+                  <div className="detail-read-title-row">
+                    <h3 className={"detail-read-title" + (editing.completed ? " completed" : "")}>{editing.title}</h3>
+                    <span className={"badge " + badgeClass[editing.priority]}>{editing.priority}</span>
+                  </div>
+                  <div className="detail-read-meta">
+                    <span className={"meta-item meta-due " + (editing.due_date ? dueClass(editing.due_date.slice(0, 10)) : "")}>
+                      <CalendarIcon /> {editing.due_date ? formatDue(editing.due_date.slice(0, 10)) : "No due date"}
+                    </span>
+                    <span className="project-pill">
+                      <span className="dot" style={{ background: editing.project ? projectColor(editing.project) : "var(--text-3)" }} />
+                      {editing.project || "Inbox"}
+                    </span>
+                    <span className="meta-item">{editing.completed ? "Completed" : "Active"}</span>
+                  </div>
+                  <div className="field">
+                    <span className="field-label">Notes</span>
+                    {editing.description ? (
+                      <p className="detail-read-notes">{editing.description}</p>
+                    ) : (
+                      <p className="detail-read-empty">No notes added.</p>
+                    )}
+                  </div>
+                  <div className="field">
+                    <span className="field-label">Reminder</span>
+                    {reminders[editing.id] ? (
+                      <div className="reminder-current">
+                        <span className="reminder-current-text"><Bell size={14} /> {formatReminder(reminders[editing.id])}</span>
+                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => removeReminder(editing.id)}><BellOff size={14} /> Remove</button>
+                      </div>
+                    ) : (
+                      <p className="detail-read-empty">No reminder set.</p>
+                    )}
+                    <div className="reminder-editor">
+                      <input
+                        type="datetime-local"
+                        value={reminderInput}
+                        onChange={(e) => setReminderInput(e.target.value)}
+                        aria-label="Reminder date and time"
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-ghost btn-sm"
+                        onClick={() => setReminderInput(toLocalInputValue(defaultReminderTime()))}
+                      >
+                        In 30 min
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        disabled={!reminderInput}
+                        onClick={() => { void saveReminder(editing.id, reminderInput); }}
+                      >
+                        Set reminder
+                      </button>
+                    </div>
+                    {notifPermission !== "granted" && notifPermission !== "unsupported" && (
+                      <button type="button" className="reminder-permission-link" onClick={() => { void enableNotifications(); }}>
+                        <Bell size={13} /> Enable browser notifications for alarms
+                      </button>
+                    )}
+                    {notifPermission === "denied" && (
+                      <p className="reminder-permission-note">Notifications are blocked in your browser settings — reminders will still show in-app.</p>
+                    )}
+                  </div>
+                  <div className="field">
+                    <span className="field-label">Subtasks</span>
+                    <SubtaskList
+                      subtasks={tasks.find((task) => task.id === editing.id)?.subtasks || []}
+                      onAdd={(title) => addSubtask(editing.id, title)}
+                      onToggle={(id, completed) => toggleSubtask(id, editing.id, completed)}
+                      onDelete={(id) => deleteSubtask(id, editing.id)}
+                      onUpdate={(id, title) => updateSubtask(id, title)}
+                    />
+                  </div>
+                </div>
+                <div className="panel-footer">
+                  <button className="btn btn-danger-ghost" onClick={() => { setTaskToDelete(editing); closeDetail(); }}>Delete</button>
+                  <button className="btn btn-primary" onClick={startEditingDetail}><EditIcon /> Edit task</button>
+                </div>
+              </>
+            )}
           </aside>
         </>
       )}

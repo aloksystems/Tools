@@ -1,6 +1,8 @@
+import { BackButton } from '@/components/layout/BackButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog-context'
 import { Input } from '@/components/ui/input'
 import { AddFilesButton, PathList } from '@/features/utilities/shared'
 import {
@@ -97,6 +99,7 @@ function runLabel(status: WorkflowRunStatus): string {
 }
 
 export function WorkflowsPage() {
+  const confirm = useConfirmDialog()
   const [workflows, setWorkflows] = useState<WorkflowDefinition[]>([])
   const [runs, setRuns] = useState<WorkflowRun[]>([])
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -180,13 +183,11 @@ export function WorkflowsPage() {
   }
 
   const remove = async (workflow: WorkflowDefinition) => {
-    if (
-      !window.confirm(
-        `Delete the workflow “${workflow.name}”? Files it already produced are untouched.`,
-      )
-    ) {
-      return
-    }
+    const confirmed = await confirm(
+      `Delete the workflow “${workflow.name}”? Files it already produced are untouched.`,
+      { title: 'Delete workflow', kind: 'warning', confirmLabel: 'Delete workflow' },
+    )
+    if (!confirmed) return
     try {
       await api.deleteWorkflow(workflow.id)
       if (draft?.id === workflow.id) setDraft(null)
@@ -232,6 +233,7 @@ export function WorkflowsPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-5 p-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
+          <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
           <h1 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
             <Workflow className="size-5" />
             Workflows

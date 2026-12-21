@@ -39,7 +39,8 @@
       {"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion happens on your device with JavaScript and the canvas element. Files are never sent to a server."}},
       {"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"You can add PNG, JPG, WebP, AVIF, BMP, GIF, TIFF, and HEIC files that the browser can open. Output is available as PNG, JPG, WebP, BMP, and AVIF where the browser supports encoding."}},
       {"@type":"Question","name":"What happens to transparency when converting to JPG?","acceptedAnswer":{"@type":"Answer","text":"JPG has no transparency, so transparent pixels are filled with the background colour you choose. White is used by default. Keep PNG, WebP, or AVIF to preserve transparency."}},
-      {"@type":"Question","name":"Can I convert several images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add multiple images, convert them together, and download each result or all of them in a ZIP file."}}
+      {"@type":"Question","name":"Can I convert several images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add multiple images, convert them together, and download each result or all of them in a ZIP file."}},
+      {"@type":"Question","name":"Can I convert an image to SVG?","acceptedAnswer":{"@type":"Answer","text":"Yes. SVG output wraps the image in a scalable SVG container with the original dimensions, embedding the pixels as a lossless PNG. It is not traced into editable vector paths."}}
     ]
   }
   </script>
@@ -62,7 +63,7 @@
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">ONE IMAGE, ANY FORMAT</p>
       <h1 id="page-title">Image Converter</h1>
-      <p>Convert PNG, JPG, WebP, AVIF, and BMP in seconds, with full control over quality.</p>
+      <p>Convert PNG, JPG, WebP, AVIF, BMP, and SVG in seconds, with full control over quality.</p>
       <div class="privacy-note">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
         Your images are converted on this device and never uploaded.
@@ -124,6 +125,10 @@
               <label class="format-card">
                 <input type="radio" name="output-format" value="bmp">
                 <span class="format-card-body"><span class="format-title">BMP</span><span class="format-desc">Uncompressed 24-bit bitmap</span></span>
+              </label>
+              <label class="format-card">
+                <input type="radio" name="output-format" value="svg">
+                <span class="format-card-body"><span class="format-title">SVG</span><span class="format-desc">Vector wrapper, scales cleanly</span></span>
               </label>
             </div>
             <p id="format-support-note" class="field-help format-support-note" hidden></p>
@@ -225,7 +230,7 @@
       <div class="section-heading"><p class="eyebrow">QUICK GUIDE</p><h2 id="how-title">How to convert an image</h2></div>
       <ol class="steps-grid">
         <li><span>01</span><div><h3>Add your images</h3><p>Drop files, browse your device, or paste an image from the clipboard.</p></div></li>
-        <li><span>02</span><div><h3>Pick a format</h3><p>Choose PNG, JPG, WebP, AVIF, or BMP, then set quality if needed.</p></div></li>
+        <li><span>02</span><div><h3>Pick a format</h3><p>Choose PNG, JPG, WebP, AVIF, BMP, or SVG, then set quality if needed.</p></div></li>
         <li><span>03</span><div><h3>Download the result</h3><p>Save the selected file with its correct extension, or grab all as a ZIP.</p></div></li>
       </ol>
     </section>
@@ -233,7 +238,8 @@
     <section class="content-section faq-section" aria-labelledby="faq-title">
       <div class="section-heading"><p class="eyebrow">HELP AND PRIVACY</p><h2 id="faq-title">Frequently asked questions</h2></div>
       <details><summary>Are my images uploaded?</summary><p>No. Conversion happens on your device with JavaScript and the canvas element. Files are never sent to a server.</p></details>
-      <details><summary>Which formats are supported?</summary><p>You can add PNG, JPG, WebP, AVIF, BMP, GIF, TIFF, and HEIC files that the browser can open. Output is available as PNG, JPG, WebP, BMP, and AVIF where the browser supports encoding.</p></details>
+      <details><summary>Which formats are supported?</summary><p>You can add PNG, JPG, WebP, AVIF, BMP, GIF, TIFF, and HEIC files that the browser can open. Output is available as PNG, JPG, WebP, BMP, SVG, and AVIF where the browser supports encoding.</p></details>
+      <details><summary>How does image to SVG conversion work?</summary><p>SVG output wraps the image in a scalable SVG container with the original dimensions. The pixels are embedded as a lossless PNG inside the SVG, so it scales cleanly but is not traced into editable vector paths.</p></details>
       <details><summary>What happens to transparency when converting to JPG?</summary><p>JPG has no transparency, so transparent pixels are filled with the background colour you choose. White is used by default. Keep PNG, WebP, or AVIF to preserve transparency.</p></details>
       <details><summary>Can I convert several images at once?</summary><p>Yes. Add multiple images, convert them together, and download each result or all of them in a ZIP file.</p></details>
     </section>

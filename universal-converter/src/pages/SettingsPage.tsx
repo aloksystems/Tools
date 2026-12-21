@@ -1,7 +1,9 @@
+import { BackButton } from '@/components/layout/BackButton'
 import { SelectField, SettingRow, SliderField, SwitchField } from '@/components/conversion-settings/controls'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { useConfirmDialog } from '@/components/ui/confirm-dialog-context'
 import { Input } from '@/components/ui/input'
 import { pickAnyFilesDialog, pickDirectoryDialog, pickSavePath } from '@/hooks/useFilesDrop'
 import { useAppStore } from '@/stores/appStore'
@@ -9,7 +11,6 @@ import type { AppInfo, BackupPreview, EngineInfo, ShellIntegration } from '@/typ
 import { api } from '@/utils/api'
 import { formatBytes } from '@/utils/format'
 import { isTauriRuntime } from '@/utils/tauri'
-import { confirm } from '@tauri-apps/plugin-dialog'
 import { isPermissionGranted, requestPermission } from '@tauri-apps/plugin-notification'
 import { openUrl, revealItemInDir } from '@tauri-apps/plugin-opener'
 import {
@@ -48,6 +49,8 @@ const SUPPORT_URL = (() => {
     return null
   }
 })()
+
+const REPOSITORY_URL = 'https://github.com/aloksystems/universal-converter'
 
 function buildSupportSummary(info: AppInfo | null, engines: EngineInfo[]): string {
   const lines = [
@@ -94,6 +97,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
 }
 
 export function SettingsPage() {
+  const confirm = useConfirmDialog()
   const settings = useAppStore((state) => state.settings)
   const save = useAppStore((state) => state.saveSettings)
   const engines = useAppStore((state) => state.engines)
@@ -173,7 +177,11 @@ export function SettingsPage() {
       enabled
         ? 'Add “Convert with Universal Converter” to the Explorer context menu and register the app in Open With? This writes only to HKCU for this Windows account. No default file association is changed, and you can turn it off again here.'
         : 'Remove the Explorer context menu entry and the Open With registration for this account?',
-      { title: 'Explorer integration', kind: enabled ? 'info' : 'warning' },
+      {
+        title: 'Explorer integration',
+        kind: enabled ? 'info' : 'warning',
+        confirmLabel: enabled ? 'Enable integration' : 'Remove integration',
+      },
     )
     if (!confirmed) return
     setBusy('shell')
@@ -235,7 +243,7 @@ export function SettingsPage() {
     const { preview } = backup
     const confirmed = await confirm(
       `Replace the current settings, ${preview.presets} preset(s), ${preview.workflows} workflow(s), ${preview.automationRules} automation rule(s), ${preview.favorites} favorite(s) and ${preview.history} history row(s) with this backup? Current copies are not kept. Your original files are never touched. Automation rules are only accepted when their folders still exist.`,
-      { title: 'Restore backup', kind: 'warning' },
+      { title: 'Restore backup', kind: 'warning', confirmLabel: 'Replace with backup' },
     )
     if (!confirmed) return
     setBusy('restore')
@@ -257,6 +265,7 @@ export function SettingsPage() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5 p-6">
       <header>
+        <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
         <h1 className="text-xl font-semibold tracking-tight">Settings</h1>
         <p className="text-sm text-muted-foreground">Saved to the local database as you change it.</p>
       </header>
@@ -747,6 +756,21 @@ export function SettingsPage() {
               </span>
             )}
           </SettingRow>
+          <SettingRow label="GitHub repository" hint="source code and releases">
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={!isTauriRuntime()}
+              onClick={() => {
+                void openUrl(REPOSITORY_URL).catch((error: unknown) =>
+                  setNotice(error instanceof Error ? error.message : String(error)),
+                )
+              }}
+            >
+              <ExternalLink className="size-3.5" />
+              Open repository
+            </Button>
+          </SettingRow>
           <SettingRow label="Cache" hint="derived preview data only">
             <Button
               size="sm"
@@ -773,7 +797,11 @@ export function SettingsPage() {
               onClick={async () => {
                 const confirmed = await confirm(
                   'Delete every conversion history row? This cannot be undone. Your files and presets are not touched.',
-                  { title: 'Clear conversion history', kind: 'warning' },
+                  {
+                    title: 'Clear conversion history',
+                    kind: 'warning',
+                    confirmLabel: 'Clear history',
+                  },
                 )
                 if (!confirmed) return
                 try {
@@ -797,7 +825,7 @@ export function SettingsPage() {
               onClick={async () => {
                 const confirmed = await confirm(
                   'Reset every setting to its default? Presets, workflows, history and files are kept.',
-                  { title: 'Reset settings', kind: 'warning' },
+                  { title: 'Reset settings', kind: 'warning', confirmLabel: 'Reset settings' },
                 )
                 if (!confirmed) return
                 setBusy('resetting')

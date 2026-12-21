@@ -1,3 +1,4 @@
+import { BackButton } from '@/components/layout/BackButton'
 import { JobTable } from '@/components/conversion/JobTable'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -27,6 +28,7 @@ export function QueuePage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-4 p-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
+          <BackButton className="-ml-2 mb-1 h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground" />
           <h1 className="text-xl font-semibold tracking-tight">Queue</h1>
           <p className="text-sm text-muted-foreground">
             {stats.active} of {stats.limit} slots busy · {counts.queued} waiting ·{' '}

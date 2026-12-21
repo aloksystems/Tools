@@ -46,7 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
     jpg: { mime: 'image/jpeg', label: 'JPG', ext: 'jpg', lossy: true, transparent: false },
     webp: { mime: 'image/webp', label: 'WebP', ext: 'webp', lossy: true, transparent: true },
     avif: { mime: 'image/avif', label: 'AVIF', ext: 'avif', lossy: true, transparent: true },
-    bmp: { mime: 'image/bmp', label: 'BMP', ext: 'bmp', lossy: false, transparent: false }
+    bmp: { mime: 'image/bmp', label: 'BMP', ext: 'bmp', lossy: false, transparent: false },
+    svg: { mime: 'image/svg+xml', label: 'SVG', ext: 'svg', lossy: false, transparent: true }
   };
   const IMAGE_LABELS = {
     'image/jpeg': 'JPG',
@@ -256,7 +257,9 @@ document.addEventListener('DOMContentLoaded', () => {
     qualityGroup.classList.toggle('is-disabled', qualitySlider.disabled);
     qualityHelp.textContent = meta.lossy
       ? 'Affects JPG, WebP, and AVIF output.'
-      : `${meta.label} is lossless — the quality slider does not apply.`;
+      : format === 'svg'
+        ? 'SVG embeds the image as a lossless PNG — the quality slider does not apply.'
+        : `${meta.label} is lossless — the quality slider does not apply.`;
     backgroundOptions.hidden = !(format === 'jpg' || format === 'bmp');
     transparencyText.textContent = format === 'jpg'
       ? 'JPG has no transparency. Transparent areas will be filled with the background colour (white is the default).'
@@ -641,6 +644,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Blob([buffer], { type: 'image/bmp' });
   }
 
+  function canvasToSvg(canvas, width, height) {
+    const dataUrl = canvas.toDataURL('image/png');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><image width="${width}" height="${height}" href="${dataUrl}"/></svg>`;
+    return new Blob([svg], { type: 'image/svg+xml' });
+  }
+
   async function convertItem(item, settings) {
     const image = await loadImage(item.url);
     const width = image.naturalWidth;
@@ -662,6 +671,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let blob;
     if (settings.format === 'bmp') {
       blob = canvasToBmp(canvas);
+    } else if (settings.format === 'svg') {
+      blob = canvasToSvg(canvas, width, height);
     } else if (settings.format === 'avif' && fallbackFormats.has('avif')) {
       blob = await encodeAvifWithWasm(canvas, settings.quality);
     } else {

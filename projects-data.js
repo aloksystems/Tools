@@ -377,7 +377,7 @@
     description:
       "A modern habit tracking app with streak tracking, stats, and charts to build and maintain daily routines. Built with Next.js and Firebase, with an Android app via Capacitor.",
     tags: ["Next.js", "Firebase", "TypeScript", "Habits", "Charts"],
-    demo: "https://habbit-tracker-vjha.vercel.app/",
+    demo: "https://habbit-tracker-lilac-gamma.vercel.app/",
     repo: "https://github.com/aloksystems/habbit-tracker",
     icon: "✓",
     iconColor: "#10B981",
