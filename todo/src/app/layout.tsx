@@ -17,13 +17,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Todo - Simple Tasks, Excellent Execution",
-    template: "%s | Todo",
+    default: "Task Manager - Simple Tasks, Excellent Execution",
+    template: "%s | Task Manager",
   },
   description:
     "A minimal, fast, and beautiful task manager that also stores your links, notes, environment variables, and encrypted credentials.",
-  applicationName: "Todo",
-  authors: [{ name: "Todo" }],
+  applicationName: "Task Manager",
+  authors: [{ name: "Task Manager" }],
   keywords: ["todo", "task manager", "productivity", "notes", "links", "vault"],
   alternates: {
     canonical: "/",
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Todo",
-    title: "Todo - Simple Tasks, Excellent Execution",
+    siteName: "Task Manager",
+    title: "Task Manager - Simple Tasks, Excellent Execution",
     description: "A minimal, fast, and beautiful task manager.",
-    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Todo" }],
+    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Task Manager" }],
   },
   twitter: {
     card: "summary",
-    title: "Todo - Simple Tasks, Excellent Execution",
+    title: "Task Manager - Simple Tasks, Excellent Execution",
     description: "A minimal, fast, and beautiful task manager.",
     images: ["/icon-512.png"],
   },
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "Todo",
+    title: "Task Manager",
     statusBarStyle: "default",
   },
 };
@@ -81,7 +81,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              name: "Todo",
+              name: "Task Manager",
               applicationCategory: "BusinessApplication",
               operatingSystem: "Web",
               description: "A minimal, fast, and beautiful task manager.",

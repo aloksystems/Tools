@@ -156,13 +156,13 @@ class ToolsApp {
   buildQuickChips() {
     if (!this.quickChips) return;
     const shortcuts = [
-      ["QR Code Generator", "Create a QR code"],
-      ["Unit Converter", "Convert units"],
-      ["Age Calculator", "Calculate age"],
+      ["qr-code-generator", "Create a QR code"],
+      ["unit-converter", "Convert units"],
+      ["age-calculator", "Calculate age"],
       ["tempmail", "Temporary email"],
     ];
-    this.quickChips.innerHTML = shortcuts.map(([name, label]) => {
-      const tool = this.projects.find((item) => item.name === name);
+    this.quickChips.innerHTML = shortcuts.map(([id, label]) => {
+      const tool = this.projects.find((item) => item.id === id);
       if (!tool) return "";
       return `<a class="shortcut" target="_blank" rel="noopener" href="${escapeHtml(tool.demo)}">
         <img src="${escapeHtml(tool.logo)}" width="32" height="32" alt="">
@@ -308,6 +308,7 @@ class ToolsApp {
     const query = this.search.toLowerCase();
     const haystack = [
       project.name,
+      ...(project.aliases || []),
       project.description,
       project.category,
       ...(project.tags || []),

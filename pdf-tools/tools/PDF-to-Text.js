@@ -30,7 +30,7 @@ export function render(panel) {
         h('div', { class: 'pw-group__label' }, [h('strong', { text: 'Preview' }), stats]),
         h('div', { class: 'pw-inline' }, [copyButton, txtButton, rtfButton]),
         preview,
-        note('Scanned PDFs contain images, not text. If the preview is empty, run OCR PDF instead.')
+        note('Scanned PDFs contain images, not text. If the preview is empty, run PDF OCR instead.')
     ]));
 
     const passwordBox = passwordPrompt(ws.extra, async (password) => {
@@ -214,7 +214,7 @@ export function render(panel) {
             const words = preview.value.trim() ? preview.value.trim().split(/\s+/).length : 0;
             const empty = pages.filter((page) => !page.text).length;
             if (!preview.value) {
-                ws.setStatus('No selectable text was found. This PDF looks like a scan — use OCR PDF instead.', 'error');
+                ws.setStatus('No selectable text was found. This PDF looks like a scan — use PDF OCR instead.', 'error');
             } else {
                 ws.setStatus('');
             }

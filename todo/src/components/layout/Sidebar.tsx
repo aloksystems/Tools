@@ -166,7 +166,7 @@ export default function Sidebar({ menuOpen, onClose }: SidebarProps) {
             <span className="logo-mark" aria-hidden="true">
               <CheckSquare size={17} />
             </span>
-            <span className="logo-text">Todo</span>
+            <span className="logo-text">Task Manager</span>
           </div>
           <button
             className="icon-btn theme-toggle"

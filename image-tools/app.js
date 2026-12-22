@@ -2,19 +2,19 @@
   "use strict";
 
   const categoryByTool = {
-    "Image Pixel Resizer": "Resize & Edit",
-    "Image Editor": "Resize & Edit",
-    "Image Compressor": "Convert & Optimize",
-    "Image Converter": "Convert & Optimize",
-    "ID Photo Studio": "Create & Extract",
-    "Image to Text OCR": "Create & Extract",
-    "YouTube Thumbnail Downloader": "Create & Extract",
-    "Background Remover": "Create & Extract",
+    "image-pixel-resizer": "Resize & Edit",
+    "image-editor": "Resize & Edit",
+    "image-compressor": "Convert & Optimize",
+    "image-converter": "Convert & Optimize",
+    "id-photo-studio": "Create & Extract",
+    "image-to-text-ocr": "Create & Extract",
+    "youtube-thumbnail-downloader": "Create & Extract",
+    "background-remover": "Create & Extract",
   };
   const categoryOrder = ["Resize & Edit", "Convert & Optimize", "Create & Extract"];
   const tools = projectsData
-    .filter((tool) => tool.category === "Media Tools" && tool.name !== "Number Counting")
-    .map((tool) => ({ ...tool, imageCategory: categoryByTool[tool.name] }));
+    .filter((tool) => tool.site === "image-tools")
+    .map((tool) => ({ ...tool, imageCategory: categoryByTool[tool.id] }));
 
   if (!tools.length || tools.some((tool) => !tool.imageCategory || !tool.demo)) {
     throw new Error("Image Tools catalog is missing a category or destination.");
@@ -128,6 +128,7 @@
         activeCategory === "all" || tool.imageCategory === activeCategory;
       const searchable = [
         tool.name,
+        ...(tool.aliases || []),
         tool.description,
         tool.imageCategory,
         ...(tool.tags || []),

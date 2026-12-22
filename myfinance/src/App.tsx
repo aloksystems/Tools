@@ -329,7 +329,7 @@ function App() {
     return (
       <div className="auth-gate">
         <div className="auth-card">
-          <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>myfinance</span></div>
+          <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>Budget Tracker</span></div>
           <p className="report-subtitle">Loading your workspace…</p>
         </div>
       </div>
@@ -340,7 +340,7 @@ function App() {
     return (
       <div className="auth-gate">
         <div className="auth-card">
-          <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>myfinance</span></div>
+          <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>Budget Tracker</span></div>
           <div><p className="eyebrow">Private cloud finance</p><h2>Sign in to continue</h2><p className="report-subtitle">Your transactions and debts are stored securely in your private Firebase account and stay in sync across your devices.</p></div>
           {error && <div className="alert">{error}<button onClick={() => setError('')} aria-label="Dismiss error"><X size={16} /></button></div>}
           <div className="settings-section"><h3>Sign in</h3><form onSubmit={handleSignIn}><input name="email" type="email" placeholder="Email" required /><PasswordField name="password" placeholder="Password" /><button className="primary-button" type="submit">Sign in</button></form></div>
@@ -353,7 +353,7 @@ function App() {
   return (
     <div className="app-shell">
       <aside className={mobileNav ? 'sidebar open' : 'sidebar'}>
-        <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>myfinance</span></div>
+        <div className="brand"><div className="brand-mark"><CircleDollarSign size={23} /></div><span>Budget Tracker</span></div>
         <nav>
           <button className={`nav-item ${activeView === 'overview' ? 'active' : ''}`} onClick={() => navigate('overview')}><BarChart3 size={18} /> Overview</button>
           <button className={`nav-item ${activeView === 'transactions' ? 'active' : ''}`} onClick={() => navigate('transactions')}><Receipt size={18} /> Transactions</button>

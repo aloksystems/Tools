@@ -139,34 +139,34 @@ const GLYPHS = {
 
 const TOOLS = [
   ["universal-converter", "Universal Converter", "Desktop App"],
-  ["tempmail", "tempmail", "Developer Tools"],
-  ["pdf-tool", "PDF Tool", "Developer Tools"],
+  ["tempmail", "Temp Mail", "Developer Tools"],
+  ["pdf-tool", "PDF Tools", "Developer Tools"],
   ["qr-code-generator", "QR Code Generator", "Developer Tools"],
-  ["formforge", "FormForge", "Productivity"],
-  ["assignment-writer", "Assignment Writer", "Productivity"],
-  ["printgrid", "PrintGrid", "Productivity"],
-  ["todo", "Todo", "Productivity"],
-  ["snapshare", "snapshare", "Productivity"],
+  ["formforge", "Google Form Builder", "Productivity"],
+  ["assignment-writer", "Writing Pacer", "Productivity"],
+  ["printgrid", "Print Layout", "Productivity"],
+  ["todo", "Task Manager", "Productivity"],
+  ["snapshare", "Expiring File Share", "Productivity"],
   ["age-calculator", "Age Calculator", "Productivity"],
-  ["form-builder", "Form Builder", "Productivity"],
+  ["form-builder", "Document Prep", "Productivity"],
   ["unit-converter", "Unit Converter", "Productivity"],
-  ["number-counting", "Number Counting", "Media Tools"],
-  ["image-pixel-resizer", "Image Pixel Resizer", "Media Tools"],
-  ["id-photo-studio", "ID Photo Studio", "Media Tools"],
+  ["number-counting", "Count-Up Video Maker", "Media Tools"],
+  ["image-pixel-resizer", "Image Resizer", "Media Tools"],
+  ["id-photo-studio", "ID Photo Maker", "Media Tools"],
   ["image-compressor", "Image Compressor", "Media Tools"],
   ["image-converter", "Image Converter", "Media Tools"],
-  ["image-to-text-ocr", "Image to Text OCR", "Media Tools"],
+  ["image-to-text-ocr", "Image to Text", "Media Tools"],
   ["image-editor", "Image Editor", "Media Tools"],
-  ["youtube-thumbnail-downloader", "YouTube Thumbnail Downloader", "Media Tools"],
+  ["youtube-thumbnail-downloader", "YouTube Thumbnails", "Media Tools"],
   ["background-remover", "Background Remover", "Media Tools"],
-  ["ai-chatbot", "AI ChatBot", "AI & Chatbots"],
+  ["ai-chatbot", "AI Chat", "AI & Chatbots"],
   ["global-chat", "Global Chat", "AI & Chatbots"],
-  ["dairy-management", "Dairy Management", "Finance & Business"],
-  ["work-hours", "Work Hours", "Finance & Business"],
-  ["myfinance", "MyFinance", "Finance & Business"],
+  ["dairy-management", "Milk Billing", "Finance & Business"],
+  ["work-hours", "Hours & Pay", "Finance & Business"],
+  ["myfinance", "Budget Tracker", "Finance & Business"],
   ["android-apps", "Android Apps", "Android Apps"],
-  ["single-counter", "Single Counter", "Productivity"],
-  ["sb-studio", "SB Studio", "AI & Chatbots"],
+  ["single-counter", "Tally Counter", "Productivity"],
+  ["sb-studio", "YouTube SEO", "AI & Chatbots"],
   ["habit-tracker", "Habit Tracker", "Productivity"],
 ];
 
@@ -176,7 +176,7 @@ function buildSvg(slug, name, category) {
   if (!glyph) throw new Error("Missing glyph for " + slug);
   const gid = "g-" + slug;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="${name}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="${name.replaceAll("&", "&amp;")}">
   <defs>
     <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${from}"/>

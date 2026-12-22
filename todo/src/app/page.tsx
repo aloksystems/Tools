@@ -31,9 +31,9 @@ export default function HomePage() {
       <div className="landing-glow landing-glow-two" aria-hidden="true" />
 
       <header className="landing-header">
-        <Link href="/" className="landing-brand" aria-label="Todo home">
+        <Link href="/" className="landing-brand" aria-label="Task Manager home">
           <span className="landing-brand-mark"><CheckSquare size={19} strokeWidth={2.4} /></span>
-          <span>todo<span className="landing-brand-period">.</span></span>
+          <span>Task Manager<span className="landing-brand-period">.</span></span>
         </Link>
         <div className="landing-header-actions">
           <span className="landing-header-prompt">Already have an account?</span>
@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="landing-hero">
         <div className="landing-copy">
           <div className="landing-eyebrow"><Sparkles size={14} /> YOUR DAY, IN GOOD ORDER</div>
-          <h1>Simple Todo.<br /><span>Excellent execution.</span></h1>
+          <h1>Task Manager.<br /><span>Excellent execution.</span></h1>
           <p className="landing-description">
             A calmer way to get things done. Keep your tasks clear, your focus on what matters, and your day moving forward.
           </p>
@@ -58,7 +58,7 @@ export default function HomePage() {
           <div className="landing-reassurance"><Check size={14} /> Free to use <span /> No clutter, just your tasks</div>
         </div>
 
-        <div className="landing-preview-wrap" aria-label="Preview of the Todo task list">
+        <div className="landing-preview-wrap" aria-label="Preview of the Task Manager task list">
           <div className="landing-preview-orbit landing-preview-orbit-one" />
           <div className="landing-preview-orbit landing-preview-orbit-two" />
           <div className="landing-preview-card">

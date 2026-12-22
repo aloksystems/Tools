@@ -184,7 +184,7 @@ export default function App() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <button onClick={() => navigateTo("/")} className="inline-flex items-center gap-2 font-display text-lg font-bold">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white">S</span>
-            snapshare
+            Expiring File Share
           </button>
           <div className="flex items-center gap-2">
             <button onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))} className="rounded-xl border border-slate-300 bg-white p-2 dark:border-slate-700 dark:bg-slate-900" aria-label="Toggle theme">
@@ -309,7 +309,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200/70 py-8 dark:border-slate-800">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-slate-500 md:flex-row">
-          <p>snapshare � Secure ephemeral transfer platform</p>
+          <p>Expiring File Share</p>
           <p className="inline-flex items-center gap-1"><Check className="h-4 w-4 text-emerald-500" /> Launch-ready UX baseline</p>
         </div>
       </footer>

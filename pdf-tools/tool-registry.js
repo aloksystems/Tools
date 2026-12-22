@@ -10,23 +10,23 @@
     const tools = [
         {
             id: 'Pdf-Size-Reducer',
-            title: 'PDF Size Reducer',
+            title: 'Compress PDF',
             description: 'Shrink a PDF to a target size in KB or MB while keeping the best quality that fits.',
             category: 'organize',
             icon: 'minimize-2',
             href: 'Pdf-Size-Reducer/index.html',
             tips: ['Pick a target such as 200 KB or 1 MB.', 'Choose Balanced to keep text when possible.'],
-            keywords: ['compress', 'reduce', 'size', 'kb', 'mb', 'optimize']
+            keywords: ['compress', 'reduce', 'size', 'kb', 'mb', 'optimize', 'PDF Size Reducer']
         },
         {
             id: 'Merge-PDF',
-            title: 'Merge PDF',
+            title: 'Merge PDFs',
             description: 'Combine PDFs in the order you want, with thumbnails, page ranges, and reordering.',
             category: 'organize',
             icon: 'files',
             href: 'Merge-PDF/index.html',
             tips: ['Drag rows to change the file order.', 'Use a page range to merge only part of a file.'],
-            keywords: ['merge', 'combine', 'join', 'organize']
+            keywords: ['merge', 'combine', 'join', 'organize', 'Merge PDF']
         },
         {
             id: 'Split-PDF',
@@ -70,13 +70,13 @@
         },
         {
             id: 'Reorder-PDF-Pages',
-            title: 'Reorder PDF Pages',
+            title: 'Reorder Pages',
             description: 'Drag thumbnails into a new order, reverse the document, or move pages by buttons.',
             category: 'organize',
             icon: 'arrows-up-down',
             href: 'Reorder-PDF-Pages/index.html',
             tips: ['Drag thumbnails to rearrange them.', 'Use the arrow buttons for precise moves.'],
-            keywords: ['reorder', 'pages', 'organize', 'arrange']
+            keywords: ['reorder', 'pages', 'organize', 'arrange', 'Reorder PDF Pages']
         },
         {
             id: 'Add-Page-Numbers',
@@ -130,13 +130,13 @@
         },
         {
             id: 'Edit-PDF-Text',
-            title: 'Edit PDF Text',
+            title: 'Add Text to PDF',
             description: 'Place new text anywhere on a page, with font, size, colour, and optional whiteout.',
             category: 'edit-review',
             icon: 'text-recognition',
             href: 'Edit-PDF-Text/index.html',
             tips: ['Click the page to place text.', 'Use whiteout to cover the old value first.'],
-            keywords: ['edit', 'text', 'overlay', 'whiteout']
+            keywords: ['edit', 'text', 'overlay', 'whiteout', 'Edit PDF Text']
         },
         {
             id: 'PDF-Metadata-Editor',
@@ -160,23 +160,23 @@
         },
         {
             id: 'PDF-to-JPG',
-            title: 'PDF to JPG',
+            title: 'PDF to Images',
             description: 'Export pages as JPG, PNG, or WebP at 72–300 DPI, individually or as a ZIP.',
             category: 'convert',
             icon: 'photo-scan',
             href: 'PDF-to-JPG/index.html',
             tips: ['Use 150 DPI for sharing and 300 DPI for print.', 'Pick a page range to export only some pages.'],
-            keywords: ['pdf', 'png', 'jpg', 'webp', 'image', 'export']
+            keywords: ['pdf', 'png', 'jpg', 'webp', 'image', 'export', 'PDF to JPG']
         },
         {
             id: 'JPG-to-PDF',
-            title: 'JPG to PDF',
+            title: 'Images to PDF',
             description: 'Combine photos and scans into one PDF with page size, margin, rotation, and quality control.',
             category: 'convert',
             icon: 'photo',
             href: 'JPG-to-PDF/index.html',
             tips: ['Drag image rows to change page order.', 'Use A4 with a small margin for printing.'],
-            keywords: ['jpg', 'png', 'webp', 'images', 'combine', 'convert']
+            keywords: ['jpg', 'png', 'webp', 'images', 'combine', 'convert', 'JPG to PDF']
         },
         {
             id: 'PDF-to-Text',
@@ -200,13 +200,13 @@
         },
         {
             id: 'OCR-PDF',
-            title: 'OCR PDF',
+            title: 'PDF OCR',
             description: 'Recognise text in scans and images with Tesseract, then copy it or save a searchable PDF.',
             category: 'convert',
             icon: 'scan-eye',
             href: 'OCR-PDF/index.html',
             tips: ['English and Hindi are supported.', 'Searchable PDF works best with clean Latin text.'],
-            keywords: ['ocr', 'scan', 'text recognition', 'searchable']
+            keywords: ['ocr', 'scan', 'text recognition', 'searchable', 'OCR PDF']
         },
         {
             id: 'Protect-PDF',

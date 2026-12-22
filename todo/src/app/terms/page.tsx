@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "The terms governing your use of Todo.",
+  description: "The terms governing your use of Task Manager.",
   robots: { index: true, follow: true },
 };
 
@@ -16,11 +16,11 @@ export default function TermsPage() {
         <p className="legal-updated">Last updated: December 2026</p>
 
         <h2>1. Acceptance</h2>
-        <p>By creating an account or using Todo, you agree to these terms.</p>
+        <p>By creating an account or using Task Manager, you agree to these terms.</p>
 
         <h2>2. The service</h2>
         <p>
-          Todo is a personal productivity tool for managing tasks, links, notes, environment variables, and
+          Task Manager is a personal productivity tool for managing tasks, links, notes, environment variables, and
           credentials. It is provided free of charge and &quot;as is&quot;.
         </p>
 

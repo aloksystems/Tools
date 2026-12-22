@@ -1,6 +1,6 @@
 {
-  "name": "MyFinance",
-  "short_name": "MyFinance",
+  "name": "Budget Tracker",
+  "short_name": "Budget Tracker",
   "description": "Private, local-first personal finance tracker",
   "start_url": "/",
   "display": "standalone",

@@ -1,5 +1,5 @@
 /**
- * FormForge — Code.gs
+ * Google Form Builder — Code.gs
  * Entry point, HTML rendering, server-callable orchestration.
  *
  * Execution model: deploy as Web App with Execute as = accessing user so that
@@ -8,9 +8,9 @@
 
 function doGet() {
   var t = HtmlService.createTemplateFromFile('Index');
-  t.appName = 'FormForge';
+  t.appName = 'Google Form Builder';
   return t.evaluate()
-    .setTitle('FormForge — Google Form & Sheet Generator')
+    .setTitle('Google Form Builder — Linked Google Sheets')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 

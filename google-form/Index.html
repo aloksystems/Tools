@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0f766e">
   <meta name="description" content="Turn a validated JSON specification into a real Google Form and linked response spreadsheet, created in your Google account.">
-  <title>FormForge — Google Form Generator</title>
+  <title>Google Form Builder — Linked Google Sheets</title>
   <script>
     try {
       var savedTheme = localStorage.getItem('tools-theme');
@@ -28,8 +28,8 @@
       <a class="ff-brand" href="https://elseai.in/" target="_blank" rel="noopener noreferrer">
         <span class="ff-brand-mark" aria-hidden="true">F</span>
         <span class="ff-brand-copy">
-          <strong>FormForge</strong>
-          <small>Google Form generator</small>
+          <strong>Google Form Builder</strong>
+          <small>Google Forms + Sheets</small>
         </span>
       </a>
       <div class="ff-appbar-actions">
@@ -46,7 +46,7 @@
 
   <main class="ff-wrap" id="main">
     <section class="ff-hero" aria-labelledby="ffPageTitle">
-      <p class="ff-eyebrow">FormForge · Google Workspace</p>
+      <p class="ff-eyebrow">Google Form Builder · Google Workspace</p>
       <h1 class="ff-title" id="ffPageTitle">Turn a spec into a working Google Form.</h1>
       <p class="ff-subtitle">Paste JSON, review the live preview, then create a real Form with a linked response sheet — in your own Google account.</p>
       <div class="ff-hero-actions">
@@ -89,7 +89,7 @@
               <span class="ff-char-count" id="ffCharCount">0 / 262,144 chars</span>
             </div>
             <label class="sr-only" for="ffEditor">JSON specification editor</label>
-            <textarea class="ff-editor" id="ffEditor" spellcheck="false" placeholder='Paste your FormForge JSON here, e.g.&#10;{&#10;  "schemaVersion": "1.0",&#10;  "title": "Student Registration Form",&#10;  ...&#10;}'></textarea>
+            <textarea class="ff-editor" id="ffEditor" spellcheck="false" placeholder='Paste your Google Form Builder JSON here, e.g.&#10;{&#10;  "schemaVersion": "1.0",&#10;  "title": "Student Registration Form",&#10;  ...&#10;}'></textarea>
           </div>
 
           <div class="ff-status" id="ffStatus" role="status" aria-live="polite"><span id="ffStatusText">Not validated yet. Click “Validate JSON”.</span></div>
@@ -135,7 +135,7 @@
         <span class="ff-step" aria-hidden="true">3</span>
         <div>
           <h2 id="ffHowTitle">How it works</h2>
-          <p>ChatGPT writes the spec · FormForge builds the form.</p>
+          <p>ChatGPT writes the spec · Google Form Builder builds the form.</p>
         </div>
       </div>
       <div class="ff-card-body">
@@ -163,8 +163,8 @@
         <p>They are created in the Google account used to authorize and run this web app. Ownership depends on the Apps Script deployment’s “Execute as” setting.</p>
       </details>
       <details>
-        <summary>Does FormForge store my JSON or generated forms?</summary>
-        <p>FormForge has no external database. The JSON is sent to the Apps Script backend only for validation and to create the resources you requested. Generated Forms and Sheets are saved in Google Drive.</p>
+        <summary>Does Google Form Builder store my JSON or generated forms?</summary>
+        <p>Google Form Builder has no external database. The JSON is sent to the Apps Script backend only for validation and to create the resources you requested. Generated Forms and Sheets are saved in Google Drive.</p>
       </details>
       <details>
         <summary>Can I inspect the form before it is created?</summary>
@@ -179,7 +179,7 @@
 
   <footer class="ff-footer">
     <a href="https://elseai.in/" target="_blank" rel="noopener noreferrer">ElseAI Tools</a>
-    · FormForge creates files only in your Google account.
+    · Google Form Builder creates files only in your Google account.
   </footer>
 
   <?!= include('Components'); ?>

@@ -562,8 +562,8 @@ export function closeInfoModal() {
 
 export function showAbout() {
   const content = h("div", { class: "info-body" },
-    h("h3", {}, "What is FormReady?"),
-    h("p", {}, "FormReady is a bulk document preparation workspace. Upload many photos, signatures, certificates and PDFs at once, give each file its own output format, maximum size and dimensions — then process everything and download the results separately or as one ZIP."),
+    h("h3", {}, "What is Document Prep?"),
+    h("p", {}, "Document Prep is a bulk document preparation workspace. Upload many photos, signatures, certificates and PDFs at once, give each file its own output format, maximum size and dimensions — then process everything and download the results separately or as one ZIP."),
     h("h3", {}, "How the workflow works"),
     h("ul", {},
       h("li", {}, "Upload all documents together (JPG, PNG, WEBP, GIF, PDF)."),
@@ -573,11 +573,11 @@ export function showAbout() {
       h("li", {}, "Download files separately or as FormReady_Application_Pack.zip."),
     ),
     h("h3", {}, "About “maximum size”"),
-    h("p", {}, "When you set a target such as “≤ 50 KB”, it is a maximum. FormReady iteratively optimises quality and, if permitted, dimensions until the output meets the limit, then reports whether the requirement was satisfied."),
+    h("p", {}, "When you set a target such as “≤ 50 KB”, it is a maximum. Document Prep iteratively optimises quality and, if permitted, dimensions until the output meets the limit, then reports whether the requirement was satisfied."),
     h("h3", {}, "Bulk defaults & per-file settings"),
     h("p", {}, "Set defaults once (format, maximum size, quality, dimensions, aspect ratio) and every new file uses them. Turn on “Custom settings for this file” to give a single file its own instructions — or clear them any time to fall back to the bulk defaults."),
   );
-  openInfo("About FormReady", content);
+  openInfo("About Document Prep", content);
 }
 
 export function showPrivacy() {

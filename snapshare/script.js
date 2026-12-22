@@ -740,7 +740,7 @@
   function shareViaEmail() {
     var url = shareMenuUrl();
     if (!url) return;
-    var subject = encodeURIComponent('SnapShare — files for you');
+    var subject = encodeURIComponent('Expiring File Share — files for you');
     var body = encodeURIComponent('Here is a link to the files I want to share with you:\n\n' + url + '\n\nIt expires automatically.');
     window.open('mailto:?subject=' + subject + '&body=' + body, '_blank');
   }

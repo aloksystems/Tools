@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Todo - Simple Tasks, Excellent Execution",
-    short_name: "Todo",
+    name: "Task Manager - Simple Tasks, Excellent Execution",
+    short_name: "Task Manager",
     description: "A minimal, fast, and beautiful task manager",
     start_url: "/",
     display: "standalone",

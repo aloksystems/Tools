@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Todo collects, uses, and protects your data.",
+  description: "How Task Manager collects, uses, and protects your data.",
   robots: { index: true, follow: true },
 };
 

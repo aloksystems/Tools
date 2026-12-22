@@ -1,5 +1,6 @@
 ﻿const projectsData = [
   {
+    id: "universal-converter",
     name: "Universal Converter",
     logo: "assets/tools/universal-converter.svg",
     category: "Desktop App",
@@ -15,7 +16,9 @@
   },
   // Developer Tools
   {
-    name: "tempmail",
+    id: "tempmail",
+    name: "Temp Mail",
+    aliases: ["tempmail"],
     logo: "assets/tools/tempmail.svg",
     category: "Developer Tools",
     description:
@@ -27,7 +30,9 @@
     pinned: true,
   },
   {
-    name: "PDF Tool",
+    id: "pdf-tool",
+    name: "PDF Tools",
+    aliases: ["PDF Tool"],
     logo: "assets/tools/pdf-tool.svg",
     category: "Developer Tools",
     description:
@@ -40,6 +45,7 @@
     featured: true,
   },
   {
+    id: "qr-code-generator",
     name: "QR Code Generator",
     logo: "assets/tools/qr-code-generator.svg",
     category: "Developer Tools",
@@ -53,12 +59,14 @@
   },
   // Productivity & Utilities
   {
-    name: "FormForge",
+    id: "formforge",
+    name: "Google Form Builder",
+    aliases: ["FormForge"],
     logo: "assets/tools/formforge.svg",
     category: "Productivity",
     description:
-      "A smart Google Forms and Sheets generator that turns structured JSON specifications into ready-to-use Google Forms and linked Google Spreadsheets. Simply paste your form requirements, preview and edit questions, and generate forms automatically with minimal manual effort.",
-    tags: ["Google Forms", "Google Sheets", "JSON", "Automation"],
+      "Turn JSON into a Google Form and linked response sheet using Google Apps Script. Review and edit questions before creating the form.",
+    tags: ["Google Forms", "Google Sheets", "Apps Script", "JSON", "Automation"],
     demo:
       "https://script.google.com/macros/s/AKfycbx1AGk1GHLlva2hf7tuK4k62JYLaIV-a89vqRsUE9qrykZQp6TseDQURARuwMJ9pZLb/exec",
     icon: "📝",
@@ -66,7 +74,9 @@
     pinned: true,
   },
   {
-    name: "Assignment Writer",
+    id: "assignment-writer",
+    name: "Writing Pacer",
+    aliases: ["Assignment Writer"],
     logo: "assets/tools/assignment-writer.svg",
     category: "Productivity",
     description:
@@ -78,11 +88,13 @@
     pinned: true,
   },
   {
-    name: "PrintGrid",
+    id: "printgrid",
+    name: "Print Layout",
+    aliases: ["PrintGrid"],
     logo: "assets/tools/printgrid.svg",
     category: "Productivity",
     description:
-      "A smart PDF and image printing tool for fitting multiple pages onto fewer physical sheets with customizable N-up grid layouts, live print preview, page reordering, paper settings, automatic sheet calculation, and PDF export.",
+      "Arrange multiple PDF pages or images on a single sheet, preview the layout and export a print-ready PDF.",
     tags: [
       "React",
       "TypeScript",
@@ -98,7 +110,9 @@
     featured: true,
   },
   {
-    name: "Todo",
+    id: "todo",
+    name: "Task Manager",
+    aliases: ["Todo"],
     logo: "assets/tools/todo.svg",
     category: "Productivity",
     description:
@@ -117,7 +131,9 @@
     featured: true,
   },
   {
-    name: "snapshare",
+    id: "snapshare",
+    name: "Expiring File Share",
+    aliases: ["snapshare"],
     logo: "assets/tools/snapshare.svg",
     category: "Productivity",
     description:
@@ -130,6 +146,7 @@
     featured: true,
   },
   {
+    id: "age-calculator",
     name: "Age Calculator",
     logo: "assets/tools/age-calculator.svg",
     category: "Productivity",
@@ -141,7 +158,9 @@
     iconColor: "#F97316",
   },
   {
-    name: "Form Builder",
+    id: "form-builder",
+    name: "Document Prep",
+    aliases: ["Form Builder"],
     logo: "assets/tools/form-builder.svg",
     category: "Productivity",
     description:
@@ -153,6 +172,7 @@
     pinned: true,
   },
   {
+    id: "unit-converter",
     name: "Unit Converter",
     logo: "assets/tools/unit-converter.svg",
     category: "Productivity",
@@ -166,12 +186,14 @@
 
   // Games & Fun
   {
-    name: "Number Counting",
+    id: "number-counting",
+    name: "Count-Up Video Maker",
+    aliases: ["Number Counting"],
     logo: "assets/tools/number-counting.svg",
     category: "Media Tools",
     description:
-      "An interactive number counting application for learning and practicing number skills with engaging visual feedback.",
-    tags: ["JavaScript", "Educational", "Interactive"],
+      "Animate a number between two values, preview the counter and download it as a video.",
+    tags: ["JavaScript", "Animation", "Video"],
     demo: "/number-count/",
     icon: "N",
     iconColor: "#F43F5E",
@@ -179,7 +201,9 @@
 
   // Media Tools
   {
-    name: "Image Pixel Resizer",
+    id: "image-pixel-resizer",
+    name: "Image Resizer",
+    aliases: ["Image Pixel Resizer"],
     logo: "assets/tools/image-pixel-resizer.svg",
     category: "Media Tools",
     site: "image-tools",
@@ -192,7 +216,9 @@
     featured: true,
   },
   {
-    name: "ID Photo Studio",
+    id: "id-photo-studio",
+    name: "ID Photo Maker",
+    aliases: ["ID Photo Studio"],
     logo: "assets/tools/id-photo-studio.svg",
     category: "Media Tools",
     site: "image-tools",
@@ -205,6 +231,7 @@
     featured: true,
   },
   {
+    id: "image-compressor",
     name: "Image Compressor",
     logo: "assets/tools/image-compressor.svg",
     category: "Media Tools",
@@ -218,6 +245,7 @@
     featured: true,
   },
   {
+    id: "image-converter",
     name: "Image Converter",
     logo: "assets/tools/image-converter.svg",
     category: "Media Tools",
@@ -230,7 +258,9 @@
     iconColor: "#6366F1",
   },
   {
-    name: "Image to Text OCR",
+    id: "image-to-text-ocr",
+    name: "Image to Text",
+    aliases: ["Image to Text OCR"],
     logo: "assets/tools/image-to-text-ocr.svg",
     category: "Media Tools",
     site: "image-tools",
@@ -243,6 +273,7 @@
     pinned: true,
   },
   {
+    id: "image-editor",
     name: "Image Editor",
     logo: "assets/tools/image-editor.svg",
     category: "Media Tools",
@@ -255,7 +286,9 @@
     iconColor: "#EC4899",
   },
   {
-    name: "YouTube Thumbnail Downloader",
+    id: "youtube-thumbnail-downloader",
+    name: "YouTube Thumbnails",
+    aliases: ["YouTube Thumbnail Downloader"],
     logo: "assets/tools/youtube-thumbnail-downloader.svg",
     category: "Media Tools",
     site: "image-tools",
@@ -267,6 +300,7 @@
     iconColor: "#F97316",
   },
   {
+    id: "background-remover",
     name: "Background Remover",
     logo: "assets/tools/background-remover.svg",
     category: "Media Tools",
@@ -281,11 +315,13 @@
 
   // AI & Chatbots
   {
-    name: "AI ChatBot",
+    id: "ai-chatbot",
+    name: "AI Chat",
+    aliases: ["AI ChatBot"],
     logo: "assets/tools/ai-chatbot.svg",
     category: "AI & Chatbots",
     description:
-      "A modern web application for chatting with various AI models using the OpenRouter.ai API. The app allows users to select from multiple AI models and maintains chat history for each model.",
+      "Chat with different AI models and keep a separate history for each one.",
     tags: ["Python", "AI", "NLP"],
     demo: "/ai-chatbot/",
     icon: "AI",
@@ -294,6 +330,7 @@
     pinned: true,
   },
   {
+    id: "global-chat",
     name: "Global Chat",
     logo: "assets/tools/global-chat.svg",
     category: "AI & Chatbots",
@@ -307,7 +344,9 @@
 
   // Finance & Business
   {
-    name: "Dairy Management",
+    id: "dairy-management",
+    name: "Milk Billing",
+    aliases: ["Dairy Management"],
     logo: "assets/tools/dairy-management.svg",
     category: "Finance & Business",
     description:
@@ -318,18 +357,22 @@
     iconColor: "#F59E0B",
   },
   {
-    name: "Work Hours",
+    id: "work-hours",
+    name: "Hours & Pay",
+    aliases: ["Work Hours"],
     logo: "assets/tools/work-hours.svg",
     category: "Finance & Business",
     description:
-      "Track work hours, manage productivity, analyze work patterns, and monitor earnings with a clean, responsive interface.",
+      "Add up shifts, weekly hours and estimated pay.",
     tags: ["JavaScript", "Productivity", "Time Tracking"],
     demo: "/work-hour/",
     icon: "W",
     iconColor: "#3B82F6",
   },
   {
-    name: "MyFinance",
+    id: "myfinance",
+    name: "Budget Tracker",
+    aliases: ["MyFinance"],
     logo: "assets/tools/myfinance.svg",
     category: "Finance & Business",
     description:
@@ -342,6 +385,7 @@
     pinned: true,
   },
   {
+    id: "android-apps",
     name: "Android Apps",
     logo: "assets/tools/android-apps.svg",
     category: "Android Apps",
@@ -355,7 +399,9 @@
     featured: true,
   },
   {
-    name: "Single Counter",
+    id: "single-counter",
+    name: "Tally Counter",
+    aliases: ["Single Counter"],
     logo: "assets/tools/single-counter.svg",
     category: "Productivity",
     description:
@@ -366,7 +412,9 @@
     iconColor: "#F43F5E",
   },
   {
-    name: "SB Studio",
+    id: "sb-studio",
+    name: "YouTube SEO",
+    aliases: ["SB Studio"],
     logo: "assets/tools/sb-studio.svg",
     category: "AI & Chatbots",
     description:
@@ -379,6 +427,7 @@
     featured: true,
   },
   {
+    id: "habit-tracker",
     name: "Habit Tracker",
     logo: "assets/tools/habit-tracker.svg",
     category: "Productivity",
