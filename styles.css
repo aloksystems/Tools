@@ -1502,3 +1502,76 @@ select {
 @media (max-width: 565px) {
   .tools-grid { grid-template-columns: 1fr; }
 }
+
+/* Homepage collections and task shortcuts */
+.intro { padding: 24px 0 0; border: 0; }
+.feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 24px;
+  background: radial-gradient(circle at 81% 38%, #7666fa, transparent 47%),
+              linear-gradient(115deg, #171945, #3634aa);
+  color: white;
+}
+.feature svg {
+  position: absolute;
+  z-index: -1;
+  right: 2%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 35%;
+  max-height: 100%;
+  filter: drop-shadow(0 12px 12px #15134540);
+}
+.feature .intro-label { color: #bcffdb; letter-spacing: .18em; margin-bottom: 14px; }
+.feature h1 { font-size: clamp(32px, 3.55vw, 56px); color: white; line-height: 1.06; }
+.feature .intro-copy { color: #e1e5ff; font-size: 16px; margin-top: 12px; }
+.feature nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.feature a {
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: #bcffdb;
+  color: #122642;
+  font-size: 14px;
+  font-weight: 700;
+}
+.feature a + a { background: #ffffff17; color: white; box-shadow: inset 0 0 0 1px #ffffff70; }
+.feature a:hover, .feature a:focus-visible { background: white; color: #272579; }
+#hero-quick-chips { margin-top: 14px; }
+.shortcut { flex-direction: row; align-items: center; gap: 10px; padding: 16px 12px; }
+.shortcut::after { display: none; }
+.shortcut img { flex: none; }
+#tools { padding-top: 32px; }
+#tools .section-title { font-size: 26px; letter-spacing: -.04em; }
+.tools-grid { gap: 16px; }
+.tool-card { border-radius: 18px; padding: 20px; box-shadow: 0 4px 10px #1b216006; }
+.tool-title { font-size: 17px; letter-spacing: -.025em; }
+.tool-icon { width: 40px; height: 40px; }
+.tool-card-top::after {
+  border-radius: 50%;
+  width: 28px;
+  line-height: 28px;
+  background: var(--bg-soft);
+  text-align: center;
+}
+.tool-card:hover .tool-card-top::after { color: var(--surface); background: var(--brand); }
+@media (min-width: 701px) {
+  .feature :is(h1,p) { max-width: 65%; }
+}
+@media (max-width: 700px) {
+  .intro { padding-top: 14px; }
+  .feature svg { width: 104px; top: 12px; right: 6px; transform: none; }
+  .feature h1 { max-width: 68%; font-size: 30px; }
+  .feature .intro-copy { font-size: 14px; }
+  .feature nav { margin-top: 16px; gap: 6px; }
+  .feature a { padding: 12px 10px; font-size: 13px; }
+  .shortcut { padding: 12px 9px; gap: 7px; }
+  .tools-grid { gap: 10px; }
+  #tools { padding-top: 22px; }
+}
+@media (max-width: 370px) {
+  .feature { padding: 18px 14px; }
+  .feature svg { width: 76px; }
+}

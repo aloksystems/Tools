@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    ElseAI Tools — Application
    ============================================================ */
 
@@ -76,7 +76,7 @@ class ToolsApp {
   constructor() {
     this.projects =
       typeof projectsData !== "undefined" && Array.isArray(projectsData)
-        ? projectsData.filter((p) => p.site !== "image-tools")
+        ? projectsData.slice()
         : [];
     this.filter = "all";
     this.search = "";
@@ -156,7 +156,7 @@ class ToolsApp {
   buildQuickChips() {
     if (!this.quickChips) return;
     const shortcuts = [
-      ["qr-code-generator", "Create a QR code"],
+      ["qr-code-generator", "Create QR code"],
       ["unit-converter", "Convert units"],
       ["age-calculator", "Calculate age"],
       ["tempmail", "Temporary email"],
