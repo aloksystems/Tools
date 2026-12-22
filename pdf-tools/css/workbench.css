@@ -1,0 +1,81 @@
+﻿body.premium-ui .pw-result {
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+.phase-report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 440px;
+  overflow: auto;
+  font:
+    14px/1.6 ui-monospace,
+    monospace;
+}
+.phase-stage {
+  min-width: 0;
+  max-width: 100%;
+}
+.phase-stage .pw-toolbar {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.phase-paper {
+  overflow: auto;
+  max-height: 68vh;
+  background: #263446;
+  border-radius: 12px;
+}
+.phase-paper canvas {
+  display: block;
+  width: 100%;
+  margin: auto;
+}
+.phase-paper canvas[hidden],
+.phase-stage[hidden],
+.pw-grid[hidden] {
+  display: none !important;
+}
+.phase-paper canvas.draw {
+  cursor: crosshair;
+  touch-action: none;
+}
+.phase-stage:fullscreen {
+  display: flex;
+  flex-direction: column;
+  background: #101728;
+  color: #fff;
+  padding: 12px;
+}
+.phase-stage:fullscreen .phase-paper {
+  max-height: none;
+  flex: 1;
+  background: transparent;
+}
+.phase-stage:fullscreen canvas {
+  height: 100%;
+  object-fit: contain;
+}
+.phase-stage:fullscreen .pw-toolbar {
+  background: #fff;
+  color: #132442;
+  padding: 6px;
+  border-radius: 12px;
+}
+body.premium-ui .pw textarea.phase-text {
+  height: auto;
+  min-height: 240px;
+  resize: vertical;
+  font:
+    15px/1.6 ui-monospace,
+    monospace;
+}
+.pw,
+.pw-extra,
+.pw-field,
+.tool-panel {
+  min-width: 0;
+}
+.pw-field input[type="file"] {
+  max-width: 100%;
+}

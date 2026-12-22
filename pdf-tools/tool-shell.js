@@ -152,7 +152,7 @@
         renderSidebarTips(document.querySelector('[data-tool-tips]'), tool);
         renderSidebarRecents(document.querySelector('[data-tool-recents]'), toolId);
 
-        import('./tools/' + toolId + '.js')
+        import('./tools/' + (tool.module || toolId) + '.js')
             .then(function (module) {
                 if (module && module.render) {
                     module.render(panel, { tool: tool, registry: registry });

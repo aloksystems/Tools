@@ -1,0 +1,296 @@
+﻿main {
+  --link: #5336b2;
+  --focus: #7e5de5;
+}
+[data-theme="dark"] main {
+  --link: #cbbdff;
+}
+main .intro {
+  position: relative;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #211949, #453099);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+}
+.intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  right: -26px;
+  top: -55px;
+  background: repeating-radial-gradient(
+    ellipse at 25% 58%,
+    transparent 0 14px,
+    #bbaafa69 15px 16px
+  );
+  transform: rotate(-28deg);
+}
+main .intro .label {
+  color: #a2f0cf;
+}
+main .intro h1 {
+  font-size: clamp(28px, 3.7vw, 46px);
+}
+main .intro p {
+  color: #ebe7ff;
+  max-width: 76%;
+  margin-bottom: 0;
+}
+main h2 {
+  font-size: 21px;
+}
+main .tile span {
+  font-size: 19px;
+}
+main .tile:hover {
+  box-shadow: 0 6px 12px #2417450c;
+}
+.desk {
+  grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr);
+  align-items: start;
+}
+#settings,
+.preview {
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  background: var(--panel);
+  padding: 22px;
+  min-width: 0;
+}
+.top,
+.actions,
+.picker,
+.metric,
+.measure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.top {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.top h2 {
+  margin: 0;
+  font-size: 18px;
+}
+#fields {
+  margin-top: 20px;
+  gap: 15px;
+}
+#fields .wide,
+#fields .setting:only-child {
+  grid-column: 1/-1;
+}
+#fields .setting {
+  min-width: 0;
+}
+#fields input,
+#fields select {
+  height: 44px;
+  padding: 8px;
+}
+#fields input[type="range"] {
+  height: 18px;
+  padding: 0;
+  accent-color: var(--focus);
+  cursor: pointer;
+}
+#fields input[type="color"] {
+  width: 37px;
+  min-width: 37px;
+  padding: 3px;
+  cursor: pointer;
+}
+#fields .picker input:first-child {
+  font: 14px monospace;
+  padding: 5px;
+}
+#fields input[type="file"] {
+  font-size: 13px;
+}
+#fields textarea {
+  min-height: 140px;
+}
+#settings button,
+.actions button {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 10px 13px;
+}
+#save {
+  background: #5940c6;
+  color: #fff;
+}
+#copy {
+  margin: 0;
+  border: 1px solid var(--edge);
+}
+#detail {
+  font-size: 13px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+#message {
+  color: var(--link);
+  font-size: 14px;
+}
+#output,
+#fields textarea {
+  resize: vertical;
+  font:
+    14px/1.55 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#stage {
+  background: #f0f0fa;
+  color: #202144;
+  border-radius: 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 274px;
+  max-height: 480px;
+  overflow: auto;
+  margin: 16px 0 20px;
+  overflow-wrap: anywhere;
+}
+#stage.glass {
+  background:
+    radial-gradient(circle at 32% 28%, #ffc28e 0 21%, transparent 21.5%),
+    radial-gradient(circle at 66% 75%, #a2f0cf 0 22%, transparent 22.5%),
+    linear-gradient(120deg, #28186c, #8467f4);
+}
+#stage .shape {
+  width: 58%;
+  height: 155px;
+  border-radius: 20px;
+  background: white;
+}
+.demo-button {
+  max-width: 100%;
+  text-align: center;
+}
+.headline {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  text-align: center;
+  margin: 12px;
+}
+.sample {
+  padding: 20px;
+  width: 100%;
+  text-align: center;
+}
+#stage.swatches {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.swatches > div {
+  flex: 1 0 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 9px;
+  padding: 12px;
+}
+.swatches strong {
+  font: 600 14px monospace;
+}
+#stage.metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 22px;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.metric {
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #20214426;
+}
+.measure span {
+  min-width: 66px;
+  font: 13px monospace;
+}
+.measure b {
+  height: 15px;
+  background: #6244d8;
+  border-radius: 4px;
+  max-width: calc(100% - 72px);
+}
+.golden {
+  min-height: 120px;
+  border-radius: 12px;
+}
+#stage canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 460px;
+}
+#stage img {
+  display: block;
+  max-width: none;
+}
+[data-tool^="svg-"] #stage {
+  justify-items: start;
+  background: repeating-conic-gradient(#d8d7e6 0 25%, #fefeff 0 50%) 0 0/20px
+    20px;
+}
+@media (max-width: 810px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  main .intro::after {
+    opacity: 0.3;
+  }
+  main .intro p {
+    max-width: 100%;
+  }
+}
+@media (max-width: 520px) {
+  main .intro {
+    padding: 20px;
+  }
+  #settings,
+  .preview {
+    padding: 15px;
+  }
+  #fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #stage {
+    min-height: 195px;
+  }
+  .actions button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  #fields .picker {
+    gap: 3px;
+  }
+  #fields input[type="color"] {
+    min-width: 31px;
+    width: 31px;
+  }
+  #fields .picker input:first-child {
+    font-size: 13px;
+  }
+  #fields label {
+    font-size: 13px;
+  }
+}

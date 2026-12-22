@@ -240,6 +240,532 @@
         }
     ];
 
+    // Phase 5 start
+    tools.push(...[
+        {
+            "id": "pdf-reverse",
+            "title": "Reverse PDF Pages",
+            "description": "Save pages in reverse order, starting with the last page.",
+            "category": "organize",
+            "href": "pdf-reverse/index.html",
+            "icon": "files",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "reverse"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-duplicate",
+            "title": "Duplicate PDF Pages",
+            "description": "Insert copies immediately after each selected page.",
+            "category": "organize",
+            "href": "pdf-duplicate/index.html",
+            "icon": "files",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "duplicate"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-extract-odd-even",
+            "title": "Extract Odd or Even Pages",
+            "description": "Save alternating pages as a separate PDF.",
+            "category": "organize",
+            "href": "pdf-extract-odd-even/index.html",
+            "icon": "files",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "extract",
+                "odd",
+                "even"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-delete-blank",
+            "title": "Remove Pages by Range",
+            "description": "Remove selected page numbers and ranges from a PDF.",
+            "category": "organize",
+            "href": "pdf-delete-blank/index.html",
+            "icon": "files",
+            "tips": [
+                "Use comma-separated page numbers or ranges such as 1, 3-5. This does not detect blank pages.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "delete",
+                "blank"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-interleave",
+            "title": "Merge Front and Back Scans",
+            "description": "Alternate pages from two PDFs. Reverse the back scans if needed.",
+            "category": "organize",
+            "href": "pdf-interleave/index.html",
+            "icon": "files",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "interleave"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-n-up",
+            "title": "N-up PDF",
+            "description": "Arrange two, four or six pages on each A4 or Letter sheet.",
+            "category": "organize",
+            "href": "pdf-n-up/index.html",
+            "icon": "files",
+            "tips": [
+                "Creates image-based pages at 144 dpi. Text selection, links and live forms are not preserved.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "n",
+                "up"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-booklet",
+            "title": "PDF Booklet Maker",
+            "description": "Arrange pairs of pages for folded duplex printing with blank padding.",
+            "category": "organize",
+            "href": "pdf-booklet/index.html",
+            "icon": "files",
+            "tips": [
+                "Creates image-based pages at 144 dpi. Text selection, links and live forms are not preserved.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "booklet"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-margins",
+            "title": "Add Margins to PDF",
+            "description": "Expand each sheet with equal white margins measured in millimetres.",
+            "category": "organize",
+            "href": "pdf-margins/index.html",
+            "icon": "files",
+            "tips": [
+                "Creates image-based pages at 144 dpi. Text selection, links and live forms are not preserved.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "margins"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-resize",
+            "title": "Resize PDF Pages",
+            "description": "Fit pages proportionally to A4, Letter or A3 sheets.",
+            "category": "organize",
+            "href": "pdf-resize/index.html",
+            "icon": "files",
+            "tips": [
+                "Creates image-based pages at 144 dpi. Text selection, links and live forms are not preserved.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "resize"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-images",
+            "title": "Extract PDF Images",
+            "description": "Download embedded raster images as PNGs in a ZIP.",
+            "category": "convert",
+            "href": "pdf-images/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Exports decoded image pixels, not full-page screenshots. Vector art and masks are excluded.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "images"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-attachments",
+            "title": "PDF Attachment Extractor",
+            "description": "Save embedded document attachments in a ZIP.",
+            "category": "convert",
+            "href": "pdf-attachments/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Inspect filenames before opening any attachment.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "attachments"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-to-html",
+            "title": "PDF to HTML",
+            "description": "Export selectable text as a standalone HTML document grouped by page.",
+            "category": "convert",
+            "href": "pdf-to-html/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Text only. Use OCR first for scanned pages.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "to",
+                "html"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "text-to-pdf",
+            "title": "Text to PDF",
+            "description": "Turn UTF-8 text into a paginated A4 PDF.",
+            "category": "convert",
+            "href": "text-to-pdf/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Upload a text file or paste text below. Output uses rendered pages.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "text",
+                "to",
+                "pdf"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "markdown-to-pdf",
+            "title": "Markdown to PDF",
+            "description": "Convert headings, lists, emphasis and code blocks to printable A4 pages.",
+            "category": "convert",
+            "href": "markdown-to-pdf/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Supports common Markdown formatting. Images and raw HTML are not loaded.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "markdown",
+                "to",
+                "pdf"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-add-date",
+            "title": "Add Date to PDF",
+            "description": "Stamp a date on selected pages with a choice of position.",
+            "category": "edit-review",
+            "href": "pdf-add-date/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "add",
+                "date"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-header-footer",
+            "title": "PDF Header and Footer",
+            "description": "Apply running titles and page numbers to selected pages.",
+            "category": "edit-review",
+            "href": "pdf-header-footer/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Insert {page} for the page number and {total} for the page count.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "header",
+                "footer"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-bates",
+            "title": "Bates Numbering",
+            "description": "Add sequential reference numbers with a prefix and zero padding.",
+            "category": "edit-review",
+            "href": "pdf-bates/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "bates"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-flatten",
+            "title": "Flatten PDF Form",
+            "description": "Turn filled AcroForm fields into fixed page content.",
+            "category": "edit-review",
+            "href": "pdf-flatten/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Review field appearances before sharing. XFA forms are not supported.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "flatten"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-compare",
+            "title": "Compare PDFs",
+            "description": "Find changed pages by comparing page dimensions, rendered pixels and extracted text.",
+            "category": "edit-review",
+            "href": "pdf-compare/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "compare"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-viewer",
+            "title": "PDF Viewer",
+            "description": "Browse pages and zoom in or out without uploading the document.",
+            "category": "edit-review",
+            "href": "pdf-viewer/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "viewer"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-presentation",
+            "title": "PDF Presentation Mode",
+            "description": "Present one page at a time with fullscreen and arrow key controls.",
+            "category": "edit-review",
+            "href": "pdf-presentation/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "presentation"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-screenshot",
+            "title": "PDF Screenshot",
+            "description": "Render a selected page to a PNG at your chosen resolution.",
+            "category": "edit-review",
+            "href": "pdf-screenshot/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "screenshot"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-annotate",
+            "title": "PDF Annotator",
+            "description": "Draw highlights, outlines and notes directly onto a preview.",
+            "category": "edit-review",
+            "href": "pdf-annotate/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Drag to mark an area. Notes and shapes are saved as page content.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "annotate"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-redact",
+            "title": "Redact PDF",
+            "description": "Draw opaque rectangles and rebuild all pages from the covered pixels.",
+            "category": "edit-review",
+            "href": "pdf-redact/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Only marked areas are covered. Review the exported pages carefully. Creates image-based pages at 144 dpi. Text selection, links and live forms are not preserved.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "redact"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-word-counter",
+            "title": "PDF Word Counter",
+            "description": "Count words and characters by page from selectable text.",
+            "category": "edit-review",
+            "href": "pdf-word-counter/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "word",
+                "counter"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-version",
+            "title": "PDF Version Checker",
+            "description": "Read the PDF header version and any catalog version override.",
+            "category": "edit-review",
+            "href": "pdf-version/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "version"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-size-analyzer",
+            "title": "PDF Size Analyzer",
+            "description": "Find the largest stored streams and compare image, font and content sizes.",
+            "category": "edit-review",
+            "href": "pdf-size-analyzer/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "size",
+                "analyzer"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-structure",
+            "title": "PDF Structure Inspector",
+            "description": "Inspect indirect objects, page references and stream filters.",
+            "category": "edit-review",
+            "href": "pdf-structure/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "structure"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-fonts",
+            "title": "PDF Font Inspector",
+            "description": "List font objects, subtypes, encodings and embedded font programs.",
+            "category": "edit-review",
+            "href": "pdf-fonts/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "fonts"
+            ],
+            "module": "workbench"
+        },
+        {
+            "id": "pdf-color-space",
+            "title": "PDF Color Space Inspector",
+            "description": "Inspect declared color resources and image color spaces.",
+            "category": "edit-review",
+            "href": "pdf-color-space/index.html",
+            "icon": "file-text",
+            "tips": [
+                "Choose a PDF without a password.",
+                "Keep the source document and review your output before sharing."
+            ],
+            "keywords": [
+                "pdf",
+                "color",
+                "space"
+            ],
+            "module": "workbench"
+        }
+    ]);
+    // Phase 5 end
     function getToolById(id) {
         return tools.find(function (tool) {
             return tool.id === id || tool.href === id;

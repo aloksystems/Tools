@@ -1,0 +1,116 @@
+﻿const catalog = [
+  {
+    name: "Caption Formatter",
+    id: "caption-formatter",
+    section: "Writing",
+    description: "Clean up pasted captions and adjust paragraph spacing.",
+  },
+  {
+    name: "Hashtag Formatter",
+    id: "hashtag-formatter",
+    section: "Writing",
+    description:
+      "Make a unique set of hashtags from words or comma-separated phrases.",
+  },
+  {
+    name: "Instagram Post (1080×1080)",
+    id: "instagram-post-image",
+    section: "Image studio",
+    size: [1080, 1080],
+    description: "Compose and export a PNG for Instagram Post.",
+  },
+  {
+    name: "Instagram Story (1080×1920)",
+    id: "instagram-story-image",
+    section: "Image studio",
+    size: [1080, 1920],
+    description: "Compose and export a PNG for Instagram Story.",
+  },
+  {
+    name: "Line Break Formatter",
+    id: "line-break-formatter",
+    section: "Writing",
+    description: "Join lines or change the spacing between them.",
+  },
+  {
+    name: "LinkedIn Banner (1584×396)",
+    id: "linkedin-banner-image",
+    section: "Image studio",
+    size: [1584, 396],
+    description: "Compose and export a PNG for LinkedIn Banner.",
+  },
+  {
+    name: "LinkedIn Post (1200×627)",
+    id: "linkedin-post-image",
+    section: "Image studio",
+    size: [1200, 627],
+    description: "Compose and export a PNG for LinkedIn Post.",
+  },
+  {
+    name: "Open Graph Image (1200×630)",
+    id: "og-image-maker",
+    section: "Image studio",
+    size: [1200, 630],
+    description: "Compose and export a PNG for Open Graph Image.",
+  },
+  {
+    name: "Profile Picture Maker",
+    id: "profile-picture-maker",
+    section: "Image studio",
+    description: "Compose and export a PNG for Profile Picture.",
+  },
+  {
+    name: "Social Character Counter",
+    id: "social-character-counter",
+    section: "Writing",
+    description: "Count characters and words against a custom limit.",
+  },
+  {
+    name: "Social Image Maker",
+    id: "social-image-maker",
+    section: "Image studio",
+    description: "Compose and export a PNG for Social Image.",
+  },
+  {
+    name: "Social Image Resizer",
+    id: "social-image-resizer",
+    section: "Image studio",
+    description: "Compose and export a PNG for Social Image Resizer.",
+  },
+  {
+    name: "Thread Splitter",
+    id: "thread-splitter",
+    section: "Writing",
+    description:
+      "Split a draft into numbered posts within your character limit.",
+  },
+  {
+    name: "X / Twitter Header (1500×500)",
+    id: "x-header-image",
+    section: "Image studio",
+    size: [1500, 500],
+    description: "Compose and export a PNG for X / Twitter Header.",
+  },
+  {
+    name: "X / Twitter Post Image (1600×900)",
+    id: "x-post-image",
+    section: "Image studio",
+    size: [1600, 900],
+    description: "Compose and export a PNG for X / Twitter Post Image.",
+  },
+  {
+    name: "YouTube Banner (2560×1440)",
+    id: "youtube-banner-image",
+    section: "Image studio",
+    size: [2560, 1440],
+    description: "Compose and export a PNG for YouTube Banner.",
+  },
+  {
+    name: "YouTube Thumbnail (1280×720)",
+    id: "youtube-thumbnail-image",
+    section: "Image studio",
+    size: [1280, 720],
+    description: "Compose and export a PNG for YouTube Thumbnail.",
+  },
+];
+if (typeof module !== "undefined") module.exports = catalog;

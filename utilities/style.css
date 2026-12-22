@@ -1,0 +1,253 @@
+﻿body {
+  --bg: #f5f7fb;
+  --ink: #172942;
+  --soft: #53637a;
+  --panel: white;
+  --edge: #d9e1ea;
+  --link: #10685e;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+[data-theme="dark"] body {
+  --bg: #101827;
+  --ink: #edf5ff;
+  --soft: #bbcade;
+  --panel: #19253a;
+  --edge: #33455f;
+  --link: #a5f8d1;
+  color-scheme: dark;
+}
+main,
+main * {
+  box-sizing: border-box;
+}
+main [hidden] {
+  display: none !important;
+}
+main {
+  max-width: 1100px;
+  width: 92%;
+  margin: 32px auto 72px;
+}
+main a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 650;
+}
+main .intro {
+  margin: 32px 0 24px;
+}
+main .label,
+main small {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--link);
+}
+main h1 {
+  font-size: clamp(30px, 5vw, 52px);
+  letter-spacing: -0.05em;
+  margin: 6px 0;
+  line-height: 1.12;
+}
+main p {
+  color: var(--soft);
+  margin: 12px 0;
+  max-width: 68ch;
+}
+main h2 {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  margin: 36px 0 16px;
+}
+.desk,
+.tiles,
+#fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.desk {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.desk form,
+.display {
+  padding: clamp(18px, 3vw, 36px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+}
+main label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+main label:only-child,
+main label:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+main input,
+main select,
+main textarea,
+main button {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+main input,
+main select,
+main textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 450;
+}
+main textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+main :invalid {
+  border-color: #c95853;
+}
+#findTool {
+  max-width: 580px;
+  background: var(--panel);
+}
+#controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+main button {
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 12px 19px;
+}
+main button:first-child {
+  background: #12655c;
+  color: white;
+}
+main button:hover {
+  filter: brightness(0.93);
+}
+main button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.display {
+  background:
+    radial-gradient(ellipse at top right, #22675d, transparent 80%), #0c313a;
+  color: white;
+  border: none;
+  overflow-wrap: anywhere;
+}
+.display h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #beffbc;
+}
+.display small {
+  color: #c7e6e3;
+}
+.display strong {
+  display: block;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: pre-wrap;
+}
+#result > div:first-child strong {
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.25;
+}
+#result > div + div {
+  margin-top: 14px;
+  border-top: 1px solid #ffffff33;
+  padding-top: 10px;
+}
+#copy {
+  margin-top: 22px;
+  background: #c4f9a9;
+  color: #16342c;
+  border: none;
+}
+#message {
+  color: white;
+}
+#message:empty {
+  display: none;
+}
+.clock {
+  grid-template-columns: 1fr;
+}
+.clock #result {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.clock #result > div:nth-child(n) {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+.clock #result > div:nth-child(n) strong {
+  font-size: 18px;
+}
+.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 12px;
+}
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink);
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+}
+.tile span {
+  color: var(--link);
+}
+.tile:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+@media (max-width: 760px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin-top: 18px;
+  }
+  main .intro {
+    margin: 18px 0;
+  }
+}
+@media (max-width: 500px) {
+  #fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tiles {
+    gap: 8px;
+  }
+  .tile {
+    padding: 13px;
+  }
+}

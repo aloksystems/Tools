@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packing Slip | ElseAI Tools</title>
+<meta name="description" content="Print a shipment checklist with SKUs, quantities and delivery instructions. Prices are excluded.">
+<link rel="canonical" href="https://elseai.in/business-tools/packing-slip.html">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site-chrome.css">
+<link rel="stylesheet" href="../utilities/style.css">
+<link rel="stylesheet" href="./style.css"><style id="paper-style">﻿#paper,
+#paper * {
+  box-sizing: border-box;
+}
+#paper {
+  background: white;
+  color: #192743;
+  color-scheme: light;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  max-width: 900px;
+  margin: auto;
+  padding: clamp(16px, 3vw, 36px);
+  border-top: 6px solid #1b746b;
+  overflow-wrap: anywhere;
+}
+#paper:empty {
+  display: none;
+}
+#paper .doc-title,
+#paper .meta,
+#paper .amount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#paper .doc-title {
+  flex-wrap: wrap;
+}
+#paper h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: #154943;
+}
+#paper p,
+#paper .meta {
+  color: #4b5a71;
+  font-size: 13px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+#paper .parties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+#paper .parties div,
+#paper .notes,
+#paper td {
+  white-space: pre-wrap;
+}
+#paper small {
+  display: block;
+  color: #156357;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 12px 0 4px;
+}
+#paper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 13px;
+}
+#paper th,
+#paper td {
+  text-align: left;
+  padding: 10px 5px;
+  border-bottom: 1px solid #dae3ec;
+  vertical-align: top;
+}
+#paper th {
+  background: #e6f4ef;
+  color: #16493f;
+}
+#paper td:last-child,
+#paper th:last-child {
+  text-align: right;
+}
+#paper .amount {
+  padding: 7px 0;
+}
+#paper .amount strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#paper .focus {
+  background: #17374c;
+  color: white;
+  padding: 14px;
+  margin: 10px 0;
+  font-size: 16px;
+  border-radius: 7px;
+}
+#paper tr,
+#paper .amount,
+#paper .parties {
+  break-inside: avoid;
+}
+@media screen and (max-width: 550px) {
+  #paper {
+    font-size: 12px;
+    padding: 12px;
+  }
+  #paper table {
+    font-size: 11px;
+  }
+  #paper th,
+  #paper td {
+    padding: 8px 3px;
+  }
+  #paper .focus {
+    font-size: 14px;
+  }
+}
+@media print {
+  @page {
+    margin: 16mm;
+    size: A4;
+  }
+  #paper {
+    padding: 18px 0 0;
+    max-width: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  #paper h2 {
+    font-size: 30px;
+  }
+  #paper table {
+    font-size: 13px;
+  }
+  #paper thead {
+    display: table-header-group;
+  }
+}
+</style>
+<script defer src="../site-chrome.js"></script>
+<script defer src="./catalog.js"></script><script defer src="./operations.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<main data-tool="packing-slip">
+  <a href="./index.html">← All business tools</a>
+  <div class="intro">
+    <div class="label">Orders &amp; expenses</div>
+    <h1>Packing Slip</h1>
+    <p>Print a shipment checklist with SKUs, quantities and delivery instructions. Prices are excluded.</p>
+  </div>
+  
+    <div class="desk">
+      <form id="editor">
+        <div class="bar"><h2>Details</h2><button type="button" id="sample">Load example</button></div>
+        <div id="fields"></div>
+        <div id="items"></div>
+        <div class="bar"><button type="button" id="add">+ Add line</button><button id="clear" type="button">Clear</button></div>
+        <div id="adjustments"></div>
+        <div id="guidance"></div>
+      </form>
+      <section id="preview">
+        <div class="bar"><h2>Live preview</h2><div><button id="save">Save HTML</button> <button id="print">Print / PDF</button></div></div>
+        <p id="message" role="status"></p>
+        <article id="paper"></article>
+      </section>
+    </div>    <h2>More in Orders &amp; expenses</h2>
+    <div class="tiles"><a class="tile" href="./purchase-order.html">Purchase Order Generator <span aria-hidden="true">↗</span></a><a class="tile" href="./expense-report.html">Expense Report <span aria-hidden="true">↗</span></a></div>
+  
+</main>
+</body>
+</html>

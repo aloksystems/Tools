@@ -1,0 +1,52 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Tools | ElseAI</title>
+<meta name="description" content="Count words, clean text, convert case, sort lines and extract links in your browser.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site-chrome.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../site-chrome.js"></script>
+<script defer src="actions.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <a href="../index.html">← All tools</a>
+  <h1>Text tools</h1>
+  <p>Choose an action to preview your changes. Your text stays in this tab.</p>
+  <div class="workspace">
+    <aside>
+      <input type="search" id="filter" aria-label="Filter text tools" placeholder="Find a text tool">
+      <nav id="actions" aria-label="Text tools"></nav>
+    </aside>
+    <section aria-labelledby="title">
+      <h2 id="title"></h2>
+      <div id="options">
+        <label hidden data-for="find-replace">Find <input id="find"></label>
+        <label hidden data-for="find-replace">Replace with <input id="replace"></label>
+        <label hidden data-for="case-converter">Style <select id="mode"></select></label>
+        <label hidden data-for="repeated-phrase-finder">Words per phrase <select id="width"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label hidden data-for="reading-time text-analyzer">Words/min <select id="speed"><option>150</option><option selected>200</option><option>250</option><option>300</option></select></label>
+        <button hidden data-for="shuffle-lines" id="shuffle">Shuffle again</button>
+      </div>
+      <div class="panes">
+        <div>
+          <label for="source">Original</label>
+          <textarea id="source" placeholder="Type or paste here…" dir="auto"></textarea>
+          <div class="bar"><button id="example">Try sample</button><button id="clear">Clear</button><button id="undo" disabled>Undo</button></div>
+        </div>
+        <div>
+          <label for="result">Result</label>
+          <textarea readonly id="result" dir="auto" placeholder="Your result appears here"></textarea>
+          <div class="bar"><button id="copy">Copy</button><button id="save">Save .txt</button><button id="apply">Use result</button></div>
+        </div>
+      </div>
+      <p role="status" id="status"></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

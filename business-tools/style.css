@@ -1,0 +1,171 @@
+﻿main {
+  max-width: 1280px;
+}
+main .intro {
+  padding: 26px;
+  background: linear-gradient(118deg, #10253c, #155b57);
+  color: white;
+  border-radius: 20px;
+}
+main .intro h1 {
+  font-size: clamp(28px, 4vw, 44px);
+}
+main .intro .label {
+  color: #adf6ce;
+}
+main .intro p {
+  color: #dceae9;
+  margin-bottom: 0;
+}
+main .desk {
+  grid-template-columns: minmax(320px, 2fr) minmax(0, 3fr);
+  align-items: start;
+}
+#editor,
+#preview {
+  min-width: 0;
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+}
+#preview {
+  position: sticky;
+  top: 86px;
+  background: var(--bg);
+  max-height: calc(100vh - 102px);
+  overflow: auto;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  margin: 10px 0 18px;
+}
+.bar h2 {
+  font-size: 19px;
+  margin: 0;
+}
+main button,
+#print {
+  font-size: 13px;
+  padding: 10px 12px;
+}
+#clear,
+#sample,
+#save,
+main button.remove {
+  color: var(--ink);
+  background: var(--panel);
+}
+#print,
+#add {
+  color: white;
+  background: #12655c;
+}
+#fields,
+#adjustments,
+#items fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#editor label {
+  font-size: 13px;
+}
+#editor input,
+#editor select,
+#editor textarea {
+  font-size: 15px;
+  padding: 10px;
+  margin-top: 4px;
+}
+#editor textarea {
+  min-height: 76px;
+}
+#editor .wide {
+  grid-column: 1/-1;
+}
+#items fieldset {
+  position: relative;
+  margin: 22px 0 16px;
+  padding: 22px 12px 12px;
+  border: 1px solid var(--edge);
+  min-width: 0;
+  border-radius: 14px;
+}
+#items legend {
+  font-weight: 700;
+  color: var(--link);
+  padding: 0 6px;
+}
+#items .remove {
+  position: absolute;
+  right: 10px;
+  top: -14px;
+  padding: 5px 10px;
+}
+#guidance,
+#guidance p {
+  font-size: 13px;
+  color: var(--soft);
+  margin-bottom: 0;
+}
+#message {
+  color: var(--link);
+  font-weight: 600;
+}
+#message:empty {
+  display: none;
+}
+@media (max-width: 960px) {
+  main .desk {
+    grid-template-columns: 1fr;
+  }
+  #preview {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 520px) {
+  #preview,
+  #editor {
+    padding: 12px;
+  }
+  #editor input,
+  #editor textarea,
+  #editor select {
+    padding: 7px;
+    font-size: 14px;
+  }
+  main .intro {
+    padding: 18px;
+  }
+}
+@media print {
+  body > *:not(main),
+  main > *:not(.desk),
+  .desk > *:not(#preview),
+  #preview > *:not(#paper) {
+    display: none !important;
+  }
+  html,
+  body,
+  body main,
+  main .desk,
+  main #preview {
+    display: block !important;
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    position: static !important;
+  }
+}

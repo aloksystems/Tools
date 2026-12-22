@@ -1,5 +1,5 @@
 const CDN = {
-    pdfLib: 'https://unpkg.com/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js',
+    pdfLib: new URL('../vendor/pdf-lib.min.js', import.meta.url).href,
     pdfJs: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
     pdfJsWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
     jszip: 'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js',

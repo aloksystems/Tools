@@ -16,6 +16,17 @@
     .filter((tool) => tool.site === "image-tools")
     .map((tool) => ({ ...tool, imageCategory: categoryByTool[tool.id] }));
 
+  const studio = projectsData.find(tool => tool.id === "image-studio");
+  if (studio) {
+    for (const [id, name] of Object.entries(studio.actions)) {
+      const imageCategory = studio.groups[id];
+      if (!categoryOrder.includes(imageCategory)) categoryOrder.push(imageCategory);
+      tools.push({
+        id, name, imageCategory, logo: studio.logo, description: studio.summaries[id],
+        demo: new URL(id + ".html", new URL(studio.demo, location.href)).href,
+      });
+    }
+  }
   if (!tools.length || tools.some((tool) => !tool.imageCategory || !tool.demo)) {
     throw new Error("Image Tools catalog is missing a category or destination.");
   }

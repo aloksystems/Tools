@@ -1,0 +1,106 @@
+﻿fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 0 0 22px;
+}
+#controls:not(:empty) {
+  margin-top: 18px;
+}
+#preview > * {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  margin-top: 16px;
+  border-radius: 12px;
+}
+#message {
+  white-space: pre-line;
+}
+#source,
+.display {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#run,
+#save {
+  background: #10685e;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  display: inline-block;
+}
+#source button {
+  padding: 4px 8px;
+  margin: 5px;
+}
+#run:disabled {
+  opacity: 0.55;
+}
+.display {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--panel) 90%, #31d2af),
+    var(--panel)
+  );
+}
+main button {
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .desk,
+  #controls,
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#save[hidden] {
+  display: none;
+}
+.display,
+.display #message {
+  color: var(--ink);
+}
+.display small {
+  color: var(--link);
+}
+
+#controls {
+  display: grid;
+  gap: 14px;
+}
+#controls textarea {
+  min-height: 140px;
+}
+#controls input[type="color"] {
+  height: 48px;
+  padding: 4px;
+}
+#preview {
+  white-space: pre-wrap;
+  max-height: 540px;
+  overflow: auto;
+  margin: 16px 0;
+  font:
+    15px/1.6 ui-monospace,
+    monospace;
+}
+#preview canvas {
+  border-radius: 0;
+}
+#copy[hidden] {
+  display: none;
+}
+#controls input[type="range"] {
+  padding: 0;
+}
+#controls label {
+  display: block;
+}
+.display {
+  align-self: start;
+}
+#save {
+  margin-top: 8px;
+}

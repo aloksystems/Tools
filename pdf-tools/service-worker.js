@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pdf-studio-v7';
+const CACHE_NAME = 'pdf-studio-v8';
 const PRECACHE = [
   'index.html',
   'tool.html',

@@ -145,7 +145,7 @@ export function render(panel) {
         ws.setBusy(true, 'Encrypting with AES-256…');
         try {
             const permissions = {
-                printing: allowPrint.control.checked ? 'highResolution' : 'none',
+                printing: allowPrint.control.checked ? 'highResolution' : false,
                 modifying: allowModify.control.checked,
                 copying: allowCopy.control.checked,
                 annotating: allowAnnotate.control.checked,

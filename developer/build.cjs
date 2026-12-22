@@ -1,0 +1,130 @@
+﻿// Run node developer/build.cjs after changing catalog.js.
+const fs = require("node:fs");
+const path = require("node:path");
+const catalog = require("./catalog.js");
+const write = (name, value) =>
+  fs.writeFileSync(path.join(__dirname, name), value);
+const read = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
+const escape = (s) =>
+  s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+const sections = [...new Set(catalog.map((t) => t.section))];
+function page(tool) {
+  const name = tool?.name || "Developer Tools";
+  const desc =
+    tool?.description ||
+    "Explore " +
+      catalog.length +
+      " free tools for JSON, encoding, data and development.";
+
+  const cards = (t) =>
+    `<a class="tile" href="./${t.id}.html">${escape(t.name)} <span aria-hidden="true">↗</span></a>`;
+  const content = tool
+    ? `
+    <div class="desk">
+      <form id="inputs">
+        <div id="fields"></div>
+        <div id="controls"></div>
+      </form>
+      <section class="display" aria-label="Result">
+        <h2>Result</h2>
+        <pre id="result" tabindex="0"></pre>
+        <button id="copy" hidden>Copy result</button> <button id="save" hidden>Download</button>
+        <p role="status" id="message"></p>
+      </section>
+    </div>
+
+
+    <h2>More in ${escape(tool.section)}</h2>
+    <div class="tiles">${catalog
+      .filter((t) => t.section === tool.section && t !== tool)
+      .map(cards)
+      .join("")}</div>`
+    : `<input type="search" id="findTool" placeholder="Search developer tools" aria-label="Search developer tools">
+    <p id="empty" hidden>No matching tools. Try a shorter search.</p>
+    ${sections
+      .map(
+        (s) =>
+          "<section><h2>" +
+          escape(s) +
+          '</h2><div class="tiles">' +
+          catalog
+            .filter((t) => t.section === s)
+            .map(cards)
+            .join("") +
+          "</div></section>",
+      )
+      .join("\n")}`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escape(name)} | ElseAI Tools</title>
+<meta name="description" content="${escape(desc)}">
+<link rel="canonical" href="https://elseai.in/developer/${tool ? tool.id + ".html" : ""}">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../site-chrome.css">
+<link rel="stylesheet" href="../utilities/style.css">
+<link rel="stylesheet" href="./style.css">
+<script defer src="../site-chrome.js"></script>
+${(tool?.libs || []).map((lib) => '<script defer src="./vendor/' + lib + '.js"></script>').join("\n")}
+${tool ? '<script defer src="./catalog.js"></script>' : ""}
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main data-tool="${tool?.id || ""}">
+  <a href="${tool ? "./index.html" : "../index.html"}">← ${tool ? "All developer tools" : "All tools"}</a>
+  <div class="intro">
+    <div class="label">${escape(tool?.section || "ElseAI Tools")}</div>
+    <h1>${escape(name)}</h1>
+    <p>${escape(desc)}</p>
+  </div>
+  ${content}
+</main>
+</body>
+</html>
+`;
+}
+write("index.html", page());
+for (const t of catalog) write(t.id + ".html", page(t));
+const project = {
+  summaries: Object.fromEntries(catalog.map((t) => [t.id, t.description])),
+  id: "developer",
+  name: "Developer Tools",
+  category: "Developer Tools",
+  logo: "assets/tools/developer.svg",
+  demo: "/developer/",
+  description:
+    "Explore " +
+    catalog.length +
+    " tools for JSON, CSV, Unicode, URLs and more.",
+  actions: Object.fromEntries(catalog.map((t) => [t.id, t.name])),
+};
+const data = read("../projects-data.js").replace(
+  /  \/\/ Begin generated developer[\s\S]*?  \/\/ End generated developer\r?\n/,
+  "",
+);
+write(
+  "../projects-data.js",
+  data.replace(
+    "const projectsData = [",
+    "const projectsData = [\n  // Begin generated developer\n  " +
+      JSON.stringify(project, null, 2).replaceAll("\n", "\n  ") +
+      ",\n  // End generated developer",
+  ),
+);
+const xml = read("../sitemap.xml").replace(
+  /^  <url><loc>https:\/\/elseai.in\/developer\/.*\r?\n/gm,
+  "",
+);
+write(
+  "../sitemap.xml",
+  xml.replace(
+    "</urlset>",
+    ["", ...catalog.map((t) => t.id + ".html")]
+      .map(
+        (p) => "  <url><loc>https://elseai.in/developer/" + p + "</loc></url>",
+      )
+      .join("\n") + "\n</urlset>",
+  ),
+);

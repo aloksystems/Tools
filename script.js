@@ -308,6 +308,7 @@ class ToolsApp {
     const query = this.search.toLowerCase();
     const haystack = [
       project.name,
+      ...Object.values(project.actions || {}),
       ...(project.aliases || []),
       project.description,
       project.category,
@@ -320,7 +321,22 @@ class ToolsApp {
   }
 
   applyFilters() {
-    const filtered = this.projects.filter((p) => this.matches(p));
+    const query = this.search.trim().toLowerCase();
+    const filtered = this.projects.filter((p) => this.matches(p)).flatMap((project) => {
+      if (!query || !project.summaries) return [project];
+      const matches = Object.entries(project.actions).filter(([, name]) =>
+        name.toLowerCase().includes(query)
+      );
+      if (!matches.length) return [project];
+      return matches.map(([id, name]) => ({
+        ...project,
+        id,
+        name,
+        actions: null,
+        description: project.summaries[id],
+        demo: new URL(project.paths?.[id] || id + ".html", new URL(project.demo, location.href)).href,
+      }));
+    });
     const grouped = this.filter === "all" && !this.search;
 
     if (grouped) {
@@ -330,7 +346,9 @@ class ToolsApp {
     }
 
     this.resultsCount.hidden = grouped;
-    this.resultsCount.textContent = `${filtered.length} of ${this.projects.length} tools`;
+    this.resultsCount.textContent = query
+      ? `${filtered.length} result${filtered.length === 1 ? "" : "s"}`
+      : `${filtered.length} of ${this.projects.length} tools`;
 
     if (this.toolsHeading) {
       this.toolsHeading.textContent =
@@ -375,7 +393,12 @@ class ToolsApp {
   }
 
   card(project) {
-    const targetUrl = project.demo || project.repo || "#";
+    const query = this.search.trim().toLowerCase();
+    const action = query && Object.entries(project.actions || {}).find(([, label]) =>
+      label.toLowerCase().includes(query)
+    );
+    const title = project.name;
+    const targetUrl = action ? project.demo + "#" + action[0] : project.demo || project.repo || "#";
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
     const iconMarkup = project.logo
@@ -393,12 +416,12 @@ class ToolsApp {
 
     return `
       <div class="tool-card">
-        <a class="tool-card-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(project.name)}">
+        <a class="tool-card-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(title)}">
           <div class="tool-card-top">
             <span class="tool-icon${project.logo ? " has-logo" : ""}" style="background:${color}" aria-hidden="true">${iconMarkup}</span>
             <span class="tool-cat">${escapeHtml(project.category)}</span>
           </div>
-          <h3 class="tool-title">${escapeHtml(project.name)}</h3>
+          <h3 class="tool-title">${escapeHtml(title)}</h3>
           <p class="tool-desc">${escapeHtml(project.description)}</p>
         </a>
         ${downloadLinks}

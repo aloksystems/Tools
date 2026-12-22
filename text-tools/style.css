@@ -1,0 +1,45 @@
+﻿body {
+  --paper:white; --ink:#1d2246; --muted:#525e79; --line:#dce0ec; --wash:#f5f7fc; --accent:#4644bc;
+  margin:0; background:var(--wash); color:var(--ink); font:16px/1.5 system-ui,sans-serif;
+}
+[data-theme="dark"] body {
+  --paper:#161e34; --ink:#f1f3ff; --muted:#bac4de; --line:#34405c; --wash:#0e1424; --accent:#b3acff;
+  color-scheme:dark;
+}
+main,main * {box-sizing:border-box}
+main {width:min(1240px,94%); margin:32px auto 64px}
+main a {text-decoration:none;color:var(--accent);font-weight:600}
+main h1 {font-size:clamp(32px,4vw,52px);letter-spacing:-.05em;margin:10px 0 0}
+main h2 {font-size:26px;letter-spacing:-.035em;margin:0 0 14px}
+main p {color:var(--muted);margin:4px 0 22px}
+.workspace,.panes {display:grid;grid-template-columns:248px minmax(0,1fr);gap:18px;align-items:start}
+.workspace aside,.workspace section {background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;min-width:0}
+.workspace section {padding:clamp(14px,2vw,28px);border-top:5px solid #7267eb}
+main :is(input,select,textarea,button) {border:1px solid var(--line);border-radius:10px;color:inherit;background:var(--paper);padding:10px;font:inherit;min-width:0;max-width:100%}
+main :is(button,input,select) {font-size:14px}
+#filter {width:100%;background:var(--wash)}
+#actions {max-height:520px;overflow:auto;margin-top:10px}
+#actions strong {display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:14px 8px 5px}
+#actions a {display:block;padding:8px;color:inherit;font-size:14px;font-weight:500;border-radius:8px}
+#actions a:hover,main button:hover {background:var(--wash);border-color:var(--accent)}
+#actions [aria-current],#copy {background:#5045cc;color:white}
+.panes {grid-template-columns:repeat(2,minmax(0,1fr))}
+main label {font-weight:600;font-size:14px}
+main textarea {display:block;margin:9px 0 14px;width:100%;height:350px;resize:vertical;padding:16px;background:var(--wash)}
+#result {border-color:#9087e1}
+.bar,#options {display:flex;gap:7px;flex-wrap:wrap}
+#options > :not([hidden]) {margin-bottom:14px}
+main button {cursor:pointer;font-weight:600}
+main button:disabled {opacity:.5;cursor:default}
+#status {margin:15px 0 0;font-size:14px}
+@media(max-width:980px){
+  .workspace {grid-template-columns:1fr}
+  #actions {max-height:145px}
+  #actions a {display:inline-block}
+}
+@media(max-width:650px){
+  .panes {grid-template-columns:1fr}
+  main textarea {height:175px}
+  main {margin-top:14px}
+  #actions {max-height:112px}
+}
