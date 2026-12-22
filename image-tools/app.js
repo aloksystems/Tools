@@ -101,11 +101,7 @@
     logo.height = 48;
     logoWrap.append(logo);
 
-    const arrow = document.createElement("span");
-    arrow.className = "image-tool-arrow";
-    arrow.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>';
-    top.append(logoWrap, arrow);
+    top.append(tool.imageCategory && studio && tool.logo === studio.logo ? window.ElseAIToolIcon(tool.id) : logoWrap);
 
     const category = document.createElement("span");
     category.className = "image-tool-category";

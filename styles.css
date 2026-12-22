@@ -1463,7 +1463,7 @@ select {
 [data-theme="dark"] .shortcut:nth-child(2) { background: #153435; color: #aeefdf; }
 [data-theme="dark"] .shortcut:nth-child(3) { background: #302744; color: #ddceff; }
 [data-theme="dark"] .shortcut:nth-child(4) { background: #3c2923; color: #ffdbbf; }
-.shortcut::after, .tool-card-top::after { content: "↗"; font-size: 17px; position: absolute; top: 13px; right: 15px; }
+
 .shortcut:hover { outline: 1px solid currentColor; }
 #tools { padding-top: 22px; }
 .section, #feedback { scroll-margin-top: 80px; }
@@ -1477,7 +1477,6 @@ select {
 .tool-card { position: relative; border-radius: 14px; padding: 17px; box-shadow: none; }
 .tool-card:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 .tool-card-link { flex: 1; }
-.tool-card-top::after { color: var(--text-secondary); }
 .tool-icon { width: 34px; height: 34px; }
 .tool-title { font-size: 15px; margin-top: 11px; -webkit-line-clamp: 2; }
 .tool-desc { font-size: 13px; line-height: 1.55; margin-top: 5px; }
@@ -1549,14 +1548,6 @@ select {
 .tool-card { border-radius: 18px; padding: 20px; box-shadow: 0 4px 10px #1b216006; }
 .tool-title { font-size: 17px; letter-spacing: -.025em; }
 .tool-icon { width: 40px; height: 40px; }
-.tool-card-top::after {
-  border-radius: 50%;
-  width: 28px;
-  line-height: 28px;
-  background: var(--bg-soft);
-  text-align: center;
-}
-.tool-card:hover .tool-card-top::after { color: var(--surface); background: var(--brand); }
 @media (min-width: 701px) {
   .feature :is(h1,p) { max-width: 65%; }
 }

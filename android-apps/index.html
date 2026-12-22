@@ -18,89 +18,49 @@
     <link rel="canonical" href="https://elseai.in/android-apps/" />
     <meta property="og:url" content="https://elseai.in/android-apps/" />
     <script>try{var s=localStorage.getItem('alok-theme'),d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=s==='dark'||(!s&&d)?'dark':'light'}catch(e){}document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="assets/css/site.css?v=20261030" />
+    <link rel="stylesheet" href="assets/css/site.css?v=20261223" />
     <title>Android Apps — Useful Apps for a Better Digital Life</title>
-    <script defer src="assets/js/site.js?v=20261030"></script>
+    <script defer src="assets/js/site.js?v=20261223"></script>
       <link rel="stylesheet" href="../site-chrome.css" />
     <script src="../site-chrome.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <main id="main" tabindex="-1">
-      <section class="wrap hero" data-reveal>
-        <div>
-          <span class="eyebrow">Independent Android studio</span>
-          <h1>Android <span class="grad-text">Apps</span></h1>
-          <p class="hero-copy">
-            Thoughtfully built Android applications designed to make everyday
-            digital experiences simpler, clearer and more useful.
-          </p>
-          <div class="actions">
-            <a class="button button-primary" target="_blank" rel="noopener" href="apps.html"
-              >Explore Apps <span aria-hidden="true">→</span></a
-            ><a
-              class="button button-quiet"
-              href="https://github.com/aloksystems"
-              rel="noopener"
-              target="_blank" rel="noopener noreferrer"
-              >GitHub <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div class="trust">
-            <span class="trust-dot"></span>Built with care. Shared with
-            transparency.
-          </div>
-        </div>
-        <div class="hero-art">
-          <div class="art-glow"></div>
-          <div class="app-stack">
-            <a class="stack-card" target="_blank" rel="noopener" href="apps/driftlock.html">
-              <img src="assets/icons/driftlock.svg" alt="" /><span
-                ><span class="stack-name">DriftLock</span><br /><span
-                  class="stack-kicker"
-                  >ElseAI app</span
-                ></span
-              >
-            </a>
-            <a class="stack-card" target="_blank" rel="noopener" href="apps/vaultix.html">
-              <img src="assets/icons/vaultix.svg" alt="" /><span
-                ><span class="stack-name">Vaultix</span><br /><span
-                  class="stack-kicker"
-                  >ElseAI app</span
-                ></span
-              >
-            </a>
-            <a class="stack-card" target="_blank" rel="noopener" href="apps/fake-caller.html">
-              <img src="assets/icons/fake-caller.svg" alt="" /><span
-                ><span class="stack-name">Fake Caller</span><br /><span
-                  class="stack-kicker"
-                  >ElseAI app</span
-                ></span
-              >
-            </a>
-          </div>
-          <div class="hero-note">A growing collection of Android apps</div>
-        </div>
-      </section>
-      <section class="wrap section featured-band" data-reveal>
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">The catalogue</span>
-            <h2>Made for everyday use.</h2>
-          </div>
-          <p>
-            Explore the apps from ElseAI. Product details and downloads
-            are published as they’re verified.
-          </p>
-        </div>
-        <div class="app-grid" data-app-list aria-busy="true">
-          <div class="loading-card" aria-hidden="true"></div>
-          <div class="loading-card" aria-hidden="true"></div>
-        </div>
-        <div class="actions">
-          <a class="button button-quiet" target="_blank" rel="noopener" href="apps.html">Browse all apps →</a>
-        </div>
-      </section>
+    <main id="main" class="wrap catalogue" tabindex="-1">
+      <div class="collection-banner" style="--collection-mark:url(../assets/tools/android-apps.svg)">
+        <span class="label">ElseAI for Android</span>
+        <h1>Android Apps</h1>
+        <p>Choose an app to see its features, permissions and download availability.</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-wrap"
+          ><span class="sr-only" hidden>Search apps</span
+          ><input
+            data-search
+            type="search"
+            placeholder="Search apps"
+            aria-label="Search apps" /></label
+        ><label
+          ><span hidden>Sort apps</span
+          ><select class="select" data-sort aria-label="Sort apps">
+            <option value="featured">Featured first</option>
+            <option value="az">Name: A to Z</option>
+            <option value="za">Name: Z to A</option>
+            <option value="available">Available downloads</option>
+          </select></label
+        >
+        <div
+          class="filters"
+          data-filters
+          aria-label="Filter apps by category"
+        ></div>
+      </div>
+      <p class="result-line" data-result-count aria-live="polite"></p>
+      <div class="app-grid" data-catalogue aria-busy="true">
+        <div class="loading-card" aria-hidden="true"></div>
+        <div class="loading-card" aria-hidden="true"></div>
+        <div class="loading-card" aria-hidden="true"></div>
+      </div>
     </main>
     </body>
 </html>

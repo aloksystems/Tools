@@ -376,7 +376,7 @@ input {
 }
 
 .image-tools-section {
-  padding: clamp(52px, 7vw, 84px) 0;
+  padding: 16px 0 64px;
 }
 
 .image-section-heading {
@@ -589,32 +589,9 @@ input {
   object-fit: cover;
 }
 
-.image-tool-arrow {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid var(--image-border);
-  border-radius: 50%;
-  color: var(--image-muted);
-  transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
-}
 
-.image-tool-arrow svg {
-  width: 16px;
-  height: 16px;
-}
 
-.image-tool-card:hover .image-tool-arrow {
-  transform: translate(2px, -2px);
-  border-color: var(--image-brand);
-  background: var(--image-brand);
-  color: #ffffff;
-}
 
-[data-theme="dark"] .image-tool-card:hover .image-tool-arrow {
-  color: #06251f;
-}
 
 .image-tool-category {
   align-self: flex-start;

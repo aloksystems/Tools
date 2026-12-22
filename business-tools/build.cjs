@@ -34,7 +34,7 @@ function page(tool) {
       " free tools for billing, orders, expenses and business planning.";
 
   const cards = (t) =>
-    `<a class="tile" href="./${t.id}.html">${escape(t.name)} <span aria-hidden="true">↗</span></a>`;
+    `<a class="tile" target="_blank" rel="noopener" href="./${t.id}.html"><strong>${escape(t.name)}</strong><small>${escape(t.description)}</small></a>`;
   const content = tool
     ? `
     <div class="desk">
@@ -89,7 +89,7 @@ ${tool ? '<script defer src="./catalog.js"></script><script defer src="./operati
 <body>
 <main data-tool="${tool?.id || ""}">
   <a href="${tool ? "./index.html" : "../index.html"}">← ${tool ? "All business tools" : "All tools"}</a>
-  <div class="intro">
+  <div class="intro${tool ? "" : " collection-banner"}"${tool ? "" : ' style="--collection-mark:url(../assets/tools/business-tools.svg)"'}>
     <div class="label">${escape(tool?.section || "ElseAI Tools")}</div>
     <h1>${escape(name)}</h1>
     <p>${escape(desc)}</p>
@@ -102,6 +102,7 @@ ${tool ? '<script defer src="./catalog.js"></script><script defer src="./operati
 `;
 }
 write("index.html", page());
+if (process.argv.includes("--index-only")) return;
 for (const t of catalog) write(t.id + ".html", page(t));
 const project = {
   summaries: Object.fromEntries(catalog.map((t) => [t.id, t.description])),

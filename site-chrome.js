@@ -200,6 +200,53 @@
   // Some tools (pdf-tools) ship their own live-filter search box. Instead of
   // dropping that functionality, move the existing input into the shared
   // header so the chrome looks identical while the tool keeps filtering.
+  // Use the same symbols in collection grids and related-tool links.
+  const symbols = [
+    [/valid|check|verify/, "M4 12l5 5L20 6", "teal"],
+    [/search|find|inspect|analy|extract/, "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6", "blue"],
+    [/sort|order|arrange/, "M3 5h18M3 10h14M3 15h10M3 20h6", "blue"],
+    [/minif|compress|resize/, "M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6", "teal"],
+    [/diff|compare|duplicate/, "M3 4h12v12H3zM9 16v4h12V8h-6", "rose"],
+    [/number|count|hashtag/, "M10 3L6 21M18 3l-4 18M4 9h17M3 15h17", "blue"],
+    [/path|tree|flatten/, "M4 3v14h6M4 8h6m0-3h10v6H10zM10 14h10v6H10z", "teal"],
+    [/json|brace/, "M9 3Q6 3 6 7v2q0 3-3 3 3 0 3 3v2q0 4 3 4M15 3q3 0 3 4v2q0 3 3 3-3 0-3 3v2q0 4-3 4", "violet"],
+    [/csv|tsv|table|sheet|column|sql/, "M3 4h18v16H3zM3 10h18M3 15h18M10 10v10", "teal"],
+    [/audio|sound|wav|mp3|voice|volume/, "M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4", "violet"],
+    [/video|gif|clip|movie/, "M3 5h18v14H3zM10 9l5 3-5 3z", "rose"],
+    [/lock|password|key|encrypt|decrypt|pin|privacy/, "M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3", "teal"],
+    [/color|gradient|palette|hex/, "M12 3C9 8 5 11 5 15a7 7 0 0 0 14 0c0-4-4-7-7-12zM9 15q0 2 2 3", "rose"],
+    [/image|photo|png|jpg|webp|pixel|svg|crop|blur/, "M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 6M10 8H8", "blue"],
+    [/date|day|month|year|age-/, "M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 15h3", "rose"],
+    [/time|clock|duration|hour/, "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2", "blue"],
+    [/calcul|percent|rate|profit|loan|tax|salary|interest|price/, "M5 3h14v18H5zM8 7h8M9 12h1m4 0h1m-6 5h1m4 0h1", "teal"],
+    [/url|link|utm/, "M10 14l4-4M8 10l-3 3a4 4 0 0 0 6 6l3-3M16 14l3-3a4 4 0 0 0-6-6l-3 3", "blue"],
+    [/case|text|word|line|font|caption|letter|space|character/, "M3 7V4h18v3m-9-3v16m-4 0h8", "violet"],
+    [/code|git|dev|regex|html|css|binary|base|xml/, "M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16", "blue"],
+    [/./, "M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4", "amber"]
+  ];
+  function decorateTool(link) {
+    link.target = "_blank";
+    link.rel = "noopener";
+    const key = link.getAttribute("href").toLowerCase();
+
+    if (!link.querySelector("strong")) {
+      const title = document.createElement("strong");
+      title.textContent = link.textContent.replace(/[\u2197\u2192]/g, "").trim();
+      link.replaceChildren(title);
+    }
+    link.prepend(toolIcon(key));
+  }
+  function toolIcon(key) {
+    const [, path, tone] = symbols.find(([test]) => test.test(key.toLowerCase()));
+    const icon = document.createElement("i");
+    icon.className = "directory-icon " + tone;
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+    return icon;
+  }
+  window.ElseAIToolCard = decorateTool;
+  window.ElseAIToolIcon = toolIcon;
+
   function adoptToolSearch(header) {
     var toolInput = document.querySelector("#imageToolSearch, #searchInput");
     if (!toolInput) return false;
@@ -314,6 +361,7 @@
       header.setAttribute("data-ec-tool-search", "");
     } else if (adoptToolSearch(header)) header.setAttribute("data-ec-tool-search", "");
 
+    document.querySelectorAll("main[data-tool] a.tile").forEach(decorateTool);
     fixPreviewLinks();
     wireHeader(header);
   }

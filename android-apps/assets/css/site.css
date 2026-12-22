@@ -417,3 +417,14 @@ img { display: block; max-width: 100%; }
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }
+@font-face { font-family: "DM Sans"; src: url('../../../assets/fonts/dm-sans-latin-wght-normal.woff2'); font-weight: 100 900; }
+.catalogue { font-family: "DM Sans", sans-serif; padding-block: clamp(24px,4vw,56px) 72px; }
+.catalogue .page-intro { padding: 0 0 14px; }
+.catalogue h1 { font-family: inherit; font-weight: 800; letter-spacing: -.055em; margin: 10px 0; }
+.catalogue .app-grid { grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); }
+.catalogue .app-card { color: var(--ink); text-decoration: none; border-radius: 16px; padding: 20px; box-shadow: none; }
+.app-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.catalogue .app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+.app-open { font-size: 13px; color: var(--accent-strong); font-weight: 750; }
+.app-card .card-bottom { flex-wrap: wrap; padding-top: 16px; }
+.app-card .card-top { flex-wrap: wrap; gap: 8px; }

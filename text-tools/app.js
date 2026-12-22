@@ -21,7 +21,16 @@ function listActions(){
     for(const id of matches){
       const link=document.createElement("a");
       link.href="#"+id;
+      link.target="_blank";
+      link.rel="noopener";
       link.textContent=actionName(id);
+      if (!selected) {
+        link.className="tile";
+        window.ElseAIToolCard(link);
+        const sample=document.createElement("small");
+        sample.textContent=textDescriptions[id];
+        link.append(sample);
+      }
       if(id===selected) link.setAttribute("aria-current","page");
       nav.append(link);
     }
@@ -39,7 +48,13 @@ function update(){
   statusLine.textContent=selected.startsWith("extract-")?"Matches are approximate. Review them before use.":"";
 }
 function selectTool(){
-  selected=actionIds.includes(location.hash.slice(1))?location.hash.slice(1):"text-analyzer";
+  selected=actionIds.includes(location.hash.slice(1))?location.hash.slice(1):null;
+  document.querySelector("main").classList.toggle("text-directory",!selected);
+  if (!selected) {
+    document.title="Text Tools | ElseAI";
+    listActions();
+    return;
+  }
   document.title=actionName(selected)+" | ElseAI Text Tools";
   byId("title").textContent=actionName(selected);
   for(const el of document.querySelectorAll("[data-for]")) el.hidden=!el.dataset.for.split(" ").includes(selected);

@@ -78,6 +78,18 @@ class ToolsApp {
       typeof projectsData !== "undefined" && Array.isArray(projectsData)
         ? projectsData.slice()
         : [];
+    const textTools = this.projects.find(p => p.id === "text-tools");
+    if (textTools) textTools.summaries = textDescriptions;
+    const android = this.projects.find(p => p.id === "android-apps");
+    if (android && window.ALOK_APPS?.length) {
+      const entries = field => Object.fromEntries(window.ALOK_APPS.map(app => [app.slug, field(app)]));
+      Object.assign(android, {
+        actions: entries(app => app.name),
+        summaries: entries(app => app.shortDescription),
+        paths: entries(app => "apps/" + app.slug + ".html"),
+        icons: entries(app => "./android-apps/" + app.icon.replace(/^\//, "")),
+      });
+    }
     this.filter = "all";
     this.search = "";
     this.init();
@@ -127,6 +139,10 @@ class ToolsApp {
     this.form = document.getElementById("feedback-form");
   }
 
+  toolCount(projects) {
+    return projects.reduce((total, p) => total + (p.paths ? new Set(Object.values(p.paths)).size : Object.keys(p.actions || {}).length || 1), 0);
+  }
+
   buildSidebar() {
     const categories = new Set(this.projects.map((p) => p.category));
     const known = CATEGORY_ORDER.filter((c) => categories.has(c));
@@ -140,8 +156,8 @@ class ToolsApp {
           const label = isAll ? "All Tools" : cat;
           const icon = CATEGORY_ICONS[cat] || CATEGORY_ICONS["all"];
           const count = isAll
-            ? this.projects.length
-            : this.projects.filter((p) => p.category === cat).length;
+            ? this.toolCount(this.projects)
+            : this.toolCount(this.projects.filter((p) => p.category === cat));
           const active = this.filter === cat ? " is-active" : "";
           return `<button class="sidebar-cat${active}" type="button" data-category="${escapeHtml(cat)}" aria-pressed="${this.filter === cat}">
             ${icon}
@@ -323,18 +339,25 @@ class ToolsApp {
   applyFilters() {
     const query = this.search.trim().toLowerCase();
     const filtered = this.projects.filter((p) => this.matches(p)).flatMap((project) => {
-      if (!query || !project.summaries) return [project];
+      if (!project.actions || (!query && this.filter === "all")) return [project];
       const matches = Object.entries(project.actions).filter(([, name]) =>
         name.toLowerCase().includes(query)
       );
       if (!matches.length) return [project];
-      return matches.map(([id, name]) => ({
+      const unique = new Map();
+      for (const entry of matches) {
+        const path = project.paths?.[entry[0]] || entry[0];
+        if (!unique.has(path)) unique.set(path, entry);
+      }
+      return Array.from(unique.values(), ([id, name]) => ({
         ...project,
         id,
         name,
         actions: null,
-        description: project.summaries[id],
-        demo: new URL(project.paths?.[id] || id + ".html", new URL(project.demo, location.href)).href,
+        subtool: !project.icons,
+        logo: project.icons?.[id] || project.logo,
+        description: project.summaries?.[id] || project.description,
+        demo: new URL(project.paths?.[id] || (project.id === "text-tools" ? "#" + id : id + ".html"), new URL(project.demo, location.href)).href,
       }));
     });
     const grouped = this.filter === "all" && !this.search;
@@ -348,7 +371,7 @@ class ToolsApp {
     this.resultsCount.hidden = grouped;
     this.resultsCount.textContent = query
       ? `${filtered.length} result${filtered.length === 1 ? "" : "s"}`
-      : `${filtered.length} of ${this.projects.length} tools`;
+      : `${filtered.length} of ${this.toolCount(this.projects)} tools`;
 
     if (this.toolsHeading) {
       this.toolsHeading.textContent =
@@ -362,6 +385,9 @@ class ToolsApp {
     if (this.categorySections) this.categorySections.innerHTML = "";
     this.toolsGrid.hidden = false;
     this.toolsGrid.innerHTML = filtered.map((p) => this.card(p)).join("");
+    this.toolsGrid.querySelectorAll("[data-symbol]").forEach(slot => {
+      slot.replaceWith(window.ElseAIToolIcon(slot.dataset.symbol));
+    });
   }
 
   renderGrouped(filtered) {
@@ -384,7 +410,7 @@ class ToolsApp {
               <span class="category-section-icon" aria-hidden="true">${icon}</span>
               ${escapeHtml(cat)}
             </h3>
-            <span class="category-section-count">${items.length} ${items.length === 1 ? "tool" : "tools"}</span>
+            <span class="category-section-count">${this.toolCount(items)} ${this.toolCount(items) === 1 ? "tool" : "tools"}</span>
           </div>
           <div class="tools-grid">${items.map((p) => this.card(p)).join("")}</div>
         </section>`;
@@ -418,7 +444,7 @@ class ToolsApp {
       <div class="tool-card">
         <a class="tool-card-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(title)}">
           <div class="tool-card-top">
-            <span class="tool-icon${project.logo ? " has-logo" : ""}" style="background:${color}" aria-hidden="true">${iconMarkup}</span>
+            ${project.subtool ? `<span data-symbol="${escapeHtml(project.id)}"></span>` : `<span class="tool-icon${project.logo ? " has-logo" : ""}" style="background:${color}" aria-hidden="true">${iconMarkup}</span>`}
             <span class="tool-cat">${escapeHtml(project.category)}</span>
           </div>
           <h3 class="tool-title">${escapeHtml(title)}</h3>

@@ -430,29 +430,8 @@ svg {
     transform: scale(1.04);
 }
 
-.tool-card-arrow {
-    width: 28px;
-    height: 28px;
-    flex: none;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--brand-soft);
-    color: var(--brand-deep);
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity .18s ease, transform .18s ease;
-}
 
-.tool-card:hover .tool-card-arrow {
-    opacity: 1;
-    transform: translateX(0);
-}
 
-.tool-card-arrow svg {
-    width: 15px;
-    height: 15px;
-}
 
 .tool-card-body {
     min-width: 0;
@@ -725,9 +704,6 @@ svg {
         font-size: clamp(2rem, 7vw, 2.6rem);
     }
 
-    .tool-card-arrow {
-        display: none;
-    }
 }
 
 @media (max-width: 440px) {

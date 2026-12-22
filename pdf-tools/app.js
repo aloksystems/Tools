@@ -3,7 +3,7 @@
 
     var STORAGE_KEY_THEME = 'pdfToolsTheme';
     var STORAGE_KEY_RECENT = 'pdfToolsRecent';
-    var POPULAR_IDS = ['merge-pdfs', 'compress-pdf', 'pdf-to-images', 'images-to-pdf', 'rotate-pdf', 'split-pdf'];
+    var POPULAR_IDS = ['Merge-PDF', 'Pdf-Size-Reducer', 'PDF-to-JPG', 'JPG-to-PDF', 'Rotate-PDF', 'Split-PDF'];
 
     /* ===== CATEGORY COLORS ===== */
     var CATEGORY_COLORS = {
@@ -72,7 +72,29 @@
 
     function toolIconSvg(name, size) {
         var s = size || 22;
-        var path = TOOL_ICONS[name] || TOOL_ICONS['edit-metadata'];
+        var key = name.toLowerCase();
+        var aliases = {
+            'merge-pdf': 'merge-pdfs', 'delete-pages': 'remove-pages',
+            'reorder-pdf-pages': 'rearrange-pages', 'watermark-pdf': 'add-watermark',
+            'pdf-metadata-editor': 'edit-metadata', 'pdf-to-jpg': 'pdf-to-images',
+            'jpg-to-pdf': 'images-to-pdf', 'pdf-to-text': 'extract-text',
+            'pdf-reverse': 'rearrange-pages', 'pdf-duplicate': 'merge-pdfs',
+            'pdf-extract-odd-even': 'extract-pages', 'pdf-delete-blank': 'remove-pages',
+            'pdf-interleave': 'merge-pdfs', 'pdf-n-up': 'images-to-pdf',
+            'pdf-booklet': 'images-to-pdf', 'pdf-margins': 'crop-pdf',
+            'pdf-resize': 'compress-pdf', 'pdf-images': 'pdf-to-images',
+            'pdf-attachments': 'extract-pages', 'pdf-to-html': 'html-to-pdf',
+            'text-to-pdf': 'edit-pdf-text', 'markdown-to-pdf': 'extract-text',
+            'pdf-add-date': 'images-to-pdf', 'pdf-header-footer': 'extract-text',
+            'pdf-bates': 'add-page-numbers', 'pdf-flatten': 'compress-pdf',
+            'pdf-compare': 'merge-pdfs', 'pdf-viewer': 'pdf-info',
+            'pdf-presentation': 'scan-to-pdf', 'pdf-screenshot': 'pdf-to-images',
+            'pdf-annotate': 'sign-pdf', 'pdf-redact': 'highlight-pdf',
+            'pdf-word-counter': 'add-page-numbers', 'pdf-size-analyzer': 'pdf-info',
+            'pdf-structure': 'html-to-pdf', 'pdf-fonts': 'edit-pdf-text',
+            'pdf-color-space': 'add-watermark'
+        };
+        var path = TOOL_ICONS[aliases[key] || key] || TOOL_ICONS['edit-metadata'];
         return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
     }
 
@@ -86,9 +108,7 @@
         return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
     }
 
-    function arrowIconSvg() {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>';
-    }
+
 
     function readStorage(key, fallback) {
         try {
@@ -186,7 +206,6 @@
                         '<div class="tool-card-icon-wrap" style="background:' + color.raw + '">' +
                             toolIconSvg(tool.id) +
                         '</div>' +
-                        '<div class="tool-card-arrow">' + arrowIconSvg() + '</div>' +
                     '</div>' +
                     '<div class="tool-card-body">' +
                         '<div class="tool-card-category" style="--cat-color:' + color.raw + '">' +
