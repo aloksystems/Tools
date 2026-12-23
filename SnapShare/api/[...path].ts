@@ -720,8 +720,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const path = getPath(req);
     if (req.method === "GET" && path[0] === "health") {
       res.setHeader("Cache-Control", "no-store");
-      const persistent = hasRedis() && await redisCommand(["PING"]) === "PONG";
-      return res.status(200).json({ service: "snapshare", persistent, blob: hasBlob(), access: process.env.SNAPSHARE_BLOB_ACCESS || "private" });
+      let database = "unconfigured";
+      if (hasRedis()) {
+        try {
+          database = await redisCommand(["PING"]) === "PONG" ? "ready" : "unexpected-response";
+        } catch (err) {
+          const message = err instanceof Error ? err.message : "";
+          database = /^Redis error (401|403)$/.test(message) ? "access-denied"
+            : message === "Redis error 429" ? "rate-limited" : "unavailable";
+        }
+      }
+      return res.status(database === "ready" ? 200 : 503).json({
+        service: "snapshare", database, blobConfigured: hasBlob(),
+        access: process.env.SNAPSHARE_BLOB_ACCESS || "private"
+      });
     }
 
     if (req.method === "POST" && path[0] === "blob-upload") {

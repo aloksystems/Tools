@@ -26,6 +26,18 @@ async function upload(chunks, headers = {}) {
   return res;
 }
 
+test('ElseAI opens the same-origin SnapShare app without losing the share ID', () => {
+  const page = readFileSync(new URL('../SnapShare/index.html', import.meta.url), 'utf8');
+  const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const destinations = [];
+  for (const hostname of ['elseai.in', 'tools-lovat-beta.vercel.app', 'localhost']) {
+    vm.runInNewContext(script, { location: {
+      hostname, hash: '#/s/demo_123', replace: url => destinations.push(url)
+    } });
+  }
+  assert.deepEqual(destinations, ['https://tools-lovat-beta.vercel.app/#/s/demo_123']);
+});
+
 test('upload handling with in-memory storage', async () => {
   const small = await upload([png]);
   assert.equal(small.code, 200);

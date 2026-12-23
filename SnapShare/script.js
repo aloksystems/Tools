@@ -70,6 +70,7 @@
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
         if (!res.ok || !data || (!data.receipt && !data.data)) {
+          if (res.status >= 500) throw new Error('Storage is temporarily unavailable. Try again later');
           var msg = (data && data.error) || 'Could not start upload';
           throw new Error(msg + ' for ' + file.name);
         }
