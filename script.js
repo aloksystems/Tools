@@ -97,7 +97,14 @@ class ToolsApp {
 
   init() {
     this.cacheDom();
-    this.buildSidebar();
+    const mobile = matchMedia("(max-width: 860px)");
+    if (!mobile.matches || location.hash.startsWith("#filter=")) this.buildSidebar();
+    mobile.addEventListener("change", () => {
+      if (!mobile.matches) {
+        this.closeSidebar();
+        this.buildSidebar();
+      }
+    });
     this.buildQuickChips();
     this.bindEvents();
 
@@ -143,6 +150,7 @@ class ToolsApp {
   }
 
   buildSidebar() {
+    if (this.sidebarCatsEl?.childElementCount) return;
     const categories = new Set(this.projects.map((p) => p.category));
     const known = CATEGORY_ORDER.filter((c) => categories.has(c));
     const extras = [...categories].filter((c) => !CATEGORY_ORDER.includes(c));
@@ -203,6 +211,7 @@ class ToolsApp {
     // Sidebar toggle (mobile)
     if (this.sidebarToggle && this.sidebar) {
       this.sidebarToggle.addEventListener("click", () => {
+        this.buildSidebar();
         const open = this.sidebar.classList.toggle("is-open");
         this.sidebarToggle.setAttribute("aria-expanded", open);
         if (this.sidebarBackdrop) this.sidebarBackdrop.hidden = !open;
@@ -287,8 +296,8 @@ class ToolsApp {
     if (this.sidebarBackdrop) this.sidebarBackdrop.hidden = true;
   }
 
-  setFilter(cat) {
-    this.filter = cat;
+  updateSidebarSelection() {
+    const cat = this.filter;
     if (this.sidebarCatsEl) {
       this.sidebarCatsEl.querySelectorAll(".sidebar-cat").forEach((btn) => {
         const active = btn.dataset.category === cat;
@@ -297,6 +306,11 @@ class ToolsApp {
       });
     }
 
+  }
+
+  setFilter(cat) {
+    this.filter = cat;
+    this.updateSidebarSelection();
     // Preserve deep-linkable filter hash
     if (cat === "all") {
       if (window.location.hash.startsWith("#filter=")) {
@@ -460,7 +474,8 @@ class ToolsApp {
     for (const btn of this.sidebarCatsEl.querySelectorAll(".sidebar-cat")) {
       const cat = btn.dataset.category;
       if (slugify(cat) === slug || cat === slug) {
-        this.setFilter(cat);
+        this.filter = cat;
+        this.updateSidebarSelection();
         found = true;
         break;
       }

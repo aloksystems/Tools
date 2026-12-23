@@ -551,7 +551,7 @@
 }
 
 .ec-brand-mark {
-  background: center / contain no-repeat url("./assets/logo/fox-light.png");
+  background: center / contain no-repeat url("./assets/logo/header-light.webp");
   box-shadow: none;
   border-radius: 0;
   width: 35px;
@@ -559,7 +559,7 @@
   padding: 0;
 }
 [data-theme="dark"] .ec-brand-mark {
-  background-image: url("./assets/logo/fox-dark.png");
+  background-image: url("./assets/logo/header-dark.webp");
 }
 .ec-brand-text { flex-direction: row; gap: 4px; }
 .ec-brand--top, .ec-brand--bottom { font-size: 17px; letter-spacing: -.04em; }

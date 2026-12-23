@@ -348,7 +348,6 @@
     if (!isHomepage()) removeLegacyChrome();
 
     var header = buildHeader();
-    var footer = buildFooter();
 
     var first = document.body.firstElementChild;
     if (first && (first.classList.contains("skip-link") || first.classList.contains("ff-skip"))) {
@@ -356,7 +355,7 @@
     } else {
       document.body.insertBefore(header, first);
     }
-    if (!isHomepage()) document.body.appendChild(footer);
+    if (!isHomepage()) document.body.appendChild(buildFooter());
 
     if (isHomepage()) {
       header.querySelector(".ec-search input").id = "search-input";

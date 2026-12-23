@@ -1603,3 +1603,13 @@ body:has(.skip-link + main)::before { content:""; display:block; height:calc(var
   --ec-text-secondary:var(--text-secondary);
   --ec-text-tertiary:var(--text-tertiary);
 }
+
+/* Avoid painting filters and distant sections during mobile startup. */
+@media (max-width: 860px) {
+  .ec-header { background:var(--ec-surface); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .feature > svg { filter:none; }
+  .privacy-section, .faq-section, .feedback-section {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 520px;
+  }
+}
