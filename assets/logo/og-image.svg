@@ -4,11 +4,7 @@
       <stop offset="0%" stop-color="#0b1120"/>
       <stop offset="100%" stop-color="#0f766e"/>
     </linearGradient>
-    <linearGradient id="ogMark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f766e"/>
-      <stop offset="55%" stop-color="#14b8a6"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
-    </linearGradient>
+
     <radialGradient id="ogGlow" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
@@ -18,15 +14,7 @@
   <rect width="1200" height="630" fill="url(#ogBg)"/>
   <circle cx="980" cy="120" r="420" fill="url(#ogGlow)"/>
 
-  <g transform="translate(96, 150)">
-    <rect width="120" height="120" rx="30" fill="url(#ogMark)"/>
-    <g fill="#ffffff">
-      <rect x="32" y="32" width="56" height="14" rx="7"/>
-      <rect x="32" y="53" width="40" height="14" rx="7"/>
-      <rect x="32" y="74" width="56" height="14" rx="7"/>
-    </g>
-    <circle cx="86" cy="60" r="9" fill="#ffffff"/>
-  </g>
+  <image href="dark-theme.png" x="96" y="122" width="154" height="154"/>
 
   <text x="96" y="360" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
         font-size="76" font-weight="800" fill="#ffffff" letter-spacing="-2">ElseAI Tools</text>

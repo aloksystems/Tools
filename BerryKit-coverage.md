@@ -1,5 +1,13 @@
 # ElseAI coverage of BerryKit
 
+## 23 December 2026 update
+
+The [English sitemap](https://berrykit.in/sitemap-en.xml) contains 559 distinct tool URLs. ElseAI now lists 559 destinations, up from 479. The 80 additional pages include 20 unit converters, 20 geometry calculators, 20 everyday helpers and 20 web and writing tools. Equal counts do not imply feature parity. The coverage table below is the earlier assessment and has not been reclassified for this release.
+
+Regenerate these pages with `node scripts/expand-directory.cjs` and run `node --test scripts/*.test.mjs` from the root.
+
+## Earlier inventory
+
 Checked 22 December 2026 against [BerryKit](https://berrykit.in/) and its [English sitemap](https://berrykit.in/sitemap-en.xml). All 559 distinct tool URLs matched the [directory](BerryKit-tools.md).
 
 ElseAI lists 40 projects in [projects-data.js](projects-data.js), including eight original image projects and Image Studio grouped in [Image Tools](image-tools/). Across them, **494 BerryKit listings have browser equivalents** and **2 more have Windows equivalents**. That leaves **63 gaps** across both platforms, including 2 partial matches and 61 with no identified equivalent. Browser parity alone would require 65 additions or upgrades.

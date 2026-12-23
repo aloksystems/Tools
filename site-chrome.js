@@ -122,11 +122,12 @@
   }
 
   function buildHeader() {
-    const favicon = document.querySelector('link[rel="icon"]') || document.createElement("link");
-    favicon.rel = "icon";
-    favicon.type = "image/svg+xml";
-    favicon.href = resolveSibling("favicon.svg");
-    if (!favicon.isConnected) document.head.appendChild(favicon);
+    if (!document.querySelector('link[rel="icon"]')) {
+      const favicon = document.createElement("link");
+      favicon.rel = "icon";
+      favicon.href = resolveSibling("assets/logo/fox-192.png");
+      document.head.appendChild(favicon);
+    }
 
     var header = document.createElement("header");
     header.className = "ec-header";

@@ -16,6 +16,19 @@ fs.copyFileSync(path.join(path.dirname(load.resolve("lucide-react/package.json")
 
 // Order specific operations before generic file types.
 const rules = [
+  [/^(fetch|axios|curl|httpie)-generator/, "Terminal"], [/user-agent/, "Globe"],
+  [/css-aspect|screen-size/, "Monitor"], [/small-caps|upside-down|lorem-ipsum|prefix-suffix/, "Type"],
+  [/number-to-words|amount-in-words/, "BookOpen"], [/random-name/, "Users"],
+  [/trip-budget/, "Luggage"], [/recipe-scaler/, "CookingPot"], [/paint-estimator/, "PaintRoller"],
+  [/tile-estimator|flooring-cost/, "Grid2X2"], [/page-reading-plan/, "BookOpen"],
+  [/attendance-planner/, "CalendarCheck"], [/exam-target/, "GraduationCap"],
+  [/round-robin/, "Trophy"], [/timecode|playback-duration/, "Film"],
+  [/^(circle|ellipse|sector|annulus|sphere|chord|torus)-calculator/, "Circle"],
+  [/triangle-calculator|pyramid-calculator|cone-calculator/, "Triangle"],
+  [/^(cuboid|cylinder|capsule|frustum)-calculator/, "Box"],
+  [/^(energy|electric|power|resistance|voltage|capacitance)/, "Zap"],
+  [/^(angle|distance|rectangle|regular-polygon|rhombus|trapezoid|print-size)-/, "Ruler"],
+  [/^(frequency|angular-speed|flow-rate|dynamic-viscosity)-/, "Waves"],
   [/^json-escape$/, "Quote"], [/^json-unescape$/, "TextQuote"], [/json-unflatten/, "Network"],
   [/json-schema/, "Workflow"], [/json-studio/, "PanelsTopLeft"], [/csv-missing/, "FileQuestion"],
   [/csv-delimiter/, "BetweenVerticalStart"], [/csv-to-tsv/, "ArrowRightLeft"], [/tsv-to-csv/, "Sheet"],

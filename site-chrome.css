@@ -551,15 +551,15 @@
 }
 
 .ec-brand-mark {
-  background: center / contain no-repeat url("./assets/logo/header-light.webp");
+  background: center / contain no-repeat url("./assets/logo/header-light.webp?v=fox2");
   box-shadow: none;
-  border-radius: 0;
-  width: 35px;
-  height: 35px;
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
   padding: 0;
 }
 [data-theme="dark"] .ec-brand-mark {
-  background-image: url("./assets/logo/header-dark.webp");
+  background-image: url("./assets/logo/header-dark.webp?v=fox2");
 }
 .ec-brand-text { flex-direction: row; gap: 4px; }
 .ec-brand--top, .ec-brand--bottom { font-size: 17px; letter-spacing: -.04em; }

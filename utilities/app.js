@@ -68,7 +68,8 @@
             ? value.toPrecision(8)
             : value.toLocaleString("en-IN", {
                 maximumFractionDigits:
-                  tool.section === "Money" && Math.abs(value) >= 0.01 ? 2 : 6,
+                  tool.section === "Money" && Math.abs(value) >= 0.01 ? 2 :
+                    tool.section === "Unit conversions" ? 12 : 6,
               });
       el("strong", row, text);
       if (key === "Hex")
@@ -98,7 +99,7 @@
       }
     }
     form.oninput = update;
-    if (tool.section === "Quick picks") button("Generate again", update);
+    if (tool.section === "Quick picks" || id === "random-name-generator") button("Generate again", update);
     if (fields.length)
       button("Reset examples", () => {
         fields.forEach((f, i) => (f.value = tool.fields[i].value));
