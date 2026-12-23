@@ -1,6 +1,12 @@
 ﻿<!doctype html>
 <html lang="en">
 <head>
+  <script>
+    // GitHub Pages cannot execute the upload API. Keep grants and files same-origin.
+    if (location.hostname === 'elseai.in' || location.hostname === 'www.elseai.in') {
+      location.replace('https://tools-lovat-beta.vercel.app/' + location.hash);
+    }
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">

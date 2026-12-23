@@ -96,6 +96,7 @@ interface StoredFile {
   size: number;
   /** Blob location stays on the server. */
   privateBlob?: boolean;
+  blobKey?: string;
   url?: string;
   /** Base64 payload when Blob is not configured. */
   data?: string;
@@ -471,14 +472,23 @@ async function uploadFile(req: VercelRequest, res: VercelResponse) {
     const { put } = await import("@vercel/blob");
     const pathname = "snapshare/" + crypto.randomUUID();
     const privateBlob = mode === "private";
-    const blob = await put(pathname, buffer, {
+    // Each public object has its own key, stored only with the expiring record.
+    const key = privateBlob ? undefined : crypto.randomBytes(32);
+    let bytes: Buffer = buffer;
+    if (key) {
+      const iv = crypto.randomBytes(12);
+      const cipher = crypto.createCipheriv("aes-256-gcm", key, iv);
+      bytes = Buffer.concat([iv, cipher.update(buffer), cipher.final(), cipher.getAuthTag()]);
+    }
+    const blob = await put(pathname, bytes, {
       access: privateBlob ? "private" : "public",
       abortSignal: AbortSignal.timeout(60000),
-      contentType,
+      contentType: privateBlob ? contentType : "application/octet-stream",
       addRandomSuffix: false,
     });
     const receipt = await rememberFile({
       id: crypto.randomUUID(), url: blob.url, privateBlob, name: filename.slice(0, 255),
+        blobKey: key?.toString("base64"),
       type: contentType, size: buffer.length
     });
     return res.status(200).json({ receipt, size: buffer.length });
@@ -658,6 +668,11 @@ async function serveFile(req: VercelRequest, res: VercelResponse, id: string, fi
     const upstream = await fetch(file.url, { redirect: "error", signal: AbortSignal.timeout(30000) });
     if (!upstream.ok) return res.status(404).json({ error: "File missing" });
     payload = Buffer.from(await upstream.arrayBuffer());
+    if (file.blobKey) {
+      const decipher = crypto.createDecipheriv("aes-256-gcm", Buffer.from(file.blobKey, "base64"), payload.subarray(0, 12));
+      decipher.setAuthTag(payload.subarray(-16));
+      payload = Buffer.concat([decipher.update(payload.subarray(12, -16)), decipher.final()]);
+    }
   } else if (file.data) {
     payload = Buffer.from(file.data, "base64");
   } else {
@@ -705,7 +720,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const path = getPath(req);
     if (req.method === "GET" && path[0] === "health") {
       res.setHeader("Cache-Control", "no-store");
-      return res.status(200).json({ service: "snapshare", persistent: hasRedis(), blob: hasBlob() });
+      const persistent = hasRedis() && await redisCommand(["PING"]) === "PONG";
+      return res.status(200).json({ service: "snapshare", persistent, blob: hasBlob(), access: process.env.SNAPSHARE_BLOB_ACCESS || "private" });
     }
 
     if (req.method === "POST" && path[0] === "blob-upload") {
