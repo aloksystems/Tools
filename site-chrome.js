@@ -24,12 +24,14 @@
   "use strict";
 
   // Resolve from this script so Windows file previews stay inside the project.
-  var siteRoot = new URL("./", document.currentScript.src);
+  var siteRoot = new URL(document.currentScript.dataset.siteRoot || "./", document.currentScript.src);
   var filePreview = siteRoot.protocol === "file:";
-  var MAIN_SITE = filePreview ? new URL("index.html", siteRoot).href : siteRoot.pathname;
+  var MAIN_SITE = filePreview ? new URL("index.html", siteRoot).href :
+    (location.origin === siteRoot.origin ? siteRoot.pathname : siteRoot.href);
   var THEME_KEY = "tools-theme";
 
   function isHomepage() {
+    if (location.origin !== siteRoot.origin) return false;
     return location.pathname === siteRoot.pathname ||
       location.pathname === siteRoot.pathname + "index.html";
   }
