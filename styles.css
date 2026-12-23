@@ -1613,3 +1613,5 @@ body:has(.skip-link + main)::before { content:""; display:block; height:calc(var
     contain-intrinsic-block-size:auto 520px;
   }
 }
+
+.processing-label { color:var(--brand-strong); font-size:13px; font-weight:700; margin-top:6px; }

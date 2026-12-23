@@ -12,8 +12,6 @@ const app = express();
 app.disable('x-powered-by');
 app.use(helmet());
 
-app.use(express.json({ limit: config.limits.maxBodyBytes }));
-
 // Application-wide baseline rate limit for all API routes (protects disk writes).
 const globalLimiter = rateLimit({
   windowMs: 60 * 1000,
@@ -38,7 +36,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // API routes (baseline rate limit first).
-app.use('/api', globalLimiter);
+app.use('/api', globalLimiter, express.json({ limit: config.limits.maxBodyBytes }));
 app.use('/api', apiRouter);
 
 // 404 for unknown API routes.

@@ -1283,7 +1283,7 @@
     logo: "assets/tools/snapshare.svg",
     category: "Productivity",
     description:
-      "Bundle photos and videos into a self-destructing share link with a password, an expiry timer and one-time view — everything stays in your browser.",
+      "Upload photos and videos to create an expiring link with optional password protection and one-time viewing.",
     tags: ["TypeScript", "Express", "Vite", "File Sharing", "Security"],
     demo: "/snapshare/",
     icon: "S",
@@ -1452,7 +1452,7 @@
     category: "Media Tools",
     site: "image-tools",
     description:
-      "A browser-based image background removal tool that instantly removes the background from any image with AI-powered precision. No uploads required — all processing happens locally.",
+      "Upload a photo to remove.bg with your API key, or use the desktop app for local processing.",
     tags: ["JavaScript", "Image Processing", "AI"],
     demo: "/bg-remove/",
     icon: "⊗",
@@ -1522,7 +1522,7 @@
     logo: "assets/tools/myfinance.svg",
     category: "Finance & Business",
     description:
-      "A private, local-first personal finance tracker for managing expenses, income, budgets, savings goals, debts, and loans. Your financial data stays on your device.",
+      "A private, local-first personal finance tracker for managing expenses, income, budgets, savings goals, debts, and loans. You can enable cloud sync with a verified account.",
     tags: ["React", "TypeScript", "Finance", "Budgeting", "Privacy"],
     demo: "https://myfinance-seven-snowy.vercel.app/",
     icon: "₹",

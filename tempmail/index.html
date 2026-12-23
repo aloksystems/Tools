@@ -431,6 +431,10 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    function mailFetch(url, options = {}) {
+      return fetch(url, { ...options, signal: AbortSignal.timeout(15000) });
+    }
+
     class tempmailReceiver {
       constructor() {
         this.email = null;
@@ -449,7 +453,7 @@
           this.updateStatus('Generating email with MailJS...', 'loading');
           this.username = this.generateRandomString(10);
 
-          const domainsResponse = await fetch('https://api.mail.tm/domains');
+          const domainsResponse = await mailFetch('https://api.mail.tm/domains');
 
           if (domainsResponse.ok) {
             const domainsData = await domainsResponse.json();
@@ -461,23 +465,20 @@
 
               const accountData = {
                 address: this.email,
-                password: 'temppass123'
+                password: crypto.randomUUID()
               };
 
-              const accountResponse = await fetch('https://api.mail.tm/accounts', {
+              const accountResponse = await mailFetch('https://api.mail.tm/accounts', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(accountData)
               });
 
               if (accountResponse.status === 201) {
-                const authResponse = await fetch('https://api.mail.tm/token', {
+                const authResponse = await mailFetch('https://api.mail.tm/token', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    address: this.email,
-                    password: 'temppass123'
-                  })
+                  body: JSON.stringify(accountData)
                 });
 
                 if (authResponse.ok) {
@@ -501,7 +502,7 @@
         try {
           this.updateStatus('Generating email with Guerrilla Mail...', 'loading');
 
-          const response = await fetch('https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en');
+          const response = await mailFetch('https://api.guerrillamail.com/ajax.php?f=get_email_address&lang=en');
 
           if (response.ok) {
             const data = await response.json();
@@ -561,67 +562,67 @@
         return null;
       }
 
-      async checkInboxMailJS() {
-        try {
-          if (!this.sessionData.token) return [];
+      async readInbox() {
+        const guerrilla = this.service.includes('Guerrilla');
+        const { token, sidToken } = this.sessionData;
+        if (!(guerrilla ? sidToken : token)) throw new Error('Mailbox unavailable');
 
-          const response = await fetch('https://api.mail.tm/messages', {
-            headers: { 'Authorization': `Bearer ${this.sessionData.token}` }
-          });
-
-          if (response.ok) {
-            const data = await response.json();
-            return data['hydra:member'] || [];
-          }
-          return [];
-        } catch (error) {
-          console.error('MailJS inbox error:', error);
-          return [];
+        const response = guerrilla
+          ? await mailFetch('https://api.guerrillamail.com/ajax.php?f=check_email&seq=0&sid_token=' + encodeURIComponent(sidToken))
+          : await mailFetch('https://api.mail.tm/messages', { headers: { Authorization: 'Bearer ' + token } });
+        if (!response.ok) {
+          const error = new Error('Provider unavailable');
+          const retry = response.headers.get('Retry-After');
+          error.status = response.status;
+          error.delay = retry && /^\d+$/.test(retry) ? Number(retry) * 1000 : Date.parse(retry) - Date.now();
+          throw error;
         }
-      }
-
-      async checkInboxGuerrilla() {
-        try {
-          if (!this.sessionData.sidToken) return [];
-
-          const response = await fetch(
-            `https://api.guerrillamail.com/ajax.php?f=check_email&seq=0&sid_token=${encodeURIComponent(this.sessionData.sidToken)}`
-          );
-
-          if (!response.ok) return [];
-
-          const data = await response.json();
-          if (!Array.isArray(data.list)) return [];
-
-          return data.list.map((message) => ({
-            id: String(message.mail_id),
-            from: message.mail_from,
-            subject: message.mail_subject || 'No Subject',
-            intro: message.mail_excerpt || '',
-            createdAt: new Date((Number(message.mail_timestamp) || 0) * 1000).toISOString()
-          }));
-        } catch (error) {
-          console.error('Guerrilla Mail inbox error:', error);
-          return [];
-        }
+        const data = await response.json();
+        const list = guerrilla ? data.list : data['hydra:member'];
+        if (!Array.isArray(list)) throw new Error('Unexpected inbox response');
+        if (!guerrilla) return list;
+        return list.map(message => ({
+          id: String(message.mail_id),
+          from: message.mail_from,
+          subject: message.mail_subject || 'No Subject',
+          intro: message.mail_excerpt || '',
+          createdAt: new Date((Number(message.mail_timestamp) || 0) * 1000).toISOString()
+        }));
       }
 
       async checkInbox() {
-        if (!this.email) return [];
-
-        if (this.service.includes('Guerrilla')) {
-          return await this.checkInboxGuerrilla();
-        } else if (this.service.includes('MailJS')) {
-          return await this.checkInboxMailJS();
+        if (!navigator.onLine) throw new Error('Offline. Reconnect and check your inbox again.');
+        if (this.pending) {
+          try { return await this.pending; } catch { throw new Error(this.retryMessage()); }
         }
+        if (this.retryAt > Date.now()) throw new Error(this.retryMessage());
+        const address = this.email;
+        const request = this.readInbox();
+        this.pending = request;
+        try {
+          const messages = await request;
+          if (address === this.email) this.failures = this.retryAt = 0;
+          return messages;
+        } catch (error) {
+          if (address !== this.email) throw error;
+          this.failures = Math.min((this.failures || 0) + 1, 5);
+          this.retryAt = Date.now() + Math.max(error.delay || 0, 5000 * 2 ** (this.failures - 1));
+          this.reason = error.status === 429 ? 'Provider rate limit reached.'
+            : error.name === 'TimeoutError' ? 'Inbox request timed out.' : 'Inbox service unavailable.';
+          throw new Error(this.retryMessage());
+        } finally {
+          if (request === this.pending) this.pending = null;
+        }
+      }
 
-        return [];
+      retryMessage() {
+        return this.reason + ' Retry in ' + Math.ceil((this.retryAt - Date.now()) / 1000) + 's.';
       }
 
       async getMessageContent(messageId) {
         try {
           if (this.service.includes('Guerrilla') && this.sessionData.sidToken) {
-            const response = await fetch(
+            const response = await mailFetch(
               `https://api.guerrillamail.com/ajax.php?f=fetch_email&email_id=${encodeURIComponent(messageId)}&sid_token=${encodeURIComponent(this.sessionData.sidToken)}`
             );
 
@@ -639,7 +640,7 @@
               };
             }
           } else if (this.service.includes('MailJS') && this.sessionData.token) {
-            const response = await fetch(`https://api.mail.tm/messages/${messageId}`, {
+            const response = await mailFetch(`https://api.mail.tm/messages/${messageId}`, {
               headers: { 'Authorization': `Bearer ${this.sessionData.token}` }
             });
 
@@ -902,6 +903,8 @@
           waitOtpBtn.style.display = 'inline-flex';
           checkInboxBtn.style.display = 'inline-flex';
           generateBtnText.textContent = 'Generate another email';
+          tempMail.pending = null;
+          tempMail.retryAt = tempMail.failures = 0;
           tempMail.seenMessages.clear();
           inboxMessages = [];
           selectedMessageId = null;
@@ -938,13 +941,15 @@
       }
       const checkBtn = document.getElementById('checkInboxBtn');
       const checkLoader = document.getElementById('checkInboxLoader');
-      if (checkBtn.disabled) return;
+      if (checkBtn.disabled || document.getElementById('generateBtn').disabled) return;
+      const address = tempMail.email;
       checkBtn.disabled = true;
       checkBtn.setAttribute('aria-busy', 'true');
       checkLoader.style.display = 'inline-block';
       tempMail.updateStatus('Checking inbox...', 'loading');
       try {
         const messages = await tempMail.checkInbox();
+        if (address !== tempMail.email) return;
         updateMessagesDisplay(messages);
         if (messages.length > 0) {
           tempMail.updateStatus(`Found ${messages.length} message(s)`, 'success');
@@ -954,9 +959,9 @@
           showToast('No messages found.', 'info');
         }
       } catch (error) {
-        console.error('Check inbox error:', error);
-        tempMail.updateStatus('Error checking inbox', 'error');
-        showToast('Error checking inbox.', 'error');
+        if (address !== tempMail.email) return;
+        tempMail.updateStatus(error.message, 'warning');
+        showToast(error.message, 'warning');
       } finally {
         checkBtn.disabled = false;
         checkBtn.removeAttribute('aria-busy');
@@ -1027,16 +1032,26 @@
       const intervalSeconds = clampNumber(document.getElementById('refreshInterval').value, 5, 60, 10);
       document.getElementById('timeoutSetting').value = timeoutSeconds;
       document.getElementById('refreshInterval').value = intervalSeconds;
-      const totalChecks = Math.max(1, Math.floor(timeoutSeconds / intervalSeconds));
-      let currentCheck = 0;
+      const deadline = Date.now() + timeoutSeconds * 1000;
+      const generation = tempMail.watchId = (tempMail.watchId || 0) + 1;
+      const active = () => tempMail.isWaitingForOTP && generation === tempMail.watchId;
+      tempMail.deadlineTimer = setTimeout(() => {
+        if (!active()) return;
+        stopWaitingForOTP();
+        tempMail.updateStatus('Waiting ended. Check the inbox manually or start again.', 'warning');
+      }, timeoutSeconds * 1000);
       tempMail.updateStatus(`Waiting for OTP (${timeoutSeconds}s timeout)...`, 'loading');
       startRefreshCountdown(intervalSeconds);
       tempMail.waitingInterval = setInterval(async () => {
-        if (!tempMail.isWaitingForOTP || tempMail.isCheckingInbox) return;
+        if (!active() || tempMail.isCheckingInbox || document.hidden || Date.now() >= deadline) return;
+        if (!navigator.onLine || tempMail.retryAt > Date.now()) {
+          tempMail.updateStatus(navigator.onLine ? tempMail.retryMessage() : 'Offline. Waiting for connection.', 'warning');
+          nextCheckAt = Math.max(tempMail.retryAt || 0, Date.now() + intervalSeconds * 1000);
+          return;
+        }
         tempMail.isCheckingInbox = true;
-        currentCheck++;
-        const progress = Math.min(100, Math.round((currentCheck / totalChecks) * 100));
-        const secondsRemaining = Math.max(0, timeoutSeconds - (currentCheck * intervalSeconds));
+        const secondsRemaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        const progress = Math.round(100 * (1 - secondsRemaining / timeoutSeconds));
         progressFill.style.width = `${progress}%`;
         progressPercent.textContent = `${progress}%`;
         progressText.textContent = `Waiting for OTP... ${secondsRemaining}s remaining`;
@@ -1044,13 +1059,16 @@
         progressTrack.setAttribute('aria-valuetext', `${secondsRemaining} seconds remaining`);
         try {
           const messages = await tempMail.checkInbox();
+          if (!active()) return;
+          tempMail.updateStatus('Watching inbox for OTP...', 'loading');
           updateMessagesDisplay(messages);
           for (const message of messages) {
             const id = normalizeMessageId(message);
             if (!id || tempMail.seenMessages.has(id)) continue;
-            tempMail.seenMessages.add(id);
             const content = await tempMail.getMessageContent(id);
-            if (!content) continue;
+            if (!active()) return;
+            if (!content) break;
+            tempMail.seenMessages.add(id);
             const otp = tempMail.extractOTP(extractTextContent(content));
             if (otp) {
               stopWaitingForOTP();
@@ -1061,21 +1079,19 @@
             }
           }
         } catch (error) {
-          console.error('Error while waiting for OTP:', error);
+          if (active()) tempMail.updateStatus(error.message, 'warning');
         } finally {
-          tempMail.isCheckingInbox = false;
-          nextCheckAt = Date.now() + (intervalSeconds * 1000);
-          renderCountdown();
-        }
-        if (currentCheck >= totalChecks) {
-          stopWaitingForOTP();
-          tempMail.updateStatus('Timeout reached. No OTP received.', 'warning');
-          showToast('Timeout reached. No OTP received.', 'warning');
+          if (active()) {
+            tempMail.isCheckingInbox = false;
+            nextCheckAt = Math.max(tempMail.retryAt || 0, Date.now() + intervalSeconds * 1000);
+            renderCountdown();
+          }
         }
       }, intervalSeconds * 1000);
     }
 
     function stopWaitingForOTP() {
+      clearTimeout(tempMail.deadlineTimer);
       tempMail.isWaitingForOTP = false;
       tempMail.isCheckingInbox = false;
       if (tempMail.waitingInterval) {

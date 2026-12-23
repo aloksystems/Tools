@@ -96,9 +96,11 @@ async function redisCommand(command: unknown[]): Promise<any> {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify(command),
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`Redis error ${res.status}`);
   const json: any = await res.json();
+  if (json?.error) throw new Error("Storage request failed");
   return json?.result;
 }
 
@@ -250,17 +252,58 @@ function getPath(req: VercelRequest) {
     .filter(Boolean);
 }
 
-async function readRawBody(req: VercelRequest): Promise<Buffer> {
+class BodyTooLarge extends Error {}
+
+// Bound simultaneous file buffers in each running instance.
+const MAX_ACTIVE_UPLOADS = 8;
+let activeUploads = 0;
+let windowMinute = -1;
+let uploadCount = 0;
+
+async function admitUpload(res: VercelResponse) {
+  // Optional deployment budget. Do not guess the provider's paid quota.
+  const budget = Number(process.env.SNAPSHARE_UPLOADS_PER_MINUTE);
+  if (!Number.isSafeInteger(budget) || budget <= 0) return true;
+  const now = Date.now();
+  const minute = Math.floor(now / 60000);
+  let count: number;
+  if (hasRedis()) {
+    count = await redisCommand([
+      "EVAL", "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],120) end; return n",
+      1, "snapshare:uploads:" + minute
+    ]);
+    if (!Number.isSafeInteger(count)) throw new Error("Upload budget unavailable");
+  } else {
+    if (minute !== windowMinute) {
+      windowMinute = minute;
+      uploadCount = 0;
+    }
+    count = ++uploadCount;
+  }
+  if (count <= budget) return true;
+  res.setHeader("Retry-After", String(60 - Math.floor(now / 1000) % 60));
+  res.status(429).json({ error: "Upload limit reached. Try again next minute." });
+  return false;
+}
+
+async function readRawBody(req: VercelRequest, limit = MAX_UPLOAD_BYTES): Promise<Buffer> {
+  if (Number(req.headers["content-length"]) > limit) throw new BodyTooLarge();
+  let size = 0;
   const chunks: Buffer[] = [];
   for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    const bytes = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    size += bytes.length;
+    if (size > limit) throw new BodyTooLarge();
+    chunks.push(bytes);
   }
   return Buffer.concat(chunks);
 }
 
 async function readJsonBody(req: VercelRequest): Promise<any> {
   if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) return req.body;
-  const raw = (await readRawBody(req)).toString("utf8");
+  // Allow an inline base64 file plus metadata, but bound the whole request.
+  const limit = getPath(req)[0] === "upload" ? Math.ceil(MAX_UPLOAD_BYTES * 4 / 3) + 65536 : 65536;
+  const raw = (await readRawBody(req, limit)).toString("utf8");
   if (!raw) return {};
   try {
     return JSON.parse(raw);
@@ -295,6 +338,7 @@ async function uploadFile(req: VercelRequest, res: VercelResponse) {
     return res.status(415).json({ error: `Unsupported file type: ${contentType}` });
   }
 
+  if (!(await admitUpload(res))) return;
   const buffer = await readRawBody(req);
   if (!buffer.length) return res.status(400).json({ error: "No file body received" });
   if (buffer.length > MAX_UPLOAD_BYTES) {
@@ -466,7 +510,7 @@ async function serveFile(req: VercelRequest, res: VercelResponse, id: string, fi
   }
 
   if (file.url) {
-    const upstream = await fetch(file.url);
+    const upstream = await fetch(file.url, { signal: AbortSignal.timeout(30000) });
     if (!upstream.ok) return res.status(404).json({ error: "File missing" });
     res.end(Buffer.from(await upstream.arrayBuffer()));
   } else if (file.data) {
@@ -496,21 +540,35 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const path = getPath(req);
 
-    if (req.method === "POST" && path[0] === "blob-upload") return uploadFile(req, res);
-    if (req.method === "POST" && path[0] === "upload") return createTransfer(req, res);
+    if (req.method === "POST" && path[0] === "blob-upload") {
+      if (activeUploads >= MAX_ACTIVE_UPLOADS) {
+        res.setHeader("Retry-After", "5");
+        return res.status(503).json({ error: "Uploads are busy. Retry in a few seconds." });
+      }
+      activeUploads++;
+      try {
+        return await uploadFile(req, res);
+      } finally {
+        activeUploads--;
+      }
+    }
+    if (req.method === "POST" && path[0] === "upload") return await createTransfer(req, res);
 
     if (path[0] !== "share" || !path[1]) return res.status(404).json({ error: "Not found" });
     const id = path[1];
 
-    if (req.method === "POST" && path[2] === "verify") return verifyShare(req, res, id);
-    if (req.method === "POST" && path[2] === "delete") return removeTransfer(req, res, id);
-    if (req.method === "GET" && path[2] === "image" && path[3]) return serveFile(req, res, id, path[3]);
-    if (req.method === "GET" && path.length === 2) return getShare(req, res, id);
+    if (req.method === "POST" && path[2] === "verify") return await verifyShare(req, res, id);
+    if (req.method === "POST" && path[2] === "delete") return await removeTransfer(req, res, id);
+    if (req.method === "GET" && path[2] === "image" && path[3]) return await serveFile(req, res, id, path[3]);
+    if (req.method === "GET" && path.length === 2) return await getShare(req, res, id);
 
     return res.status(404).json({ error: "Not found" });
   } catch (error) {
-    console.error(error);
-    const message = error instanceof Error ? error.message : "Unknown server error";
-    return res.status(500).json({ error: `Server error: ${message}` });
+    if (error instanceof BodyTooLarge) return res.status(413).json({ error: "Transfer too large. Try fewer or smaller files." });
+    if (error instanceof Error && error.name === "TimeoutError") {
+      return res.status(504).json({ error: "Storage timed out. Check the connection and try again." });
+    }
+    console.error("SnapShare request failed", error instanceof Error ? error.name : "unknown");
+    return res.status(500).json({ error: "Storage is unavailable. Please try again later." });
   }
 }

@@ -71,6 +71,20 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
+const PROCESSING_LABELS = {
+  "background-remover": "Online or desktop",
+  "ai-chatbot": "AI providers",
+  snapshare: "Uploads files",
+  tempmail: "Email provider",
+  "global-chat": "Online chat",
+  myfinance: "Optional cloud sync",
+  "habit-tracker": "Firebase sync",
+  todo: "Online account",
+  formforge: "Google services",
+  "sb-studio": "Online AI",
+  "text-tools": "Local text processing",
+};
+
 /* ---------- Application ---------- */
 class ToolsApp {
   constructor() {
@@ -419,6 +433,7 @@ class ToolsApp {
 
   card(project) {
     const title = project.name;
+    const processing = PROCESSING_LABELS[project.id];
     const targetUrl = project.demo || project.repo || "#";
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
@@ -429,7 +444,7 @@ class ToolsApp {
       const hint = project.catalogue ? "App catalogue" : this.toolCount([project]) + " tools";
       return `<a class="collection-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener">
         <span class="tool-icon has-logo" aria-hidden="true">${iconMarkup}</span>
-        <span>${escapeHtml(title)}<small>${hint}</small></span>
+        <span>${escapeHtml(title)}<small>${hint}${processing ? " &middot; " + processing : ""}</small></span>
         <span aria-hidden="true">&nearr;</span>
       </a>`;
     }
@@ -451,6 +466,7 @@ class ToolsApp {
             ${project.subtool ? `<span data-symbol="${escapeHtml(project.id)}"></span>` : `<span class="tool-icon${project.logo ? " has-logo" : ""}" style="background:${color}" aria-hidden="true">${iconMarkup}</span>`}
             <h3 class="tool-title">${escapeHtml(title)}</h3>
           </div>
+          ${processing ? '<small class="processing-label">' + processing + "</small>" : ""}
           <p class="tool-desc">${escapeHtml(project.description)}</p>
         </a>
         ${downloadLinks}

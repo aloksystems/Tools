@@ -21,10 +21,27 @@
   };
 
   /* ---------- API helpers (Vercel Blob + Upstash Redis) ---------- */
+  var creating = false;
+
+  async function uploadBatch(files) {
+    var uploaded = [];
+    // Finish each pair before scheduling more, even when one request fails.
+    for (var i = 0; i < files.length; i += 2) {
+      var pair = files.slice(i, i + 2);
+      var results = await Promise.allSettled(pair.map(function (f) { return uploadToBlob(f.blob); }));
+      results.forEach(function (result) {
+        if (result.status === 'rejected') throw result.reason;
+        uploaded.push(result.value);
+      });
+    }
+    return uploaded;
+  }
+
   function api(path, options) {
     var url = API_BASE + path;
     var init = options || {};
     init.credentials = 'include';
+    init.signal = AbortSignal.timeout(60000);
     if (init.body && typeof init.body !== 'string' && !(init.body instanceof FormData)) {
       init.headers = Object.assign({ 'Content-Type': 'application/json' }, init.headers || {});
       init.body = JSON.stringify(init.body);
@@ -48,6 +65,7 @@
         'Content-Type': file.type || 'application/octet-stream',
         'x-filename': encodeURIComponent(file.name)
       },
+      signal: AbortSignal.timeout(120000),
       body: file
     }).then(function (res) {
       return res.text().then(function (text) {
@@ -265,6 +283,7 @@
 
   /* ---------- file picking ---------- */
   function addFiles(list) {
+    if (creating) return;
     var incoming = Array.prototype.slice.call(list || []);
     if (!incoming.length) return;
     var errors = [];
@@ -351,7 +370,7 @@
       summary.hidden = true;
     }
 
-    $('createBtn').disabled = !state.files.length;
+    $('createBtn').disabled = creating || !state.files.length;
     updateProfile();
   }
 
@@ -402,7 +421,7 @@
 
   /* ---------- create ---------- */
   function createShare() {
-    if (!state.files.length) return;
+    if (creating || !state.files.length) return;
     var slug = $('slugInput').value.trim();
     if (slug && !/^[A-Za-z0-9-]{3,32}$/.test(slug)) {
       showStatus('Link name needs 3–32 letters, numbers, or dashes.', 'error');
@@ -412,9 +431,12 @@
     var password = $('passwordInput').value.trim();
     var minutes = expiryMinutes();
 
-    // 1. Upload every file to the server.
-    var uploads = state.files.map(function (f) { return uploadToBlob(f.blob); });
-    Promise.all(uploads).then(function (uploaded) {
+    creating = true;
+    $('viewHome').inert = true;
+    $('createBtn').disabled = true;
+    $('createBtn').setAttribute('aria-busy', 'true');
+    showStatus('Uploading files...', 'info');
+    uploadBatch(state.files.slice()).then(function (uploaded) {
       // 2. Create the transfer session on the server.
       return api('/api/upload', {
         method: 'POST',
@@ -440,10 +462,17 @@
     }).then(function (info) {
       addHistory(info);
       resetForm();
+      showStatus('');
       toast('Secure link created');
       navigate('#/s/' + info.id);
     }).catch(function (err) {
-      showStatus('Could not create the share: ' + (err && err.message ? err.message : 'storage error') + '.', 'error');
+      showStatus(err && err.name === 'TimeoutError' ? 'Upload timed out. Check your connection and try again.'
+        : 'Could not create the share: ' + (err && err.message ? err.message : 'storage error') + '.', 'error');
+    }).finally(function () {
+      creating = false;
+      $('viewHome').inert = false;
+      $('createBtn').removeAttribute('aria-busy');
+      $('createBtn').disabled = !state.files.length;
     });
   }
 
@@ -543,6 +572,7 @@
     releaseUrls();
     state.current = null;
     state.activeIndex = 0;
+    $('shareUnavailable').hidden = true;
     $('shareLoading').hidden = false;
     $('shareGate').hidden = true;
     $('shareContent').hidden = true;
@@ -562,14 +592,19 @@
         return;
       }
       if (!res.ok || !res.data) {
-        showExpired();
+        if (res.status === 404 || res.status === 410) showExpired();
+        else showUnavailable();
         return;
       }
       state.current = res.data;
       renderShare();
-    }).catch(function () {
-      showExpired();
-    });
+    }).catch(showUnavailable);
+  }
+
+  function showUnavailable() {
+    $('shareLoading').hidden = true;
+    $('shareGate').hidden = true;
+    $('shareUnavailable').hidden = false;
   }
 
   function showExpired() {
@@ -837,16 +872,18 @@
         if (res.ok) {
           $('gateError').hidden = true;
           openShare(record.id);
-        } else {
+        } else if (res.status === 401) {
           $('gateError').hidden = false;
           $('gatePassword').select();
+        } else if (res.status === 404 || res.status === 410) {
+          showExpired();
+        } else {
+          showUnavailable();
         }
-      }).catch(function () {
-        $('gateError').hidden = false;
-        $('gatePassword').select();
-      });
+      }).catch(showUnavailable);
     });
 
+    $('retryShare').addEventListener('click', route);
     $('copyLinkBtn').addEventListener('click', copyLink);
     $('downloadBtn').addEventListener('click', downloadCurrent);
     $('deleteBtn').addEventListener('click', deleteCurrent);
