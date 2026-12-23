@@ -55,7 +55,8 @@
     return a;
   }
   const job = setup(tool, field);
-  run.textContent = job.action;
+  const isCode = tool.id === "totp-generator";
+  run.textContent = isCode ? "Generate code" : job.action;
   async function go() {
     clear();
     const version = epoch;

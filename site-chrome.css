@@ -21,8 +21,8 @@
   --ec-bg: #f8fafc;
   --ec-surface: #ffffff;
   --ec-text: #0f172a;
-  --ec-text-secondary: #64748b;
-  --ec-text-tertiary: #94a3b8;
+  --ec-text-secondary: #53627b;
+  --ec-text-tertiary: #576782;
   --ec-border: #e2e8f0;
   --ec-border-strong: #cbd5e1;
   --ec-brand: #4858db;
@@ -40,7 +40,7 @@
   --ec-surface: #101a2e;
   --ec-text: #e2e8f0;
   --ec-text-secondary: #94a3b8;
-  --ec-text-tertiary: #64748b;
+  --ec-text-tertiary: #a0b1ce;
   --ec-border: #1e293b;
   --ec-border-strong: #334155;
   --ec-brand: #95adff;
@@ -551,7 +551,7 @@
 }
 
 .ec-brand-mark {
-  background: center / contain no-repeat url("./assets/logo/header-light.webp?v=fox2");
+  background: center / contain no-repeat url("./assets/logo/header-light.webp?v=fox3");
   box-shadow: none;
   border-radius: 10px;
   width: 40px;
@@ -559,7 +559,7 @@
   padding: 0;
 }
 [data-theme="dark"] .ec-brand-mark {
-  background-image: url("./assets/logo/header-dark.webp?v=fox2");
+  background-image: url("./assets/logo/header-dark.webp?v=fox3");
 }
 .ec-brand-text { flex-direction: row; gap: 4px; }
 .ec-brand--top, .ec-brand--bottom { font-size: 17px; letter-spacing: -.04em; }

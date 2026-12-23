@@ -652,6 +652,8 @@ select {
   transform: translateY(-1px);
 }
 
+[data-theme="dark"] .btn-primary { color: #101936; }
+
 .btn-block {
   width: 100%;
   padding: 0.8rem 1.2rem;
@@ -1607,11 +1609,7 @@ select {
 /* Keep space for the deferred homepage components until their first render. */
 body:has(.skip-link + main)::before { content:""; display:block; height:calc(var(--ec-header-h) + 1px); }
 #sidebar-categories:empty { min-height:398px; }
-#hero-quick-chips:empty { min-height:64px; }
 #category-sections:empty:has(+ #no-results[hidden]) { min-height:100vh; }
-@media (max-width:720px) {
-  #hero-quick-chips:empty { min-height:113px; }
-}
 .tool-card { content-visibility:auto; contain-intrinsic-block-size:auto 95px; }
 .form-note a, .jump-tools { text-decoration:underline; text-underline-offset:3px; }
 .ec-header {

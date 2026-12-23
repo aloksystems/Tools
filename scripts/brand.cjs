@@ -4,10 +4,13 @@ const fs = require('node:fs');
 const root = 'assets/logo/';
 async function build() {
   for (const theme of ['light','dark']) {
-    const source = root+theme+'-theme.png';
-    await sharp(source).resize(144).webp({quality:94}).toFile(root+'header-'+theme+'.webp');
+    const source = root+'fox-transparent-'+theme+'.png';
+    await sharp(source).resize(120).webp({quality:94,alphaQuality:100}).toFile(root+'header-'+theme+'.webp');
   }
   const light = root+'light-theme.png';
+  for (const size of [32,64]) {
+    await sharp(root+'fox-transparent-light.png').resize(size).png().toFile(root+'favicon-'+size+'.png');
+  }
   for (const size of [180,192,512]) {
     await sharp(light).resize(size).png().toFile(root+'fox-'+size+'.png');
   }

@@ -123,7 +123,6 @@ class ToolsApp {
         this.buildSidebar();
       }
     });
-    this.buildQuickChips();
     this.bindEvents();
 
     this.setupHash();
@@ -156,7 +155,6 @@ class ToolsApp {
     this.sidebarBackdrop = document.getElementById("sidebar-backdrop");
     this.categorySections = document.getElementById("category-sections");
     this.toolsHeading = document.getElementById("tools-heading");
-    this.quickChips = document.getElementById("hero-quick-chips");
     this.noResults = document.getElementById("no-results");
     this.resultsCount = document.getElementById("results-count");
 
@@ -192,24 +190,6 @@ class ToolsApp {
         })
         .join("");
     }
-  }
-
-  buildQuickChips() {
-    if (!this.quickChips) return;
-    const shortcuts = [
-      ["qr-code-generator", "Create QR code"],
-      ["unit-converter", "Convert units"],
-      ["age-calculator", "Calculate age"],
-      ["tempmail", "Temporary email"],
-    ];
-    this.quickChips.innerHTML = shortcuts.map(([id, label]) => {
-      const tool = this.projects.find((item) => item.id === id);
-      if (!tool) return "";
-      return `<a class="shortcut" target="_blank" rel="noopener" href="${escapeHtml(tool.demo)}">
-        <img src="${escapeHtml(tool.logo)}" width="32" height="32" alt="">
-        <span>${label}</span>
-      </a>`;
-    }).join("");
   }
 
   bindEvents() {
@@ -442,7 +422,7 @@ class ToolsApp {
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
     const iconMarkup = project.logo
-      ? `<img class="tool-icon-img" src="${escapeHtml(project.logo)}" alt="" loading="lazy" decoding="async" width="42" height="42" />`
+      ? `<img class="tool-icon-img" src="${escapeHtml(project.logo)}" alt="" loading="${project.actions || project.catalogue ? "eager" : "lazy"}" decoding="async" width="42" height="42" />`
       : glyph;
     if (project.actions || project.catalogue) {
       const hint = project.catalogue ? "App catalogue" : this.toolCount([project]) + " tools";

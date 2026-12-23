@@ -25,15 +25,17 @@
     <meta name="twitter:description" content="Fast, free and privacy-friendly online tools for developers, students, creators and everyday productivity.">
     <meta name="twitter:image" content="https://elseai.in/assets/logo/og-image.png">
 
-    <link rel="icon" type="image/png" href="./assets/logo/fox-192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/logo/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="./assets/logo/favicon-64.png" />
     <link rel="apple-touch-icon" href="./assets/logo/fox-180.png" />
     <link rel="manifest" href="./site.webmanifest" />
 
-    <script src="./theme-init.js"></script>
+    <link rel="preload" as="script" href="./theme-init.js">
 
     <link rel="preload" as="font" href="./assets/fonts/dm-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./site-chrome.css?v=4" data-ec-chrome />
-    <link rel="stylesheet" href="styles.css?v=directory-10" />
+    <link rel="stylesheet" href="./site-chrome.css?v=6" data-ec-chrome />
+    <link rel="stylesheet" href="styles.css?v=directory-11" />
+    <script src="./theme-init.js"></script>
 
     <script type="application/ld+json">
       {
@@ -52,11 +54,11 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="permissions-policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
-    <script src="./site-chrome.js?v=5" defer></script>
+    <script src="./site-chrome.js?v=6" defer></script>
     <script src="projects-data.js?v=phase-19" defer></script>
     <script src="android-apps/data/apps.js" defer></script>
     <script defer src="text-tools/descriptions.js"></script>
-    <script src="script.js?v=phase-18" defer></script>
+    <script src="script.js?v=phase-19" defer></script>
   </head>
 
   <body>
@@ -130,7 +132,12 @@
           <button id="sidebar-toggle" class="browse" type="button" aria-expanded="false" aria-controls="app-sidebar">Browse categories</button>
         </div>
         <div>
-          <div id="hero-quick-chips"></div>
+          <div id="hero-quick-chips">
+            <a class="shortcut" target="_blank" rel="noopener" href="./qr-generator/"><img src="./assets/tools/qr-code-generator.svg" width="32" height="32" alt=""><span>Create QR code</span></a>
+            <a class="shortcut" target="_blank" rel="noopener" href="./unit-converter/"><img src="./assets/tools/unit-converter.svg" width="32" height="32" alt=""><span>Convert units</span></a>
+            <a class="shortcut" target="_blank" rel="noopener" href="./age-calculator/"><img src="./assets/tools/age-calculator.svg" width="32" height="32" alt=""><span>Calculate age</span></a>
+            <a class="shortcut" target="_blank" rel="noopener" href="./tempmail/"><img src="./assets/tools/tempmail.svg" width="32" height="32" alt=""><span>Temporary email</span></a>
+          </div>
         </div>
       </section>
 

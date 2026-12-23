@@ -251,3 +251,108 @@ main button:disabled {
     padding: 13px;
   }
 }
+
+/* Shared collection and workspace presentation. */
+@media screen {
+
+body:has(main[data-tool]) { background:var(--ec-bg); }
+main[data-tool] {
+  --ink:var(--ec-text); --soft:var(--ec-text-secondary); --link:var(--ec-brand-strong);
+  --panel:var(--ec-surface); --bg:var(--ec-bg); --edge:var(--ec-border-strong);
+  width:min(1160px,92%); max-width:none; margin:18px auto 64px; color:var(--ink);
+}
+main[data-tool] > a:first-child {
+  display:inline-flex; align-items:center; min-height:44px; font:650 14px var(--ec-font);
+}
+main[data-tool] .intro { margin:10px 0 24px; }
+main[data-tool]:not([data-tool=""]) > .intro {
+  display:grid; grid-template-columns:70px minmax(0,1fr); gap:6px 20px;
+  align-content:center; padding:26px 32px; border-radius:22px;
+  color:white; background:radial-gradient(ellipse at 100% 0%,#594ad3,transparent 65%),linear-gradient(110deg,#181944,#302d90);
+}
+.workspace-icon {
+  grid-column:1; grid-row:1/4; align-self:center; width:70px; height:70px; padding:10px;
+  background:#fff; border-radius:19px; box-shadow:0 5px 16px #10103633;
+}
+[data-theme="dark"] main[data-tool] .workspace-icon { filter:none; }
+main[data-tool]:not([data-tool=""]) .intro > :not(img) { grid-column:2; }
+main[data-tool] .intro .label { font:750 12px/1.4 var(--ec-font); color:#a8ffda; letter-spacing:.12em; }
+main[data-tool]:not([data-tool=""]) .intro h1 {
+  color:white; font:800 clamp(28px,3.2vw,40px)/1.12 var(--ec-font);
+  margin:0; overflow-wrap:anywhere; letter-spacing:-.04em;
+}
+main[data-tool] .intro p { margin:0; color:#e6e9ff; max-width:74ch; font-size:16px; }
+main[data-tool=""] #findTool {
+  max-width:none; padding-left:48px; min-height:54px; margin:0;
+  background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237986a5' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") 16px center/20px no-repeat;
+}
+main[data-tool] :is(input,textarea)::placeholder { color:var(--soft); opacity:1; }
+.section-jumps { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+main[data-tool] .section-jumps a {
+  display:inline-flex; align-items:center; min-height:44px; padding:8px 15px; border:1px solid var(--ec-border);
+  font-size:14px; background:var(--panel); border-radius:24px; color:var(--ink);
+}
+main[data-tool] .section-jumps a:is(:hover,:focus-visible) { background:var(--ec-brand-soft); color:var(--link); }
+main[data-tool] > section { scroll-margin-top:90px; }
+main[data-tool] > h2, main[data-tool] > section > h2 { margin:28px 0 14px; font-size:21px; font-weight:750; }
+main[data-tool] a.tile { position:relative; gap:10px 12px; }
+main[data-tool] a.tile .directory-icon { margin:0; }
+main[data-tool] a.tile strong { padding-right:15px; }
+main[data-tool] a.tile::after { content:"↗"; position:absolute; top:16px; right:13px; color:var(--link); font-size:16px; }
+main[data-tool] a.tile small { color:var(--soft); }
+main[data-tool] .desk > :is(form,.display) {
+  border:1px solid var(--ec-border); border-radius:19px; padding:clamp(18px,2.2vw,28px);
+  min-width:0; box-shadow:0 3px 12px #141b4506;
+}
+main[data-tool] .desk > form { background:var(--panel); }
+main[data-tool] .desk label { font-weight:650; color:var(--ink); }
+main[data-tool] .desk :is(input:not([type=range],[type=checkbox],[type=radio],[type=color]),select,textarea) {
+  background:var(--bg); color:var(--ink); border:1px solid var(--edge); border-radius:11px;
+  min-height:46px; font:450 16px/1.45 var(--ec-font);
+}
+main[data-tool] .desk :is(input,textarea):user-invalid { border-color:#cb4a49; }
+main[data-tool] :focus-visible { outline:3px solid var(--ec-brand); outline-offset:3px; }
+main[data-tool] .desk button { min-height:44px; font-weight:700; }
+main[data-tool] .desk :is(#run,#controls > button:first-child), main[data-tool] .desk #save {
+  color:#fff; background:#4145c7; border:1px solid transparent; border-radius:11px;
+  font-size:15px; min-height:46px; padding:12px 18px;
+}
+main[data-tool] .desk #reset { background:var(--panel); color:var(--ink); margin-left:4px; }
+main[data-tool] .desk > .display:has(#preview) {
+  background:linear-gradient(135deg,var(--ec-brand-soft),transparent),var(--panel);
+  color:var(--ink); align-self:stretch; border-color:var(--ec-border-strong);
+}
+main[data-tool] .desk > .display:has(#result) {
+  background:linear-gradient(135deg,#19204c,#333485); color:white;
+}
+main[data-tool] .display:has(#result) :is(h2,small) { color:#bbffde; }
+main[data-tool] .desk #copy { background:#b5f7da; color:#123a30; border-radius:11px; margin:12px 5px 0 0; }
+main[data-tool] .desk > form > fieldset#controls { margin-top:0; }
+main[data-tool] .desk + p { font-size:14px; margin:18px 0; max-width:none; }
+main[data-tool="totp-generator"] #controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 12px; }
+main[data-tool="totp-generator"] #controls label:first-child { grid-column:1/-1; }
+main[data-tool="totp-generator"] #controls label:last-child { grid-column:auto; }
+main[data-tool="totp-generator"] #preview {
+  font:750 clamp(28px,4vw,40px)/1.3 var(--ec-font); letter-spacing:.12em; font-variant-numeric:tabular-nums;
+}
+main[data-tool="totp-generator"] #preview:empty::before { content:"••• •••"; color:var(--ec-text-secondary); }
+main[data-tool="totp-generator"] #preview:not(:empty) + .code-hint { display:none; }
+main[data-tool="totp-generator"] #message { font-size:14px; font-weight:600; }
+main[data-tool="totp-generator"] #message:empty {display:none}
+@media(max-width:760px) {
+  main[data-tool] { margin-top:8px; }
+  main[data-tool]:not([data-tool=""]) > .intro { padding:20px; grid-template-columns:44px minmax(0,1fr); gap:5px 12px; border-radius:18px; margin-bottom:16px; }
+  main[data-tool] .workspace-icon { grid-row:1/3; width:44px; height:44px; padding:5px; border-radius:12px; }
+  main[data-tool]:not([data-tool=""]) .intro h1 { font-size:clamp(21px,5vw,28px); }
+  main[data-tool]:not([data-tool=""]) .intro > p { grid-column:1/-1; margin-top:7px; font-size:14px; }
+  main[data-tool] .desk { gap:14px; grid-template-columns:minmax(0,1fr); }
+  main[data-tool] .section-jumps { flex-wrap:nowrap; overflow-x:auto; padding:4px; margin:10px -4px 0; }
+  main[data-tool] .section-jumps a { flex:none; }
+  main[data-tool] .section-jumps:not(:has(a:nth-child(5))) { flex-wrap:wrap; }
+  main[data-tool] .intro .label { font-size:10px; }
+  main[data-tool] .desk #controls { gap:10px; }
+  main[data-tool="totp-generator"] #controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  main[data-tool="totp-generator"] #controls label:last-child { grid-column:1/-1; }
+}
+
+}

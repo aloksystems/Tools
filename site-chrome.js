@@ -125,7 +125,7 @@
     if (!document.querySelector('link[rel="icon"]')) {
       const favicon = document.createElement("link");
       favicon.rel = "icon";
-      favicon.href = resolveSibling("assets/logo/fox-192.png");
+      favicon.href = resolveSibling("assets/logo/favicon-64.png");
       document.head.appendChild(favicon);
     }
 
@@ -211,6 +211,7 @@
     }
     link.prepend(toolIcon(key));
   }
+  let visibleIcons = 0;
   function toolIcon(key) {
     const directory = key.match(/\/([a-z0-9-]+)\/index\.html$/i);
     const slug = directory ? directory[1] : key.toLowerCase().split(/[\/#]/).pop().replace(/\.html$/, "");
@@ -218,13 +219,43 @@
     icon.className = "directory-icon";
     icon.alt = "";
     icon.width = icon.height = 44;
-    icon.loading = "lazy";
+    icon.loading = visibleIcons++ < 8 ? "eager" : "lazy";
     icon.decoding = "async";
     icon.src = resolveSibling((directory ? "assets/tools/" : "assets/actions/") + slug + ".svg");
     return icon;
   }
   window.ElseAIToolCard = decorateTool;
   window.ElseAIToolIcon = toolIcon;
+
+  function prepareWorkspace(main) {
+    const intro = main.querySelector(":scope > .intro");
+    if (!intro) return;
+    const id = main.dataset.tool;
+    if (id) {
+      const icon = toolIcon(id);
+      icon.className = "workspace-icon";
+      icon.width = icon.height = 54;
+      intro.prepend(icon);
+      return;
+    }
+    const search = main.querySelector("#findTool");
+    const sections = [...main.querySelectorAll(":scope > section")];
+    if (!search || sections.length < 2) return;
+    const nav = document.createElement("nav");
+    nav.className = "section-jumps";
+    nav.setAttribute("aria-label", "Jump to a tool group");
+    sections.forEach((section, index) => {
+      const heading = section.querySelector("h2");
+      if (!heading) return;
+      if (!section.id) section.id = "group-" + (index + 1);
+      const link = document.createElement("a");
+      link.href = "#" + section.id;
+      link.textContent = heading.textContent;
+      nav.append(link);
+    });
+    search.after(nav);
+    search.addEventListener("input", () => { nav.hidden = Boolean(search.value.trim()); });
+  }
 
   function adoptToolSearch(header) {
     var toolInput = document.querySelector("#imageToolSearch, #searchInput");
@@ -341,7 +372,11 @@
       header.setAttribute("data-ec-tool-search", "");
     } else if (adoptToolSearch(header)) header.setAttribute("data-ec-tool-search", "");
 
-    document.querySelectorAll("main[data-tool] a.tile").forEach(decorateTool);
+    const workspace = document.querySelector("main[data-tool]");
+    if (workspace) {
+      prepareWorkspace(workspace);
+      workspace.querySelectorAll("a.tile").forEach(decorateTool);
+    }
     fixPreviewLinks();
     wireHeader(header);
   }

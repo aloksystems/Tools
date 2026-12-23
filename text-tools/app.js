@@ -60,6 +60,7 @@ function selectTool(){
   }
   document.title=actionName(selected)+" | ElseAI Text Tools";
   byId("title").textContent=actionName(selected);
+  byId("title").prepend(window.ElseAIToolIcon(selected));
   for(const el of document.querySelectorAll("[data-for]")) el.hidden=!el.dataset.for.split(" ").includes(selected);
   byId("filter").value="";
   listActions();

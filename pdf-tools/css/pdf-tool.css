@@ -1606,3 +1606,19 @@ body.premium-ui .pw-panel-card .pw-table__wrap {
         max-width: 140px;
     }
 }
+
+@media screen {
+  body.premium-ui .tool-shell {font-family:var(--ec-font,system-ui,sans-serif)}
+  body.premium-ui .tool-shell .tool-hero {
+    border:none; border-radius:22px; color:white;
+    background:radial-gradient(ellipse at 100% 0%,#594ad3,transparent 65%),linear-gradient(110deg,#181944,#302d90);
+  }
+  body.premium-ui .tool-shell .tool-hero__content h1 {color:white;letter-spacing:-.04em;line-height:1.15}
+  body.premium-ui .tool-shell .tool-hero__content p {color:#e6e9ff}
+  body.premium-ui .tool-shell .tool-hero__eyebrow {color:#a8ffda}
+  body.premium-ui .tool-shell .tool-hero__actions :is(.btn,.tool-chip) {
+    background:#242657; color:white; border:1px solid #aaa7e6; min-height:44px;
+  }
+  body.premium-ui .tool-shell .tool-hero__actions .btn:hover { background:#4941c4; }
+  body.premium-ui .tool-shell .tool-hero__icon {background:white;color:#383ab6}
+}
