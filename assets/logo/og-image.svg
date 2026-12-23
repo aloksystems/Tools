@@ -33,7 +33,7 @@
   <text x="96" y="424" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
         font-size="34" font-weight="500" fill="#5eead4">Small Tools. Big Productivity.</text>
   <text x="96" y="500" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
-        font-size="26" font-weight="400" fill="#94a3b8">30+ free, privacy-first tools that run entirely in your browser.</text>
+        font-size="26" font-weight="400" fill="#d1e5ec">Free tools for images, PDFs, text and everyday calculations.</text>
 
   <g transform="translate(96, 540)">
     <rect width="150" height="44" rx="22" fill="#14b8a6" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.5"/>

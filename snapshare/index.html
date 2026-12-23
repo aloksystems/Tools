@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0f766e">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0%25'%20y1='0%25'%20x2='100%25'%20y2='100%25'%3E%3Cstop%20offset='0%25'%20stop-color='%230f766e'/%3E%3Cstop%20offset='100%25'%20stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='url(%23g)'/%3E%3Ctext%20x='50'%20y='64'%20font-family='Arial,sans-serif'%20font-size='40'%20font-weight='bold'%20fill='white'%20text-anchor='middle'%20letter-spacing='-1'%3ESS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="tool-icon.svg">
   <title>Expiring File Share | Ephemeral File Sharing in Your Browser</title>
   <meta name="description" content="Bundle photos and videos into a self-destructing share link with a password, expiry timer, and one-time view. Files are uploaded when you create a link.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -53,7 +53,7 @@
       <p>Bundle photos and videos into a self-destructing share link — with a password, an expiry timer, and one-time view.</p>
       <div class="privacy-note">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-        Files are encrypted in transit and auto-deleted when the link expires.
+        Expiry stops access through this link. Storage cleanup may take longer.
       </div>
     </section>
 
@@ -246,7 +246,7 @@
           <div id="thumbStrip" class="thumb-strip" role="tablist" aria-label="Transfer assets"></div>
           <p id="oneTimeNote" class="notice notice-warn" hidden>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span id="oneTimeText">One-time view — this transfer will be deleted 15 seconds after it is opened.</span>
+            <span id="oneTimeText">One-time view — the link expires 15 seconds after media access begins.</span>
           </p>
         </section>
 

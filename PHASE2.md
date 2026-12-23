@@ -8,7 +8,7 @@ The creator has an HTTP-only grant scoped to a transfer generation. Readers cann
 
 The fixed-minute verification budget is ten checks shared by all readers of one link. Four password operations can run concurrently per process. Check legitimate traffic before adjusting either bound. Multi-instance deployments need shared Redis with support for expiring keys, atomic set-if-absent operations, GETDEL and Lua commands.
 
-Private Blob access requires a private store and SNAPSHARE_BLOB_ACCESS=private. The existing public-store default remains for compatibility. Confirm provider-side retention and cleanup for expired sessions and abandoned uploads before handling sensitive documents. A short sharing window does not prevent recipients saving copies.
+Private Blob access requires a private store and SNAPSHARE_BLOB_ACCESS=private. Phase 4 changed the default to private. Legacy public stores require explicit opt-in. Confirm provider-side retention and cleanup for expired sessions and abandoned uploads before handling sensitive documents. A short sharing window does not prevent recipients saving copies.
 
 ## Database policy release checks
 

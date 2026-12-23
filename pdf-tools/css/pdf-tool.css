@@ -296,6 +296,8 @@ body.premium-ui .pw-label--row {
 body.premium-ui .pw-input,
 body.premium-ui .pw-select,
 body.premium-ui .pw-textarea {
+    box-sizing: border-box;
+    min-width: 0;
     width: 100%;
     border: 1px solid var(--premium-border);
     border-radius: 10px;
@@ -1106,6 +1108,7 @@ body.premium-ui .pw-html-frame {
 
 body.premium-ui .pw-inline {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     gap: 8px;
 }

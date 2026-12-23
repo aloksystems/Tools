@@ -318,6 +318,7 @@ export default function UploadWidget({ onUploadSuccess }: UploadWidgetProps) {
           <Upload className="h-6 w-6 text-blue-600" />
         </div>
         <h3 className="font-display text-xl font-bold">Drop files or click to upload</h3>
+        <p className="text-sm">Creating a link uploads your files. Link expiry does not guarantee immediate removal from storage.</p>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">PNG, JPG, WEBP, GIF, MP4. Paste screenshots from clipboard too.</p>
       </div>
 

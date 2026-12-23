@@ -35,6 +35,6 @@ Serve the page and API on the same origin. Use a same-origin reverse proxy for a
 
 Deploy the API and clients together. The creator browser receives an HTTP-only cookie for early deletion. Password verification grants read access only. Links created before this update have no creator cookie and expire normally. Each protected link accepts up to ten verification requests per fixed minute across all readers. Redis shares counters across instances.
 
-For a private Blob store set SNAPSHARE_BLOB_ACCESS=private and configure its token. Existing public stores keep their access mode when the variable is unset. A public Blob URL remains readable by anyone who has that URL. Link expiry limits API access and cannot guarantee physical deletion. Configure storage retention for expired and abandoned uploads.
+For a private Blob store set SNAPSHARE_BLOB_ACCESS=private and configure its token. New uploads default to private. Migrate the store before deploying or explicitly set SNAPSHARE_BLOB_ACCESS=public for legacy public storage. Invalid settings stop uploads. A public Blob URL remains readable by anyone who has that URL. Link expiry limits API access and cannot guarantee physical deletion. Configure storage retention for expired and abandoned uploads.
 
 Blob uploads return single-use receipts valid for 15 minutes. Inline uploads return base64 media. Supported formats are raster photos and video with matching type signatures. The server checks signatures, not full file validity or malware. Use shared Redis with Blob for multi-instance deployments.

@@ -49,6 +49,9 @@ function update(){
 }
 function selectTool(){
   selected=actionIds.includes(location.hash.slice(1))?location.hash.slice(1):null;
+  document.querySelector('link[rel="icon"]').href = selected
+    ? "../assets/actions/" + selected + ".svg"
+    : "../assets/tools/text-tools.svg";
   document.querySelector("main").classList.toggle("text-directory",!selected);
   if (!selected) {
     document.title="Text Tools | ElseAI";

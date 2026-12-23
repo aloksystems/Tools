@@ -348,7 +348,7 @@ class ToolsApp {
 
     if (!this.search) return true;
 
-    const query = this.search.toLowerCase();
+    const query = this.search.trim().toLowerCase();
     const haystack = [
       project.name,
       ...Object.values(project.actions || {}),
@@ -533,23 +533,21 @@ function initFeedbackForm() {
   const form = document.getElementById("feedback-form");
   if (!form) return;
 
-  const typeInput = document.getElementById("feedback-type-value");
-  const typeOptions = document.querySelectorAll(".type-option");
-
-  function setType(value) {
-    if (typeInput) typeInput.value = value;
-    typeOptions.forEach((option) => {
-      const active = option.dataset.value === value;
-      option.classList.toggle("is-active", active);
-      option.setAttribute("aria-pressed", active);
-    });
-  }
-
-  typeOptions.forEach((option) => {
-    option.addEventListener("click", () => setType(option.dataset.value));
-  });
-
   const message = document.getElementById("feedback-message");
+  let suggested = "";
+  document.querySelector('#no-results a[href="#feedback"]')?.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    form.elements.namedItem("type").value = "Tool Request";
+    const query = document.getElementById("search-input")?.value.trim();
+    if (!message.value.trim() || message.value === suggested) {
+      suggested = query ? "Please add a tool for " + query : "";
+      message.value = suggested;
+      message.setCustomValidity("");
+    }
+    message.focus({ preventScroll: true });
+    message.scrollIntoView({ block: "center" });
+  });
   message.addEventListener("input", () => message.setCustomValidity(""));
   form.addEventListener("submit", (event) => {
     if (!message.value.trim()) {

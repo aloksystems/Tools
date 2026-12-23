@@ -1,0 +1,9 @@
+{
+  "firestore": { "rules": "myfinance/firestore.rules" },
+  "storage": { "rules": "global-chatbot/storage.rules" },
+  "emulators": {
+    "firestore": { "host": "127.0.0.1", "port": 18080 },
+    "storage": { "host": "127.0.0.1", "port": 19199 },
+    "ui": { "enabled": false }
+  }
+}

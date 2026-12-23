@@ -1,4 +1,12 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { IncomingMessage, ServerResponse } from "node:http";
+type VercelRequest = IncomingMessage & {
+  body?: unknown;
+  query: Record<string, string | string[] | undefined>;
+};
+type VercelResponse = ServerResponse & {
+  status(code: number): VercelResponse;
+  json(payload: unknown): void;
+};
 import crypto from "node:crypto";
 import { promisify } from "node:util";
 
@@ -199,7 +207,7 @@ async function deleteTransferRecord(session: TransferSession) {
   if (hasBlob()) {
     const { del } = await import("@vercel/blob");
     await Promise.all(
-      session.files.filter((f) => f.url).map((f) => del(f.url as string).catch(() => undefined)),
+      session.files.filter((f) => f.url).map((f) => del(f.url as string).catch(() => console.error("Blob cleanup failed"))),
     );
   }
 }
@@ -401,13 +409,18 @@ async function readRawBody(req: VercelRequest, limit = MAX_UPLOAD_BYTES): Promis
 }
 
 async function readJsonBody(req: VercelRequest): Promise<any> {
-  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) return req.body;
   // Allow an inline base64 file plus metadata, but bound the whole request.
   const limit = getPath(req)[0] === "upload" ? Math.ceil(MAX_UPLOAD_BYTES * 4 / 3) + 65536 : 65536;
+  if (Number(req.headers["content-length"]) > limit) throw new BodyTooLarge();
+  if (req.body && typeof req.body === "object" && !Buffer.isBuffer(req.body)) {
+    if (Buffer.byteLength(JSON.stringify(req.body)) > limit) throw new BodyTooLarge();
+    return Array.isArray(req.body) ? {} : req.body;
+  }
   const raw = (await readRawBody(req, limit)).toString("utf8");
   if (!raw) return {};
   try {
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
   } catch {
     return {};
   }
@@ -451,9 +464,13 @@ async function uploadFile(req: VercelRequest, res: VercelResponse) {
   }
 
   if (hasBlob()) {
+    const mode = process.env.SNAPSHARE_BLOB_ACCESS || "private";
+    if (mode !== "private" && mode !== "public") {
+      return res.status(503).json({ error: "Storage configuration is unavailable." });
+    }
     const { put } = await import("@vercel/blob");
     const pathname = "snapshare/" + crypto.randomUUID();
-    const privateBlob = process.env.SNAPSHARE_BLOB_ACCESS === "private";
+    const privateBlob = mode === "private";
     const blob = await put(pathname, buffer, {
       access: privateBlob ? "private" : "public",
       abortSignal: AbortSignal.timeout(60000),
@@ -681,8 +698,8 @@ async function removeTransfer(req: VercelRequest, res: VercelResponse, id: strin
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   noStore(res);
   res.setHeader("X-Content-Type-Options", "nosniff");
-  if (req.method === "POST" && req.headers["sec-fetch-site"] === "cross-site") {
-    return res.status(403).json({ error: "Use the same-site share page." });
+  if (req.method === "POST" && ["cross-site", "same-site"].includes(String(req.headers["sec-fetch-site"]))) {
+    return res.status(403).json({ error: "Use the same-origin share page." });
   }
   try {
     const path = getPath(req);

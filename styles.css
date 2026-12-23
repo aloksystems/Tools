@@ -791,12 +791,26 @@ select {
   color: var(--text-secondary);
 }
 
+.feedback-topic { border: 0; min-width: 0; padding: 0; margin: 0; }
+.feedback-topic legend { padding: 0; }
+.feedback-topic input { accent-color: currentColor; }
+.type-option:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+@media (max-width: 520px) {
+  .type-options { flex-direction: column; }
+}
+
 .type-options {
   display: flex;
   gap: 0.5rem;
 }
 
 .type-option {
+  cursor: pointer;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   flex: 1 1 0;
   min-width: 0;
   padding: 0.6rem 0.5rem;
@@ -816,13 +830,13 @@ select {
   border-color: var(--border-strong);
 }
 
-.type-option.is-active {
+.type-option:has(:checked) {
   color: #fff;
   background: var(--brand-deep);
   border-color: var(--brand-deep);
 }
 
-[data-theme="dark"] .type-option.is-active {
+[data-theme="dark"] .type-option:has(:checked) {
   color: #06251f;
   background: var(--brand);
   border-color: var(--brand);
@@ -1499,7 +1513,9 @@ select {
   .shortcut img { width: 28px; height: 28px; }
 }
 @media (max-width: 565px) {
-  .tools-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: minmax(0, 1fr); }
+  .tool-card, .tool-title { min-width: 0; overflow-wrap: anywhere; }
+  .browse, #feedback-submit, #no-results .btn { min-height: 48px; }
 }
 
 /* Homepage collections and task shortcuts */

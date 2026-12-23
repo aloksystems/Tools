@@ -2,6 +2,7 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; manifest-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action https://formsubmit.co">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>ElseAI Tools | Free Online Tools</title>
@@ -15,39 +16,31 @@
     <meta property="og:title" content="ElseAI Tools | Free Online Tools">
     <meta property="og:description" content="Fast, free and privacy-friendly online tools for developers, students, creators and everyday productivity.">
     <meta property="og:url" content="https://elseai.in/">
-    <meta property="og:image" content="https://elseai.in/assets/logo/og-image.svg">
+    <meta property="og:image" content="https://elseai.in/assets/logo/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="ElseAI Tools — Small Tools. Big Productivity.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ElseAI Tools | Free Online Tools">
     <meta name="twitter:description" content="Fast, free and privacy-friendly online tools for developers, students, creators and everyday productivity.">
-    <meta name="twitter:image" content="https://elseai.in/assets/logo/og-image.svg">
+    <meta name="twitter:image" content="https://elseai.in/assets/logo/og-image.png">
 
     <link rel="icon" type="image/png" href="./assets/logo/fox-192.png" />
     <link rel="apple-touch-icon" href="./assets/logo/fox-180.png" />
     <link rel="mask-icon" href="./favicon.svg" color="#14b8a6" />
     <link rel="manifest" href="./site.webmanifest" />
 
-    <script>
-      ;(function () {
-        try {
-          var saved = localStorage.getItem("tools-theme")
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-          var theme = saved === "dark" || (!saved && prefersDark) ? "dark" : "light"
-          document.documentElement.setAttribute("data-theme", theme)
-        } catch (e) {}
-      })()
-    </script>
+    <script src="./theme-init.js"></script>
 
     <link rel="preload" as="font" href="./assets/fonts/dm-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./site-chrome.css?v=2" data-ec-chrome />
-    <link rel="stylesheet" href="styles.css?v=directory-9" />
+    <link rel="stylesheet" href="./site-chrome.css?v=3" data-ec-chrome />
+    <link rel="stylesheet" href="styles.css?v=directory-10" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "publisher": {"@type":"Organization","name":"ElseAI","url":"https://elseai.in/","logo":"https://elseai.in/assets/logo/fox-512.png"},
         "name": "ElseAI Tools",
         "url": "https://elseai.in/",
         "description": "Fast, free and privacy-friendly online tools for developers, students, creators and everyday productivity."
@@ -57,15 +50,14 @@
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
     <link rel="canonical" href="https://elseai.in/">
     <meta name="author" content="ElseAI">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; manifest-src 'self'; connect-src 'self' ws://127.0.0.1:3001 ws://localhost:3001; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="permissions-policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
-    <script src="./site-chrome.js?v=2" defer></script>
+    <script src="./site-chrome.js?v=4" defer></script>
     <script src="projects-data.js?v=phase-17" defer></script>
     <script src="android-apps/data/apps.js" defer></script>
     <script defer src="text-tools/descriptions.js"></script>
-    <script src="script.js?v=phase-17" defer></script>
+    <script src="script.js?v=phase-18" defer></script>
   </head>
 
   <body>
@@ -290,21 +282,21 @@
           </div>
 
           <form class="feedback-form" id="feedback-form" method="post" action="https://formsubmit.co/elseaiofficial@gmail.com">
-            <div class="form-group">
-              <span class="form-label" id="feedback-type-label">What is this about?</span>
-              <div class="type-options" id="feedback-type" role="radiogroup" aria-labelledby="feedback-type-label">
-                <input type="hidden" name="type" id="feedback-type-value" value="General Feedback" />
-                <button type="button" class="type-option is-active" data-value="General Feedback" aria-pressed="true">General Feedback</button>
-                <button type="button" class="type-option" data-value="Tool Request" aria-pressed="false">Didn't Find a Tool</button>
-                <button type="button" class="type-option" data-value="Bug Report" aria-pressed="false">Report a Bug</button>
+            <fieldset class="feedback-topic">
+              <legend class="form-label">What is this about?</legend>
+              <div class="type-options">
+                <label class="type-option"><input type="radio" name="type" value="General Feedback" checked>General feedback</label>
+                <label class="type-option"><input type="radio" name="type" value="Tool Request">Request a tool</label>
+                <label class="type-option"><input type="radio" name="type" value="Bug Report">Report a bug</label>
               </div>
-            </div>
+            </fieldset>
 
             <div class="form-group">
+              <label class="form-label" for="feedback-message">Message</label>
               <textarea id="feedback-message" name="message" rows="4" placeholder="Tell us what you think... or which tool you were looking for..." required></textarea>
             </div>
 
-            <p class="form-note">Feedback goes through FormSubmit. You can also email <a href="mailto:elseaiofficial@gmail.com">elseaiofficial@gmail.com</a>.</p>
+            <p class="form-note">FormSubmit forwards your message by email. Leave out passwords and private files. <a href="./privacy/">Privacy policy</a>. You can also email <a href="mailto:elseaiofficial@gmail.com">elseaiofficial@gmail.com</a>.</p>
 
             <button type="submit" class="btn btn-primary btn-block" id="feedback-submit">Send Feedback</button>
           </form>
@@ -333,6 +325,7 @@
             </svg>
             <span>@elseaiofficial</span>
           </a>
+          <p class="ec-policies"><a href="./privacy/">Privacy</a> <a href="./terms/">Terms</a></p>
           <p class="footer-copy">© 2026 ElseAI Tools. All rights reserved.</p>
         </div>
       </div>

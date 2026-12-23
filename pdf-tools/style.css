@@ -172,7 +172,7 @@ svg {
     display: grid;
     place-items: center;
     border-radius: 9px;
-    background: var(--btn-grad) !important;
+    background: transparent;
     color: #fff;
 }
 
@@ -420,7 +420,7 @@ svg {
     display: grid;
     place-items: center;
     border-radius: 13px;
-    background: var(--btn-grad) !important;
+    background: transparent;
     color: #fff;
     box-shadow: 0 10px 20px -14px rgba(20, 184, 166, .75);
     transition: transform .18s ease;

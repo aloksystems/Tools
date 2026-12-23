@@ -41,6 +41,33 @@ test('upload handling with in-memory storage', async () => {
   delete process.env.SNAPSHARE_UPLOADS_PER_MINUTE;
 });
 
+test('upload rejects other origins and unknown storage modes before contacting Blob', async () => {
+  for (const site of ['same-site', 'cross-site']) {
+    assert.equal((await upload([png], { 'sec-fetch-site': site })).code, 403);
+  }
+  process.env.BLOB_READ_WRITE_TOKEN = 'synthetic';
+  process.env.SNAPSHARE_BLOB_ACCESS = 'invalid';
+  try {
+    assert.equal((await upload([png])).code, 503);
+  } finally {
+    delete process.env.BLOB_READ_WRITE_TOKEN;
+    delete process.env.SNAPSHARE_BLOB_ACCESS;
+  }
+});
+
+test('parsed JSON bodies have the same size limit as streamed bodies', async () => {
+  const req = Object.assign(Readable.from([]), {
+    url: '/api/upload', method: 'POST', headers: {}, body: { padding: 'x'.repeat(21 * 1024 * 1024) }
+  });
+  const res = {
+    status(code) { this.code = code; return this; },
+    setHeader() {},
+    json() {}
+  };
+  await handler(req, res);
+  assert.equal(res.code, 413);
+});
+
 test('admission control releases capacity after completion', async () => {
   let release;
   const gate = new Promise(resolve => { release = resolve; });

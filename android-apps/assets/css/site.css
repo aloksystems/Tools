@@ -364,7 +364,7 @@ img { display: block; max-width: 100%; }
   .detail-icon { width: 78px; height: 78px; border-radius: 22px; }
   .detail-hero h1 { font-size: 43px; }
   .detail-hero p { font-size: 13px; }
-  .detail-layout { grid-template-columns: 1fr; gap: 8px; padding-bottom: 60px; }
+  .detail-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 60px; overflow-wrap: anywhere; }
   .download-panel { position: static; order: -1; }
   .detail-main h2 { font-size: 23px; }
   .footer { padding-top: 30px; }

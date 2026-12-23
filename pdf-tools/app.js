@@ -25,34 +25,6 @@
         'media':       '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="m21 15-5-5L5 21"/>'
     };
 
-    /* ===== TOOL ICONS (meaningful SVG paths) ===== */
-    var TOOL_ICONS = {
-        'pdf-size-reducer':  '<path d="M14 3H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 3v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/>',
-        'merge-pdfs':        '<path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 3h3a2 2 0 0 1 2 2v3"/><path d="M21 15H3"/><path d="M12 18v3"/>',
-        'split-pdf':         '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9"/><path d="M8.1 8.1 20 20"/>',
-        'compress-pdf':      '<path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><path d="M14 2v6h6"/><path d="M4 12h4"/><path d="M10 12h4"/>',
-        'rotate-pdf':        '<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
-        'extract-pages':     '<path d="M14 3H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 3v6h6"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/>',
-        'remove-pages':      '<path d="M14 3H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 3v6h6"/><path d="M12 15l4 4"/><path d="M16 15l-4 4"/>',
-        'rearrange-pages':   '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6l2-2 2 2"/><path d="M5 6v12"/><path d="m3 16 2 2 2-2"/>',
-        'sign-pdf':          '<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/><path d="M15 5l4 4"/>',
-        'edit-metadata':     '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
-        'pdf-info':          '<path d="M14 3H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 3v6h6"/><circle cx="12" cy="15" r="2"/><path d="M12 13v-1"/>',
-        'pdf-to-images':     '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
-        'images-to-pdf':     '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7h18"/><path d="M8 3v4"/><path d="M16 3v4"/>',
-        'html-to-pdf':       '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
-        'extract-text':      '<path d="M14 3H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/>',
-        'protect-pdf':       '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/>',
-        'crop-pdf':          '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
-        'highlight-pdf':     '<path d="m9 11 6-6 4 4-6 6"/><path d="m4 20 5-2 9-9"/><path d="M14 4l6 6"/>',
-        'edit-pdf-text':     '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>',
-        'ocr-pdf':           '<path d="M4 7V5a1 1 0 0 1 1-1h2"/><path d="M17 4h2a1 1 0 0 1 1 1v2"/><path d="M20 17v2a1 1 0 0 1-1 1h-2"/><path d="M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M7 12h10"/>',
-        'scan-to-pdf':       '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 12h.01"/><path d="M17 12h.01"/><path d="M7 12h.01"/>',
-        'unlock-pdf':        '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/>',
-        'add-watermark':     '<path d="M12 2s7 7.1 7 12a7 7 0 0 1-14 0c0-4.9 7-12 7-12z"/>',
-        'add-page-numbers':  '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>'
-    };
-
     /* ===== HELPERS ===== */
     function getRegistry() {
         return window.PDF_STUDIO_REGISTRY || { categories: [], tools: [] };
@@ -70,32 +42,10 @@
         return CATEGORY_COLORS[id] || DEFAULT_COLOR;
     }
 
-    function toolIconSvg(name, size) {
-        var s = size || 22;
-        var key = name.toLowerCase();
-        var aliases = {
-            'merge-pdf': 'merge-pdfs', 'delete-pages': 'remove-pages',
-            'reorder-pdf-pages': 'rearrange-pages', 'watermark-pdf': 'add-watermark',
-            'pdf-metadata-editor': 'edit-metadata', 'pdf-to-jpg': 'pdf-to-images',
-            'jpg-to-pdf': 'images-to-pdf', 'pdf-to-text': 'extract-text',
-            'pdf-reverse': 'rearrange-pages', 'pdf-duplicate': 'merge-pdfs',
-            'pdf-extract-odd-even': 'extract-pages', 'pdf-delete-blank': 'remove-pages',
-            'pdf-interleave': 'merge-pdfs', 'pdf-n-up': 'images-to-pdf',
-            'pdf-booklet': 'images-to-pdf', 'pdf-margins': 'crop-pdf',
-            'pdf-resize': 'compress-pdf', 'pdf-images': 'pdf-to-images',
-            'pdf-attachments': 'extract-pages', 'pdf-to-html': 'html-to-pdf',
-            'text-to-pdf': 'edit-pdf-text', 'markdown-to-pdf': 'extract-text',
-            'pdf-add-date': 'images-to-pdf', 'pdf-header-footer': 'extract-text',
-            'pdf-bates': 'add-page-numbers', 'pdf-flatten': 'compress-pdf',
-            'pdf-compare': 'merge-pdfs', 'pdf-viewer': 'pdf-info',
-            'pdf-presentation': 'scan-to-pdf', 'pdf-screenshot': 'pdf-to-images',
-            'pdf-annotate': 'sign-pdf', 'pdf-redact': 'highlight-pdf',
-            'pdf-word-counter': 'add-page-numbers', 'pdf-size-analyzer': 'pdf-info',
-            'pdf-structure': 'html-to-pdf', 'pdf-fonts': 'edit-pdf-text',
-            'pdf-color-space': 'add-watermark'
-        };
-        var path = TOOL_ICONS[aliases[key] || key] || TOOL_ICONS['edit-metadata'];
-        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
+    function toolIcon(name, size) {
+        var slug = name.toLowerCase();
+        var width = size || 40;
+        return '<img loading="lazy" decoding="async" alt="" width="' + width + '" height="' + width + '" src="../assets/actions/' + slug + '.svg">';
     }
 
     function catIconSvg(name, size) {
@@ -203,8 +153,8 @@
             card.innerHTML =
                 '<div class="tool-card-inner">' +
                     '<div class="tool-card-top">' +
-                        '<div class="tool-card-icon-wrap" style="background:' + color.raw + '">' +
-                            toolIconSvg(tool.id) +
+                        '<div class="tool-card-icon-wrap">' +
+                            toolIcon(tool.id) +
                         '</div>' +
                         '<div class="tool-card-title">' + tool.title + '</div>' +
                     '</div>' +
@@ -298,8 +248,8 @@
     function searchDropdownItem(tool) {
         var color = getCategoryColor(tool.category);
         return '<a target="_blank" rel="noopener" class="search-dropdown-item" href="' + tool.href + '" role="option">' +
-            '<div class="search-dropdown-item-icon" style="background:' + color.raw + '">' +
-                toolIconSvg(tool.id, 16) +
+            '<div class="search-dropdown-item-icon">' +
+                toolIcon(tool.id, 28) +
             '</div>' +
             '<div class="search-dropdown-item-text">' +
                 '<div class="search-dropdown-item-title">' + tool.title + '</div>' +
