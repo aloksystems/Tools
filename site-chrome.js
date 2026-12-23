@@ -283,6 +283,7 @@
         var open = header.classList.toggle("is-menu-open");
         menuBtn.setAttribute("aria-expanded", String(open));
         header.classList.remove("is-search-open");
+        searchToggle.setAttribute("aria-expanded", "false");
       });
     }
 
@@ -292,6 +293,7 @@
         var open = header.classList.toggle("is-search-open");
         searchToggle.setAttribute("aria-expanded", String(open));
         header.classList.remove("is-menu-open");
+        menuBtn.setAttribute("aria-expanded", "false");
         if (open) {
           var input = header.querySelector(".ec-search input");
           if (input) input.focus();

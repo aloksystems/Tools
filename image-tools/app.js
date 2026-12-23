@@ -124,7 +124,8 @@
       tags.append(tag);
     });
 
-    card.append(top, category, title, description, tags);
+    top.append(title);
+    card.append(top, category, description, tags);
     return card;
   }
 

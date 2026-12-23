@@ -1545,7 +1545,7 @@ select {
 #tools { padding-top: 32px; }
 #tools .section-title { font-size: 26px; letter-spacing: -.04em; }
 .tools-grid { gap: 16px; }
-.tool-card { border-radius: 18px; padding: 20px; box-shadow: 0 4px 10px #1b216006; }
+.tool-card { border-radius: 17px; padding: 16px; box-shadow: 0 4px 10px #1b216006; }
 .tool-title { font-size: 17px; letter-spacing: -.025em; }
 .tool-icon { width: 40px; height: 40px; }
 @media (min-width: 701px) {

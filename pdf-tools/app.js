@@ -206,13 +206,13 @@
                         '<div class="tool-card-icon-wrap" style="background:' + color.raw + '">' +
                             toolIconSvg(tool.id) +
                         '</div>' +
+                        '<div class="tool-card-title">' + tool.title + '</div>' +
                     '</div>' +
                     '<div class="tool-card-body">' +
                         '<div class="tool-card-category" style="--cat-color:' + color.raw + '">' +
                             getCategoryLabel(tool.category) +
                             (popularBadge ? ' ' + popularBadge : '') +
                         '</div>' +
-                        '<div class="tool-card-title">' + tool.title + '</div>' +
                         '<div class="tool-card-desc">' + tool.description + '</div>' +
                     '</div>' +
                     '<div class="tool-card-tags">' + tags + '</div>' +

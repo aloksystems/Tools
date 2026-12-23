@@ -445,9 +445,8 @@ class ToolsApp {
         <a class="tool-card-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(title)}">
           <div class="tool-card-top">
             ${project.subtool ? `<span data-symbol="${escapeHtml(project.id)}"></span>` : `<span class="tool-icon${project.logo ? " has-logo" : ""}" style="background:${color}" aria-hidden="true">${iconMarkup}</span>`}
-            <span class="tool-cat">${escapeHtml(project.category)}</span>
+            <h3 class="tool-title">${escapeHtml(title)}</h3>
           </div>
-          <h3 class="tool-title">${escapeHtml(title)}</h3>
           <p class="tool-desc">${escapeHtml(project.description)}</p>
         </a>
         ${downloadLinks}
