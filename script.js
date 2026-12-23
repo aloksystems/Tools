@@ -353,6 +353,7 @@ class ToolsApp {
         id,
         name,
         actions: null,
+        catalogue: false,
         subtool: !project.icons,
         logo: project.icons?.[id] || project.logo,
         description: project.summaries?.[id] || project.description,
@@ -411,7 +412,7 @@ class ToolsApp {
       ? `<img class="tool-icon-img" src="${escapeHtml(project.logo)}" alt="" loading="lazy" decoding="async" width="42" height="42" />`
       : glyph;
     if (project.actions || project.catalogue) {
-      const hint = project.actions ? this.toolCount([project]) + " tools" : "App catalogue";
+      const hint = project.catalogue ? "App catalogue" : this.toolCount([project]) + " tools";
       return `<a class="collection-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener">
         <span class="tool-icon has-logo" aria-hidden="true">${iconMarkup}</span>
         <span>${escapeHtml(title)}<small>${hint}</small></span>

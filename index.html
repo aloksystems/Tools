@@ -40,8 +40,9 @@
       })()
     </script>
 
+    <link rel="preload" as="font" href="./assets/fonts/dm-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./site-chrome.css" data-ec-chrome />
-    <link rel="stylesheet" href="styles.css?v=directory-6" />
+    <link rel="stylesheet" href="styles.css?v=directory-7" />
 
     <script type="application/ld+json">
       {
@@ -60,6 +61,11 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="permissions-policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+    <script src="./site-chrome.js" defer></script>
+    <script src="projects-data.js?v=phase-13" defer></script>
+    <script src="android-apps/data/apps.js" defer></script>
+    <script defer src="text-tools/descriptions.js"></script>
+    <script src="script.js?v=phase-14" defer></script>
   </head>
 
   <body>
@@ -143,7 +149,7 @@
             <div class="section-head-copy">
               <h2 class="section-title" id="tools-heading">All Tools</h2>
             </div>
-            <span class="results-count" id="results-count" aria-live="polite"></span>
+            <span class="results-count" id="results-count" hidden aria-live="polite"></span>
           </div>
 
           <div class="category-sections" id="category-sections"></div>
@@ -332,10 +338,6 @@
       </div>
     </footer>
 
-    <script src="./site-chrome.js" defer></script>
-    <script src="projects-data.js?v=phase-13" defer></script>
-    <script src="android-apps/data/apps.js" defer></script>
-<script defer src="text-tools/descriptions.js"></script>
-    <script src="script.js?v=phase-13" defer></script>
+
   </body>
 </html>
