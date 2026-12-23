@@ -129,7 +129,6 @@ class ToolsApp {
     this.sidebar = document.getElementById("app-sidebar");
     this.sidebarToggle = document.getElementById("sidebar-toggle");
     this.sidebarBackdrop = document.getElementById("sidebar-backdrop");
-    this.toolsGrid = document.getElementById("tools-grid");
     this.categorySections = document.getElementById("category-sections");
     this.toolsHeading = document.getElementById("tools-heading");
     this.quickChips = document.getElementById("hero-quick-chips");
@@ -362,11 +361,7 @@ class ToolsApp {
     });
     const grouped = this.filter === "all" && !this.search;
 
-    if (grouped) {
-      this.renderGrouped(filtered);
-    } else {
-      this.renderTools(filtered);
-    }
+    this.renderTools(filtered);
 
     this.resultsCount.hidden = grouped;
     this.resultsCount.textContent = query
@@ -382,54 +377,48 @@ class ToolsApp {
   }
 
   renderTools(filtered) {
-    if (this.categorySections) this.categorySections.innerHTML = "";
-    this.toolsGrid.hidden = false;
-    this.toolsGrid.innerHTML = filtered.map((p) => this.card(p)).join("");
-    this.toolsGrid.querySelectorAll("[data-symbol]").forEach(slot => {
+    const categories = [];
+    const tools = [];
+    for (const project of filtered) {
+      if (project.actions || project.catalogue) categories.push(project);
+      else tools.push(project);
+    }
+
+    const section = (title, items, kind) => items.length ? `
+      <section class="category-section" aria-labelledby="directory-${kind}">
+        <div class="category-section-head">
+          <h3 class="category-section-title" id="directory-${kind}">${title}</h3>
+          <span class="category-section-count">${items.length}</span>
+          ${kind === "categories" && tools.length ? '<a class="jump-tools" href="#directory-tools">Jump to tools &darr;</a>' : ""}
+        </div>
+        <div class="tools-grid">${items.map(p => this.card(p)).join("")}</div>
+      </section>` : "";
+
+    this.categorySections.innerHTML =
+      section("Browse categories", categories, "categories") +
+      section("Individual tools", tools, "tools");
+    this.categorySections.querySelectorAll("[data-symbol]").forEach(slot => {
       slot.replaceWith(window.ElseAIToolIcon(slot.dataset.symbol));
     });
   }
 
-  renderGrouped(filtered) {
-    this.toolsGrid.innerHTML = "";
-    this.toolsGrid.hidden = true;
-    if (!this.categorySections) return;
-
-    const categories = new Set(filtered.map((p) => p.category));
-    const known = CATEGORY_ORDER.filter((c) => categories.has(c));
-    const extras = [...categories].filter((c) => !CATEGORY_ORDER.includes(c));
-    const ordered = [...known, ...extras];
-
-    this.categorySections.innerHTML = ordered
-      .map((cat) => {
-        const items = filtered.filter((p) => p.category === cat);
-        const icon = CATEGORY_ICONS[cat] || CATEGORY_ICONS["all"];
-        return `<section class="category-section" aria-labelledby="cat-${escapeHtml(slugify(cat))}">
-          <div class="category-section-head">
-            <h3 class="category-section-title" id="cat-${escapeHtml(slugify(cat))}">
-              <span class="category-section-icon" aria-hidden="true">${icon}</span>
-              ${escapeHtml(cat)}
-            </h3>
-            <span class="category-section-count">${this.toolCount(items)} ${this.toolCount(items) === 1 ? "tool" : "tools"}</span>
-          </div>
-          <div class="tools-grid">${items.map((p) => this.card(p)).join("")}</div>
-        </section>`;
-      })
-      .join("");
-  }
-
   card(project) {
-    const query = this.search.trim().toLowerCase();
-    const action = query && Object.entries(project.actions || {}).find(([, label]) =>
-      label.toLowerCase().includes(query)
-    );
     const title = project.name;
-    const targetUrl = action ? project.demo + "#" + action[0] : project.demo || project.repo || "#";
+    const targetUrl = project.demo || project.repo || "#";
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
     const iconMarkup = project.logo
       ? `<img class="tool-icon-img" src="${escapeHtml(project.logo)}" alt="" loading="lazy" decoding="async" width="42" height="42" />`
       : glyph;
+    if (project.actions || project.catalogue) {
+      const hint = project.actions ? this.toolCount([project]) + " tools" : "App catalogue";
+      return `<a class="collection-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener">
+        <span class="tool-icon has-logo" aria-hidden="true">${iconMarkup}</span>
+        <span>${escapeHtml(title)}<small>${hint}</small></span>
+        <span aria-hidden="true">&nearr;</span>
+      </a>`;
+    }
+
     const downloadLinks =
       Array.isArray(project.downloads) && project.downloads.length
         ? `<div class="tool-downloads">${project.downloads

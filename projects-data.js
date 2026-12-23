@@ -1532,6 +1532,7 @@
   },
   {
     id: "android-apps",
+    catalogue: true,
     name: "Android Apps",
     logo: "assets/tools/android-apps.svg",
     category: "Android Apps",

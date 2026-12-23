@@ -1566,3 +1566,25 @@ select {
   .feature { padding: 18px 14px; }
   .feature svg { width: 76px; }
 }
+
+.collection-link {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  padding:12px 16px;
+  border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--brand) 24%,transparent);
+  background:color-mix(in srgb,var(--brand) 7%,var(--surface));
+  color:var(--text);
+  font-weight:700;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.collection-link small { display:block; margin-top:3px; font-weight:500; color:var(--text-secondary); }
+.collection-link > :last-child { color:var(--brand); font-size:20px; }
+.collection-link:is(:hover,:focus-visible) { border-color:var(--brand); }
+.jump-tools { margin-left:auto; font-size:14px; font-weight:600; color:var(--brand-strong); }
+#directory-tools { scroll-margin-top:100px; }
+#directory-categories { margin-right:0; }
+.category-section-head:has(.jump-tools) { flex-wrap:wrap; justify-content:flex-start; gap:8px; }
