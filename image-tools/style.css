@@ -577,10 +577,6 @@ input {
   width: 48px;
   height: 48px;
   place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--image-border);
-  border-radius: 15px;
-  background: var(--image-bg-soft);
 }
 
 .image-tool-logo img {

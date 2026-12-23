@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="YouTube Thumbnails">
-  <defs>
-    <linearGradient id="g-youtube-thumbnail-downloader" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#7c3aed"/>
-      <stop offset="100%" stop-color="#a78bfa"/>
-    </linearGradient>
-    <linearGradient id="g-youtube-thumbnail-downloader-shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="30" fill="url(#g-youtube-thumbnail-downloader)"/>
-  <rect width="128" height="128" rx="30" fill="url(#g-youtube-thumbnail-downloader-shine)"/>
-  <g color="#ffffff">
-    <rect x="28" y="42" width="72" height="48" rx="12" stroke="currentColor" stroke-width="7" fill="none"/>
-    <path d="M58 56l18 10-18 10z" fill="currentColor"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="6" width="42" height="30" rx="8" fill="#ff5457" stroke="#183454" stroke-width="2.3"/><path d="M19 15l15 9-15 9Z" fill="#fffdf6" stroke="#183454" stroke-width="1.8"/><path d="M29 27h10v7h6L34 45 23 34h6Z" fill="#ffbe32" stroke="#183454" stroke-width="2.3"/></svg>

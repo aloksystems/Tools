@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Writing Pacer">
-  <defs>
-    <linearGradient id="g-assignment-writer" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d9488"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
-    </linearGradient>
-    <linearGradient id="g-assignment-writer-shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="30" fill="url(#g-assignment-writer)"/>
-  <rect width="128" height="128" rx="30" fill="url(#g-assignment-writer-shine)"/>
-  <g color="#ffffff">
-    <path d="M40 34h34l18 18v42a6 6 0 0 1-6 6H40a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="7" stroke-linejoin="round" fill="none"/>
-    <path d="M50 62h28M50 76h28M50 90h18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(-7 24 24)"><path d="M9 4h21l9 9v31H9Z" fill="#fffdf6" stroke="#183454" stroke-width="2.3"/><path d="M30 4v10h9" fill="#b9ebff" stroke="#183454" stroke-width="2.3"/><path d="M15 20h16M15 26h11M15 32h14" fill="none" stroke="#183454" stroke-width="2.5"/></g><path d="M19 41l2-9L38 9q2-3 5 0t1 5L27 38Z" fill="#ffbe32" stroke="#183454" stroke-width="2.3"/><path d="M19 41l2-9 6 6Z" fill="#fffdf6" stroke="#183454" stroke-width="2.3"/><path d="M36 12l6 5" fill="none" stroke="#183454" stroke-width="2.5"/></svg>

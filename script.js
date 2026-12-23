@@ -4,6 +4,10 @@
 
 /* ---------- Category icon set (inline SVGs, stroke style) ---------- */
 const CATEGORY_ICONS = {
+  ...Object.fromEntries(Object.entries({
+    "Data & File Tools": "data-tools", "Design Tools": "design-tools",
+    "Desktop App": "universal-converter", "Android Apps": "android-apps"
+  }).map(([name, slug]) => [name, `<img class="icon" width="18" height="18" alt="" src="assets/tools/${slug}.svg">`])),
   all: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
   "Developer Tools":
     '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>',

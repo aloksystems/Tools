@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Google Form Builder">
-  <defs>
-    <linearGradient id="g-formforge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d9488"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
-    </linearGradient>
-    <linearGradient id="g-formforge-shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="30" fill="url(#g-formforge)"/>
-  <rect width="128" height="128" rx="30" fill="url(#g-formforge-shine)"/>
-  <g color="#ffffff">
-    <rect x="34" y="34" width="60" height="60" rx="10" stroke="currentColor" stroke-width="7" fill="none"/>
-    <path d="M48 56h32M48 70h32M48 84h18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4h21l9 9v31H9Z" fill="#d7cbff" stroke="#183454" stroke-width="2.3"/><path d="M30 4v10h9" fill="#b9ebff" stroke="#183454" stroke-width="2.3"/><path d="M15 20h16M15 26h11M15 32h14" fill="none" stroke="#183454" stroke-width="2.5"/><path d="M22 32l6 6 14-17" fill="none" stroke="#183454" stroke-width="7"/><path d="M22 32l6 6 14-17" fill="none" stroke="#34d6a2" stroke-width="3.5"/></svg>

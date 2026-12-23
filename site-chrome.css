@@ -604,6 +604,10 @@ main[data-tool] a.tile small, .text-directory #actions a.tile small {
   grid-column:1/-1; font:450 14px/1.5 "DM Sans",sans-serif; color:var(--ec-text-secondary); letter-spacing:normal; text-transform:none;
 }
 .directory-icon { display:block; width:44px; height:44px; flex:none; margin-bottom:7px; }
+[data-theme="dark"] img:is([src*="assets/tools/"], [src*="assets/actions/"]) {
+  filter: drop-shadow(1px 0 #d9e7ff) drop-shadow(-1px 0 #d9e7ff)
+          drop-shadow(0 1px #d9e7ff) drop-shadow(0 -1px #d9e7ff);
+}
 main[data-tool] a.tile:is(:hover,:focus-visible), .text-directory #actions a.tile:is(:hover,:focus-visible) {
   border-color:var(--ec-brand); box-shadow:0 8px 24px #233d8414; transform:translateY(-3px);
 }
