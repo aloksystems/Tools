@@ -7,7 +7,7 @@ Ephemeral file sharing with a self-destructing share link: optional password, ex
 - `index.html`, `style.css`, `script.js` — the live tool (served by Vercel along with the API).
 - Files are uploaded through `POST /api/blob-upload`. When `BLOB_READ_WRITE_TOKEN` is set they go to **Vercel Blob**; otherwise the bytes are embedded in the transfer record so the tool works with **zero configuration**.
 - Transfer metadata lives in **Upstash Redis** when `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` are set, otherwise in an in-memory map (per serverless instance).
-- Share links look like `…/snapshare/#/s/<id>` and resolve on **any** device — a real, shareable URL.
+- Share links look like `…/SnapShare/#/s/<id>` and resolve on **any** device — a real, shareable URL.
 - The frontend talks to the Vercel API endpoints:
   - `POST /api/blob-upload` — upload raw file bytes (`x-filename` header carries the name)
   - `POST /api/upload` — create transfer session

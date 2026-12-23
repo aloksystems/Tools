@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { Readable } from 'node:stream';
-import handler from '../snapshare/api/[...path].ts';
+import handler from '../SnapShare/api/[...path].ts';
 
 // Isolate the handler from real provider credentials and storage.
 for (const name of ['UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'BLOB_READ_WRITE_TOKEN', 'SNAPSHARE_UPLOADS_PER_MINUTE']) {

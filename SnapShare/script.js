@@ -550,7 +550,7 @@
   }
 
   function route() {
-    var match = location.hash.match(/^#\/s\/([A-Za-z0-9-]+)/);
+    var match = location.hash.match(/^#\/s\/([A-Za-z0-9_-]+)$/);
     cleanupShare();
     if (match) {
       $('viewHome').hidden = true;

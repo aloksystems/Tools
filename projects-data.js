@@ -1445,7 +1445,7 @@
     description:
       "Upload photos and videos to create an expiring link with optional password protection and one-time viewing.",
     tags: ["TypeScript", "Express", "Vite", "File Sharing", "Security"],
-    demo: "/snapshare/",
+    demo: "/SnapShare/",
     icon: "S",
     iconColor: "#6366F1",
     pinned: true,

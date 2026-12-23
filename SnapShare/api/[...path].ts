@@ -703,6 +703,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   try {
     const path = getPath(req);
+    if (req.method === "GET" && path[0] === "health") {
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(200).json({ service: "snapshare", persistent: hasRedis(), blob: hasBlob() });
+    }
 
     if (req.method === "POST" && path[0] === "blob-upload") {
       if (activeUploads >= MAX_ACTIVE_UPLOADS) {
