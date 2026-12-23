@@ -103,7 +103,7 @@ export default function App() {
         return;
       }
       setPasswordRequired(false);
-      setShare(data as TransferSession);
+      setShare({ ...data, images: data.files } as TransferSession);
       setActiveImageIndex(0);
     } catch {
       navigateTo("/expired");
@@ -134,7 +134,7 @@ export default function App() {
     });
 
     if (!res.ok) {
-      setPasswordError("Incorrect password. Please try again.");
+      setPasswordError(res.status === 429 ? "Too many checks. Wait a minute." : "Could not verify password. Please try again.");
       return;
     }
 
@@ -148,7 +148,7 @@ export default function App() {
     const res = await fetch(`/api/share/${route.id}/delete`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: passwordInput || undefined }),
+      body: JSON.stringify({}),
       credentials: "include",
     });
 
@@ -277,9 +277,9 @@ export default function App() {
                           <Download className="h-4 w-4" /> Download current file
                         </a>
                       )}
-                      <button onClick={removeTransfer} className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-300 bg-red-500/10 px-3 py-2.5 text-sm font-semibold text-red-600 dark:border-red-800 dark:text-red-400">
+                      {share.canDelete && <button onClick={removeTransfer} className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-300 bg-red-500/10 px-3 py-2.5 text-sm font-semibold text-red-600 dark:border-red-800 dark:text-red-400">
                         <Trash2 className="h-4 w-4" /> Delete transfer
-                      </button>
+                      </button>}
                     </div>
                   </div>
 

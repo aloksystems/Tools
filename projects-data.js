@@ -1522,7 +1522,7 @@
     logo: "assets/tools/myfinance.svg",
     category: "Finance & Business",
     description:
-      "A private, local-first personal finance tracker for managing expenses, income, budgets, savings goals, debts, and loans. You can enable cloud sync with a verified account.",
+      "Track transactions, debts and payments in your signed-in account. Records are stored in Cloud Firestore.",
     tags: ["React", "TypeScript", "Finance", "Budgeting", "Privacy"],
     demo: "https://myfinance-seven-snowy.vercel.app/",
     icon: "₹",

@@ -77,7 +77,7 @@ const PROCESSING_LABELS = {
   snapshare: "Uploads files",
   tempmail: "Email provider",
   "global-chat": "Online chat",
-  myfinance: "Optional cloud sync",
+  myfinance: "Cloud storage",
   "habit-tracker": "Firebase sync",
   todo: "Online account",
   formforge: "Google services",

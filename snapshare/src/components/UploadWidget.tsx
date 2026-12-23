@@ -29,13 +29,13 @@ function dataUrlToBlob(dataUrl: string) {
 }
 
 // Streams the raw file bytes to /api/blob-upload, which stores them in Vercel
-// Blob and returns the public URL. Uses XHR so we get real upload progress.
+// Blob and returns a receipt or inline data. Uses XHR so we get real upload progress.
 function uploadToBlob(
   file: Blob,
   filename: string,
   contentType: string,
   onProgress?: (percentage: number) => void,
-): Promise<{ url: string }> {
+): Promise<{ receipt?: string; data?: string }> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/blob-upload", true);
@@ -49,14 +49,14 @@ function uploadToBlob(
     };
 
     xhr.onload = () => {
-      let payload: { url?: string; error?: string } = {};
+      let payload: { receipt?: string; data?: string; error?: string } = {};
       try {
         payload = xhr.responseText ? JSON.parse(xhr.responseText) : {};
       } catch {
         payload = {};
       }
-      if (xhr.status >= 200 && xhr.status < 300 && payload.url) {
-        resolve({ url: payload.url });
+      if (xhr.status >= 200 && xhr.status < 300 && (payload.receipt || payload.data)) {
+        resolve({ receipt: payload.receipt, data: payload.data });
         return;
       }
       reject(new Error(payload.error || `Upload failed (${xhr.status})`));
@@ -122,8 +122,8 @@ export default function UploadWidget({ onUploadSuccess }: UploadWidgetProps) {
   const processFiles = (incoming: File[]) => {
     setError("");
     for (const file of incoming) {
-      if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
-        setError("Only images and videos are supported.");
+      if (file.type === "image/svg+xml" || (!file.type.startsWith("image/") && !file.type.startsWith("video/"))) {
+        setError("Choose a raster image or video. SVG is unsupported.");
         continue;
       }
 
@@ -193,7 +193,7 @@ export default function UploadWidget({ onUploadSuccess }: UploadWidgetProps) {
     setError("");
 
     try {
-      const images: Array<{ name: string; type: string; size: number; url: string }> = [];
+      const images: Array<{ name: string; type: string; size: number; receipt?: string; data?: string }> = [];
       for (let i = 0; i < files.length; i += 1) {
         const f = files[i];
         let data = f.data;
@@ -202,10 +202,10 @@ export default function UploadWidget({ onUploadSuccess }: UploadWidgetProps) {
           data = await compressImageLocal(f.data, f.type);
         }
         const uploadBody = data === f.data ? f.file : dataUrlToBlob(data);
-        const blob = await uploadToBlob(uploadBody, f.name, f.type, (percentage) =>
+        const blob = await uploadToBlob(uploadBody, f.name, uploadBody.type, (percentage) =>
           setUploadProgress(76 + Math.round(percentage * 0.2)),
         );
-        images.push({ name: f.name, type: f.type, size: f.size, url: blob.url });
+        images.push({ name: f.name, type: uploadBody.type, size: uploadBody.size, ...blob });
         setUploadProgress(76 + Math.round(((i + 1) / files.length) * 20));
       }
 
@@ -216,7 +216,7 @@ export default function UploadWidget({ onUploadSuccess }: UploadWidgetProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          images,
+          files: images,
           expiry,
           customExpiryMinutes: expiry === "custom" ? customMinutes : undefined,
           password: password.trim() || undefined,

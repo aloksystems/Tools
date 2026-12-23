@@ -10,6 +10,8 @@ for (const name of ['UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'BLOB_
   delete process.env[name];
 }
 
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64');
+
 async function upload(chunks, headers = {}) {
   const req = Object.assign(Readable.from(chunks), {
     method: 'POST', url: '/api/blob-upload', headers: { 'content-type': 'image/png', ...headers }
@@ -25,15 +27,15 @@ async function upload(chunks, headers = {}) {
 }
 
 test('upload handling with in-memory storage', async () => {
-  const small = await upload([Buffer.from('fixture')]);
+  const small = await upload([png]);
   assert.equal(small.code, 200);
-  assert.equal(small.body.size, 7);
+  assert.equal(small.body.size, png.length);
   assert.equal((await upload([])).code, 400);
   assert.equal((await upload([], { 'content-type': 'application/x-test-unsupported' })).code, 415);
   assert.equal((await upload([Buffer.alloc(15 * 1024 * 1024), Buffer.alloc(1)])).code, 413);
   process.env.SNAPSHARE_UPLOADS_PER_MINUTE = '1';
-  assert.equal((await upload(['fixture'])).code, 200);
-  const limited = await upload(['fixture']);
+  assert.equal((await upload([png])).code, 200);
+  const limited = await upload([png]);
   assert.equal(limited.code, 429);
   assert.ok(Number(limited.headers['Retry-After']) > 0);
   delete process.env.SNAPSHARE_UPLOADS_PER_MINUTE;
@@ -42,11 +44,11 @@ test('upload handling with in-memory storage', async () => {
 test('admission control releases capacity after completion', async () => {
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  async function* source() { await gate; yield Buffer.from('fixture'); }
+  async function* source() { await gate; yield png; }
   const pending = Array.from({length: 8}, () => upload(source()));
-  try { assert.equal((await upload(['fixture'])).code, 503); }
+  try { assert.equal((await upload([png])).code, 503); }
   finally { release(); await Promise.all(pending); }
-  assert.equal((await upload(['fixture'])).code, 200);
+  assert.equal((await upload([png])).code, 200);
 });
 
 test('mailbox handles empty, offline, throttled and interrupted responses', async () => {
@@ -80,4 +82,94 @@ test('mailbox handles empty, offline, throttled and interrupted responses', asyn
   assert.equal(a, b);
   assert.equal(calls, 4);
   assert.equal(box.retryAt, 0);
+});
+
+async function shareRequest(path, body, cookie = '', extra = {}) {
+  const req = Object.assign(Readable.from(body ? [JSON.stringify(body)] : []), {
+    method: body ? 'POST' : 'GET', url: '/api/' + path, headers: { cookie, ...extra }, query: {}
+  });
+  const res = {
+    headers: {}, code: 200,
+    status(code) { this.code = code; return this; },
+    setHeader(key, value) { this.headers[key] = value; },
+    json(body) { this.body = body; },
+    end(bytes) { this.bytes = bytes; }
+  };
+  await handler(req, res);
+  return res;
+}
+
+const settings = {
+  expiry: '5m', hideFilename: true,
+  files: [{ name: 'photo.png', type: 'image/png', data: png.toString('base64') }]
+};
+
+function cookieFrom(res) {
+  const cookie = res.headers['Set-Cookie'];
+  assert.match(cookie, /HttpOnly; Secure; SameSite=Strict/);
+  return cookie.split(';')[0];
+}
+
+test('creator and reader grants have distinct lifetimes and permissions', async () => {
+  const body = { ...settings, customSlug: 'demo-session', password: 'local-test-only' };
+  const created = await shareRequest('upload', body);
+  assert.equal(created.code, 200);
+  const owner = cookieFrom(created);
+  const route = 'share/' + created.body.id;
+  const view = await shareRequest(route, null, owner);
+  assert.equal(view.body.canDelete, true);
+  assert.equal(view.body.password, true);
+  assert.equal(view.body.files[0].name, 'Asset_1.png');
+  assert.equal((await shareRequest(route)).code, 401);
+  const reader = cookieFrom(await shareRequest(route + '/verify', { password: body.password }));
+  assert.equal((await shareRequest(route, null, reader)).body.canDelete, false);
+  const file = await shareRequest(route + '/image/' + view.body.files[0].id, null, reader);
+  assert.deepEqual(file.bytes, png);
+  assert.match(file.headers['Cache-Control'], /no-store/);
+  assert.equal(file.headers['X-Content-Type-Options'], 'nosniff');
+  assert.equal((await shareRequest(route + '/delete', {}, reader)).code, 403);
+  assert.equal((await shareRequest(route + '/delete', {}, owner)).code, 200);
+  assert.equal((await shareRequest(route)).code, 404);
+  assert.equal((await shareRequest('upload', body)).code, 200);
+  assert.equal((await shareRequest(route, null, reader)).code, 401);
+  assert.equal((await shareRequest(route + '/delete', {}, owner)).code, 403);
+});
+
+test('unsigned visitors can read public links but only the creator can delete', async () => {
+  const created = await shareRequest('upload', settings);
+  const route = 'share/' + created.body.id;
+  assert.equal((await shareRequest(route)).body.canDelete, false);
+  assert.equal((await shareRequest(route + '/delete', {})).code, 403);
+  assert.equal((await shareRequest(route + '/delete', {}, cookieFrom(created))).code, 200);
+});
+
+test('media and form validation reject mismatches', async () => {
+  assert.equal((await upload([png], { 'content-type': 'image/jpeg' })).code, 415);
+  assert.equal((await shareRequest('upload', { ...settings, allowDownload: 'false' })).code, 400);
+  assert.equal((await shareRequest('upload', settings, '', { 'sec-fetch-site': 'cross-site' })).code, 403);
+});
+
+test('Redis storage keeps a salted digest and a per-transfer verification budget', async t => {
+  const rows = new Map();
+  process.env.UPSTASH_REDIS_REST_URL = 'https://storage.invalid';
+  process.env.UPSTASH_REDIS_REST_TOKEN = 'fixture';
+  t.after(() => {
+    delete process.env.UPSTASH_REDIS_REST_URL;
+    delete process.env.UPSTASH_REDIS_REST_TOKEN;
+  });
+  t.mock.method(globalThis, 'fetch', async (_, options) => {
+    const [op, key, value] = JSON.parse(options.body);
+    if (op === 'SET') { rows.set(key, value); return Response.json({result: 'OK'}); }
+    if (op === 'GET') return Response.json({result: rows.get(key) ?? null});
+    if (op === 'EVAL') return Response.json({result: 11});
+    throw Error('Unknown storage operation');
+  });
+  const created = await shareRequest('upload', { ...settings, password: 'local-fixture-password' });
+  const record = JSON.parse(rows.get('snapshare:transfer:' + created.body.id));
+  assert.equal(record.password, undefined);
+  assert.equal(record.passwordHash.salt.length, 32);
+  assert.equal(record.passwordHash.digest.length, 128);
+  const busy = await shareRequest('share/' + created.body.id + '/verify', { password: 'local-fixture-password' });
+  assert.equal(busy.code, 429);
+  assert.ok(+busy.headers['Retry-After'] > 0);
 });

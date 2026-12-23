@@ -56,9 +56,7 @@
   }
 
   function uploadToBlob(file) {
-    // POST the raw file bytes to the server. The server stores them in Vercel
-    // Blob when a token is configured, otherwise it returns the bytes inline
-    // (base64) so the tool works without any extra setup.
+    // Blob uploads return a one-use receipt. Inline uploads return base64 data.
     return fetch(API_BASE + '/api/blob-upload', {
       method: 'POST',
       headers: {
@@ -71,7 +69,7 @@
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
-        if (!res.ok || !data || (!data.url && !data.data)) {
+        if (!res.ok || !data || (!data.receipt && !data.data)) {
           var msg = (data && data.error) || 'Could not start upload';
           throw new Error(msg + ' for ' + file.name);
         }
@@ -79,7 +77,7 @@
           name: file.name,
           type: file.type,
           size: file.size,
-          url: data.url || undefined,
+          receipt: data.receipt || undefined,
           data: data.data || undefined
         };
       });
@@ -292,7 +290,8 @@
     incoming.forEach(function (file) {
       var isImage = file.type.indexOf('image/') === 0;
       var isVideo = file.type.indexOf('video/') === 0;
-      if (!isImage && !isVideo) { errors.push(file.name + ' is not an image or video.'); return; }
+      if (state.files.length >= 100) { errors.push('Maximum 100 files per transfer.'); return; }
+      if ((!isImage && !isVideo) || file.type === 'image/svg+xml') { errors.push(file.name + ' is not a supported photo or video.'); return; }
       var limit = isVideo ? MAX_VIDEO : MAX_IMAGE;
       if (file.size > limit) { errors.push(file.name + ' is over ' + (isVideo ? '10' : '15') + 'MB.'); return; }
       var duplicate = state.files.some(function (f) { return f.name === file.name && f.size === file.size && f.type === file.type; });
@@ -622,6 +621,7 @@
     $('shareContent').hidden = false;
 
     $('assetCount').textContent = record.files.length + (record.files.length === 1 ? ' ASSET' : ' ASSETS');
+    $('deleteBtn').hidden = !record.canDelete;
     $('secPassword').textContent = record.password ? 'Protected' : 'None';
     $('secOneTime').textContent = record.oneTimeView ? 'On' : 'Off';
     $('secDownload').textContent = record.allowDownload ? 'Allowed' : 'Blocked';
@@ -713,7 +713,6 @@
     if (!record) return;
     var left = record.expiresAt - Date.now();
     if (left <= 0) {
-      api('/api/share/' + record.id + '/delete', { method: 'POST', body: {} }).catch(function () {});
       clearInterval(state.timer);
       state.timer = null;
       toast('Transfer expired');
@@ -872,7 +871,8 @@
         if (res.ok) {
           $('gateError').hidden = true;
           openShare(record.id);
-        } else if (res.status === 401) {
+        } else if (res.status === 401 || res.status === 429) {
+          $('gateError').textContent = res.status === 429 ? 'Too many checks. Wait a minute and try again.' : 'Incorrect password. Please try again.';
           $('gateError').hidden = false;
           $('gatePassword').select();
         } else if (res.status === 404 || res.status === 410) {

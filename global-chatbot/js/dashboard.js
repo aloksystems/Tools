@@ -321,7 +321,11 @@
         canvas.height = Math.round(image.height * scale);
         canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
         canvas.toBlob(function (blob) {
-          uploadPhoto(blob || file);
+          if (!blob || blob.type !== 'image/jpeg') {
+            showToast('Could not prepare this photo. Choose another image.', 'error');
+            return;
+          }
+          uploadPhoto(blob);
         }, 'image/jpeg', 0.86);
       };
       image.src = loadEvent.target.result;

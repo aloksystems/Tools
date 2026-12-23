@@ -66,7 +66,7 @@
           <section class="panel" aria-labelledby="files-title">
             <div class="panel-heading">
               <span class="step-number">01</span>
-              <div><h2 id="files-title">Add files</h2><p>Choose images or videos. Creating a link uploads them to storage.</p></div>
+              <div><h2 id="files-title">Add files</h2><p>Choose up to 100 images or videos. Creating a link uploads them to storage. Keep this browser session to delete the link early.</p></div>
             </div>
             <div class="upload-area" id="dropArea" role="button" tabindex="0" aria-label="Add files. Click, drag and drop, or paste from the clipboard.">
               <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
@@ -284,7 +284,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 Download current file
               </button>
-              <button id="deleteBtn" class="btn btn-danger-ghost" type="button">
+              <button id="deleteBtn" hidden class="btn btn-danger-ghost" type="button">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
                 Delete transfer
               </button>
@@ -309,6 +309,6 @@
   </main>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

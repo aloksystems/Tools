@@ -28,3 +28,15 @@ temp/
 Thumbs.db
 *.log
 *.tmp
+
+# Local credentials and deployment state
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.p12
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+.vercel/

@@ -21,7 +21,7 @@ Ephemeral file sharing with a self-destructing share link: optional password, ex
 
 Deploy this folder to Vercel. The `vercel.json` rewrite sends all non-API routes to `index.html`, so both the UI and the API are served from the same origin.
 
-Optional environment variables (the tool works without them):
+Deployment settings
 
 - `BLOB_READ_WRITE_TOKEN` — Vercel Blob token (recommended for large files)
 - `UPSTASH_REDIS_REST_URL` — Upstash Redis REST URL (recommended for multi-instance persistence)
@@ -29,8 +29,12 @@ Optional environment variables (the tool works without them):
 
 ## API base URL
 
-The frontend assumes the API is on the same origin (the normal Vercel setup). If you proxy the API elsewhere, set `window.SNAPSHARE_API` to the base URL before `script.js` loads, e.g.:
+Serve the page and API on the same origin. Use a same-origin reverse proxy for a separate backend. Cross-site writes are rejected and access cookies require HTTPS.
 
-```html
-<script>window.SNAPSHARE_API = "https://your-app.vercel.app";</script>
-```
+## Transfer access
+
+Deploy the API and clients together. The creator browser receives an HTTP-only cookie for early deletion. Password verification grants read access only. Links created before this update have no creator cookie and expire normally. Each protected link accepts up to ten verification requests per fixed minute across all readers. Redis shares counters across instances.
+
+For a private Blob store set SNAPSHARE_BLOB_ACCESS=private and configure its token. Existing public stores keep their access mode when the variable is unset. A public Blob URL remains readable by anyone who has that URL. Link expiry limits API access and cannot guarantee physical deletion. Configure storage retention for expired and abandoned uploads.
+
+Blob uploads return single-use receipts valid for 15 minutes. Inline uploads return base64 media. Supported formats are raster photos and video with matching type signatures. The server checks signatures, not full file validity or malware. Use shared Redis with Blob for multi-instance deployments.

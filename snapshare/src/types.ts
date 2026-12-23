@@ -21,6 +21,7 @@ export interface TransferSession {
   createdAt: number;
   expiresAt: number;
   images: ImageMetadata[];
+  canDelete: boolean;
   oneTimeView: boolean;
   selfDestruct: boolean;
   hideFilename: boolean;

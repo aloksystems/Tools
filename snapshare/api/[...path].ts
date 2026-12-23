@@ -1,5 +1,36 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import crypto from "node:crypto";
+import { promisify } from "node:util";
+
+const scrypt = promisify(crypto.scrypt);
+let activeDerivations = 0;
+class PasswordServiceBusy extends Error {}
+
+async function derive(password: string, salt: string, length: number) {
+  if (activeDerivations >= 4) throw new PasswordServiceBusy();
+  activeDerivations++;
+  try {
+    return await scrypt(password, salt, length) as Buffer;
+  } finally {
+    activeDerivations--;
+  }
+}
+
+async function hashPassword(password: string) {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const key = await derive(password, salt, 64);
+  return { salt, digest: key.toString("hex") };
+}
+
+async function checkPassword(session: TransferSession, password: string) {
+  if (session.passwordHash) {
+    const { salt, digest } = session.passwordHash;
+    const key = await derive(password, salt, 64);
+    return crypto.timingSafeEqual(key, Buffer.from(digest, "hex"));
+  }
+  // Old transfers expire within one hour. Never write plaintext to new records.
+  return !!session.password && session.password === password;
+}
 
 /**
  * Snapshare API — fully self-contained.
@@ -22,34 +53,41 @@ const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 const MAX_EXPIRY_MINUTES = 60;
 const ALLOWED_EXPIRY_PRESETS = new Set(["5m", "10m", "30m", "1h", "custom"]);
 
+// Only formats the two sharing clients can display. Keep MIME checks consistent
+// on the raw upload and inline transfer paths.
 const ALLOWED_UPLOAD_TYPES = new Set([
-  "image/png",
-  "image/jpeg",
-  "image/jpg",
-  "image/gif",
-  "image/webp",
-  "image/avif",
-  "image/svg+xml",
-  "image/bmp",
-  "image/tiff",
-  "video/mp4",
-  "video/webm",
-  "video/quicktime",
-  "video/ogg",
-  "video/x-matroska",
-  "application/pdf",
-  "text/plain",
-  "text/csv",
-  "application/zip",
-  "application/json",
+  "image/png", "image/jpeg", "image/jpg", "image/gif", "image/webp",
+  "image/avif", "image/bmp", "image/tiff", "video/mp4", "video/webm",
+  "video/quicktime", "video/ogg", "video/x-matroska"
 ]);
+
+function matchesMedia(type: string, data: Buffer) {
+  const header = data.subarray(0, 16).toString("latin1");
+  switch (type) {
+    case "image/png": return header.startsWith("\x89PNG\r\n\x1a\n");
+    case "image/jpeg":
+    case "image/jpg": return header.startsWith("\xff\xd8\xff");
+    case "image/gif": return /^GIF8[79]a/.test(header);
+    case "image/webp": return header.startsWith("RIFF") && header.slice(8, 12) === "WEBP";
+    case "image/bmp": return header.startsWith("BM");
+    case "image/tiff": return header.startsWith("II*\0") || header.startsWith("MM\0*");
+    case "image/avif": return /^ftypavi[fs]/.test(header.slice(4));
+    case "video/quicktime":
+    case "video/mp4": return header.slice(4, 8) === "ftyp";
+    case "video/ogg": return header.startsWith("OggS");
+    case "video/webm":
+    case "video/x-matroska": return header.startsWith("\x1a\x45\xdf\xa3");
+    default: return false;
+  }
+}
 
 interface StoredFile {
   id: string;
   name: string;
   type: string;
   size: number;
-  /** Public blob URL when Vercel Blob is configured. */
+  /** Blob location stays on the server. */
+  privateBlob?: boolean;
   url?: string;
   /** Base64 payload when Blob is not configured. */
   data?: string;
@@ -61,6 +99,8 @@ interface TransferSession {
   expiresAt: number;
   files: StoredFile[];
   password?: string;
+  passwordHash?: { salt: string; digest: string };
+  generation?: string;
   oneTimeView: boolean;
   selfDestruct: boolean;
   hideFilename: boolean;
@@ -71,6 +111,8 @@ interface TransferSession {
 
 interface ShareAccessGrant {
   transferId: string;
+  generation?: string;
+  owner?: boolean;
   expiresAt: number;
 }
 
@@ -134,16 +176,24 @@ async function getTransfer(id: string): Promise<TransferSession | null> {
 async function saveTransfer(session: TransferSession) {
   const ttl = Math.max(1, Math.ceil((session.expiresAt - Date.now()) / 1000));
   if (hasRedis()) {
-    await redisCommand(["SET", transferKey(session.id), JSON.stringify(session), "EX", ttl]);
-    return;
+    return await redisCommand(["SET", transferKey(session.id), JSON.stringify(session), "EX", ttl, "NX"]) === "OK";
   }
+  if (memoryTransfers.has(session.id)) return false;
   memoryTransfers.set(session.id, session);
+  setTimeout(() => {
+    if (memoryTransfers.get(session.id) === session) {
+      deleteTransferRecord(session).catch(() => console.error("Expired transfer cleanup failed"));
+    }
+  }, ttl * 1000).unref();
+  return true;
 }
 
+// A delayed cleanup must never delete a new transfer using the same slug.
 async function deleteTransferRecord(session: TransferSession) {
   if (hasRedis()) {
-    await redisCommand(["DEL", transferKey(session.id)]);
-  } else {
+    const script = "local v=redis.call('GET',KEYS[1]); if v and (cjson.decode(v).generation or '')==ARGV[1] then return redis.call('DEL',KEYS[1]) end; return 0";
+    await redisCommand(["EVAL", script, 1, transferKey(session.id), session.generation || ""]);
+  } else if (memoryTransfers.get(session.id) === session) {
     memoryTransfers.delete(session.id);
   }
   if (hasBlob()) {
@@ -161,6 +211,7 @@ async function saveGrant(token: string, grant: ShareAccessGrant) {
     return;
   }
   memoryGrants.set(token, grant);
+  setTimeout(() => memoryGrants.delete(token), ttl * 1000).unref();
 }
 
 async function readGrant(token: string): Promise<ShareAccessGrant | null> {
@@ -192,7 +243,7 @@ function parseCookies(cookieHeader?: string) {
     const separator = pair.indexOf("=");
     if (separator > -1) {
       const key = pair.slice(0, separator).trim();
-      cookies[key] = decodeURIComponent(pair.slice(separator + 1).trim());
+      cookies[key] = pair.slice(separator + 1).trim();
     }
     return cookies;
   }, {} as Record<string, string>);
@@ -222,17 +273,19 @@ function clearGrantCookie(res: VercelResponse, id: string) {
   );
 }
 
-async function issueGrant(res: VercelResponse, id: string, expiresAt: number) {
+async function issueGrant(res: VercelResponse, session: TransferSession, owner = false) {
+  const { id, expiresAt, generation } = session;
   const token = crypto.randomBytes(24).toString("hex");
-  await saveGrant(token, { transferId: id, expiresAt });
+  await saveGrant(token, { transferId: id, expiresAt, generation, owner });
   setGrantCookie(res, id, token, expiresAt);
 }
 
-async function hasGrant(req: VercelRequest, id: string) {
-  const token = parseCookies(req.headers.cookie)[grantCookieName(id)];
-  if (!token) return false;
+async function sessionGrant(req: VercelRequest, session: TransferSession) {
+  const token = parseCookies(req.headers.cookie)[grantCookieName(session.id)];
+  if (!token || !/^[0-9a-f]{48}$/.test(token)) return null;
   const grant = await readGrant(token);
-  return !!grant && grant.transferId === id && Date.now() < grant.expiresAt;
+  return grant && grant.transferId === session.id && grant.generation === session.generation &&
+    Date.now() < grant.expiresAt ? grant : null;
 }
 
 function expiryMinutes(expiry: unknown, customExpiryMinutes: unknown) {
@@ -241,8 +294,8 @@ function expiryMinutes(expiry: unknown, customExpiryMinutes: unknown) {
   if (expiry === "10m") return 10;
   if (expiry === "30m") return 30;
   if (expiry === "1h") return 60;
-  const parsed = Number.parseInt(String(customExpiryMinutes), 10);
-  return Number.isFinite(parsed) && parsed >= 1 && parsed <= MAX_EXPIRY_MINUTES ? parsed : null;
+  const parsed = Number(customExpiryMinutes);
+  return Number.isInteger(parsed) && parsed >= 1 && parsed <= MAX_EXPIRY_MINUTES ? parsed : null;
 }
 
 function getPath(req: VercelRequest) {
@@ -284,6 +337,54 @@ async function admitUpload(res: VercelResponse) {
   res.setHeader("Retry-After", String(60 - Math.floor(now / 1000) % 60));
   res.status(429).json({ error: "Upload limit reached. Try again next minute." });
   return false;
+}
+
+const attemptCounts = new Map<string, number>();
+
+async function allowVerification(session: TransferSession, res: VercelResponse) {
+  const minute = Math.floor(Date.now() / 60000);
+  const key = "snapshare:verify:" + (session.generation || session.id) + ":" + minute;
+  let count: number;
+  if (hasRedis()) {
+    count = await redisCommand(["EVAL",
+      "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],120) end; return n",
+      1, key]);
+    if (!Number.isSafeInteger(count)) throw new Error("Counter unavailable");
+  } else {
+    count = (attemptCounts.get(key) || 0) + 1;
+    attemptCounts.set(key, count);
+    if (count === 1) setTimeout(() => attemptCounts.delete(key), 60000).unref();
+  }
+  if (count <= 10) return true;
+  res.setHeader("Retry-After", String(60 - Math.floor(Date.now() / 1000) % 60));
+  res.status(429).json({ error: "Too many checks. Please wait a minute." });
+  return false;
+}
+
+// Bind Blob metadata to a one-use receipt. The browser never chooses a storage URL.
+const pendingFiles = new Map<string, StoredFile>();
+
+async function rememberFile(file: StoredFile) {
+  const receipt = crypto.randomUUID();
+  if (hasRedis()) {
+    await redisCommand(["SET", "snapshare:pending:" + receipt, JSON.stringify(file), "EX", 900]);
+  } else {
+    pendingFiles.set(receipt, file);
+    setTimeout(() => pendingFiles.delete(receipt), 900000).unref();
+  }
+  return receipt;
+}
+
+async function takeFile(receipt: string): Promise<StoredFile | undefined> {
+  if (!/^[a-f0-9-]{36}$/.test(receipt)) return;
+  if (hasRedis()) {
+    const value = await redisCommand(["GETDEL", "snapshare:pending:" + receipt]);
+    if (value) return JSON.parse(value);
+    return;
+  }
+  const file = pendingFiles.get(receipt);
+  pendingFiles.delete(receipt);
+  return file;
 }
 
 async function readRawBody(req: VercelRequest, limit = MAX_UPLOAD_BYTES): Promise<Buffer> {
@@ -345,22 +446,25 @@ async function uploadFile(req: VercelRequest, res: VercelResponse) {
     return res.status(413).json({ error: "File is too large (max 15 MB)" });
   }
 
-  const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80) || "asset";
+  if (!matchesMedia(contentType, buffer)) {
+    return res.status(415).json({ error: "Choose a supported image or video matching its file type." });
+  }
 
   if (hasBlob()) {
     const { put } = await import("@vercel/blob");
-    const pathname = `snapshare/${Date.now()}-${crypto.randomBytes(4).toString("hex")}-${safeName}`;
+    const pathname = "snapshare/" + crypto.randomUUID();
+    const privateBlob = process.env.SNAPSHARE_BLOB_ACCESS === "private";
     const blob = await put(pathname, buffer, {
-      access: "public",
+      access: privateBlob ? "private" : "public",
+      abortSignal: AbortSignal.timeout(60000),
       contentType,
       addRandomSuffix: false,
     });
-    return res.status(200).json({
-      url: blob.url,
-      name: filename,
-      type: contentType,
-      size: buffer.length,
+    const receipt = await rememberFile({
+      id: crypto.randomUUID(), url: blob.url, privateBlob, name: filename.slice(0, 255),
+      type: contentType, size: buffer.length
     });
+    return res.status(200).json({ receipt, size: buffer.length });
   }
 
   // No Blob token configured — embed the bytes in the transfer record.
@@ -374,8 +478,12 @@ async function uploadFile(req: VercelRequest, res: VercelResponse) {
 
 async function createTransfer(req: VercelRequest, res: VercelResponse) {
   const body = await readJsonBody(req);
+  if (!body || typeof body !== "object") return res.status(400).json({ error: "Invalid settings" });
   const { files, expiry, customExpiryMinutes, password, oneTimeView, selfDestruct, hideFilename, allowDownload, customSlug } = body;
 
+  if ([oneTimeView, selfDestruct, hideFilename, allowDownload].some(v => v !== undefined && typeof v !== "boolean")) {
+    return res.status(400).json({ error: "Invalid transfer settings" });
+  }
   if (!Array.isArray(files) || files.length === 0) {
     return res.status(400).json({ error: "No files provided" });
   }
@@ -383,23 +491,38 @@ async function createTransfer(req: VercelRequest, res: VercelResponse) {
   const minutes = expiryMinutes(expiry, customExpiryMinutes);
   if (!minutes) return res.status(400).json({ error: "Invalid expiry. Choose between 1 and 60 minutes." });
 
-  const stored: StoredFile[] = files.map((file: any) => ({
-    id: crypto.randomUUID(),
-    name: String(file?.name || "asset"),
-    type: String(file?.type || "application/octet-stream"),
-    size: Number(file?.size || 0),
-    url: typeof file?.url === "string" && file.url.startsWith("https://") ? file.url : undefined,
-    data: typeof file?.data === "string" && file.data ? file.data : undefined,
-  }));
-
-  if (stored.some((file) => !file.url && !file.data)) {
-    return res.status(400).json({ error: "Invalid uploaded file" });
+  if (files.length > 100) return res.status(400).json({ error: "Choose at most 100 files." });
+  const stored: StoredFile[] = [];
+  let total = 0;
+  for (const file of files) {
+    if (hasBlob()) {
+      const upload = typeof file?.receipt === "string" ? await takeFile(file.receipt) : undefined;
+      if (!upload) return res.status(400).json({ error: "Upload expired. Select the files again." });
+      stored.push(upload);
+    } else {
+      if (!ALLOWED_UPLOAD_TYPES.has(file?.type) || typeof file.data !== "string" ||
+          typeof file.name !== "string" || file.name.length > 255 || file.url != null) {
+        return res.status(400).json({ error: "Invalid uploaded file" });
+      }
+      const data = Buffer.from(file.data, "base64");
+      total += data.length;
+      if (total > MAX_UPLOAD_BYTES) throw new BodyTooLarge();
+      if (!matchesMedia(file.type, data) || data.toString("base64") !== file.data) {
+        return res.status(415).json({ error: "Invalid media content" });
+      }
+      stored.push({ id: crypto.randomUUID(), name: file.name, type: file.type, size: data.length, data: file.data });
+    }
   }
 
-  let id = crypto.randomBytes(4).toString("hex");
+  if (password != null && (typeof password !== "string" || password.length > 256)) {
+    return res.status(400).json({ error: "Password must be at most 256 characters." });
+  }
+  let id = crypto.randomBytes(16).toString("hex");
   if (typeof customSlug === "string") {
-    const slug = customSlug.replace(/[^a-zA-Z0-9-_]/g, "").trim();
-    if (slug.length >= 3) id = slug;
+    if (!/^[A-Za-z0-9-]{3,32}$/.test(customSlug)) {
+      return res.status(400).json({ error: "Invalid link name" });
+    }
+    id = customSlug;
   }
 
   if (await getTransfer(id)) return res.status(400).json({ error: "Slug already in use" });
@@ -410,7 +533,8 @@ async function createTransfer(req: VercelRequest, res: VercelResponse) {
     createdAt: Date.now(),
     expiresAt,
     files: stored,
-    password: typeof password === "string" && password.trim() ? password.trim() : undefined,
+    generation: crypto.randomUUID(),
+    passwordHash: password?.trim() ? await hashPassword(password.trim()) : undefined,
     oneTimeView: !!oneTimeView,
     selfDestruct: !!selfDestruct,
     hideFilename: !!hideFilename,
@@ -419,12 +543,13 @@ async function createTransfer(req: VercelRequest, res: VercelResponse) {
     downloadCount: 0,
   };
 
-  await saveTransfer(session);
+  if (!(await saveTransfer(session))) return res.status(409).json({ error: "Slug already in use" });
+  await issueGrant(res, session, true);
   return res.json({ id, expiresAt, filesCount: stored.length });
 }
 
 function publicFile(file: StoredFile, index: number, hideFilename: boolean) {
-  const ext = file.name.split(".").pop() || "bin";
+  const ext = file.type.split("/")[1] || "bin";
   return {
     id: file.id,
     name: hideFilename ? `Asset_${index + 1}.${ext}` : file.name,
@@ -443,19 +568,17 @@ async function getShare(req: VercelRequest, res: VercelResponse, id: string) {
     return res.status(404).json({ error: "Transfer expired" });
   }
 
-  const access = await hasGrant(req, id);
-  if (session.password && !access) {
+  const access = await sessionGrant(req, session);
+  if ((session.passwordHash || session.password) && !access) {
     return res.status(401).json({ passwordRequired: true, expiresAt: session.expiresAt, id });
   }
-  if (access) await issueGrant(res, id, session.expiresAt);
 
-  session.viewCount += 1;
-  await saveTransfer(session);
 
   return res.json({
     id: session.id,
     expiresAt: session.expiresAt,
-    password: !!session.password,
+    password: !!(session.passwordHash || session.password),
+    canDelete: access?.owner === true,
     oneTimeView: session.oneTimeView,
     selfDestruct: session.selfDestruct,
     hideFilename: session.hideFilename,
@@ -471,11 +594,14 @@ async function verifyShare(req: VercelRequest, res: VercelResponse, id: string) 
   if (Date.now() >= session.expiresAt) return res.status(404).json({ error: "Transfer expired" });
 
   const body = await readJsonBody(req);
-  if (session.password && session.password !== String(body?.password || "")) {
+  if (await sessionGrant(req, session)) return res.json({ success: true, expiresAt: session.expiresAt });
+  if (!session.passwordHash && !session.password) return res.json({ success: true, expiresAt: session.expiresAt });
+  if (!(await allowVerification(session, res))) return;
+  if (typeof body?.password !== "string" || body.password.length > 256 || !(await checkPassword(session, body.password.trim()))) {
     clearGrantCookie(res, id);
     return res.status(401).json({ error: "Incorrect password" });
   }
-  await issueGrant(res, id, session.expiresAt);
+  await issueGrant(res, session);
   return res.json({ success: true, expiresAt: session.expiresAt });
 }
 
@@ -487,7 +613,7 @@ async function serveFile(req: VercelRequest, res: VercelResponse, id: string, fi
     await deleteTransferRecord(session);
     return res.status(404).json({ error: "Transfer expired" });
   }
-  if (session.password && !(await hasGrant(req, id))) {
+  if ((session.passwordHash || session.password) && !(await sessionGrant(req, session))) {
     return res.status(401).json({ error: "Password required" });
   }
 
@@ -499,44 +625,65 @@ async function serveFile(req: VercelRequest, res: VercelResponse, id: string, fi
     return res.status(403).json({ error: "Download disabled for this transfer" });
   }
 
-  res.setHeader("Content-Type", file.type);
-  res.setHeader("Cache-Control", "private, max-age=60");
-  if (isDownload) {
-    const ext = file.name.split(".").pop() || "bin";
-    const name = session.hideFilename ? `asset.${ext}` : file.name;
-    res.setHeader("Content-Disposition", `attachment; filename="${encodeURIComponent(name)}"`);
-    session.downloadCount += 1;
-    await saveTransfer(session);
-  }
-
-  if (file.url) {
-    const upstream = await fetch(file.url, { signal: AbortSignal.timeout(30000) });
+  if (!ALLOWED_UPLOAD_TYPES.has(file.type)) return res.status(415).json({ error: "Unsupported media" });
+  let payload: Buffer;
+  if (file.url && file.privateBlob) {
+    const { get } = await import("@vercel/blob");
+    const result = await get(file.url, {
+      access: "private", useCache: false, abortSignal: AbortSignal.timeout(30000)
+    });
+    if (!result || result.statusCode !== 200) return res.status(404).json({ error: "File missing" });
+    payload = Buffer.from(await new Response(result.stream).arrayBuffer());
+  } else if (file.url) {
+    const source = new URL(file.url);
+    if (source.protocol !== "https:" || !source.hostname.endsWith(".public.blob.vercel-storage.com") ||
+        !source.pathname.startsWith("/snapshare/")) return res.status(404).json({ error: "File missing" });
+    const upstream = await fetch(file.url, { redirect: "error", signal: AbortSignal.timeout(30000) });
     if (!upstream.ok) return res.status(404).json({ error: "File missing" });
-    res.end(Buffer.from(await upstream.arrayBuffer()));
+    payload = Buffer.from(await upstream.arrayBuffer());
   } else if (file.data) {
-    res.end(Buffer.from(file.data, "base64"));
+    payload = Buffer.from(file.data, "base64");
   } else {
     return res.status(404).json({ error: "File missing" });
   }
-
-  if (session.oneTimeView || (session.selfDestruct && isDownload)) {
-    setTimeout(() => void deleteTransferRecord(session), 15000);
+  res.setHeader("Content-Type", file.type);
+  res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
+  if (isDownload) {
+    const ext = file.type.split("/")[1] || "bin";
+    const name = session.hideFilename ? `asset.${ext}` : file.name;
+    res.setHeader("Content-Disposition", `attachment; filename="${encodeURIComponent(name)}"`);
   }
+
+  const shorten = session.oneTimeView || (session.selfDestruct && isDownload);
+  if (shorten && hasRedis()) {
+    const script = "local v=redis.call('GET',KEYS[1]); if v and (cjson.decode(v).generation or '')==ARGV[1] and redis.call('PTTL',KEYS[1])>15000 then return redis.call('PEXPIRE',KEYS[1],15000) end; return 0";
+    await redisCommand(["EVAL", script, 1, transferKey(session.id), session.generation || ""]);
+  }
+  if (shorten) {
+    session.expiresAt = Math.min(session.expiresAt, Date.now() + 15000);
+    setTimeout(() => {
+      deleteTransferRecord(session).catch(() => console.error("Transfer cleanup failed"));
+    }, 15000).unref();
+  }
+  res.end(payload);
 }
 
 async function removeTransfer(req: VercelRequest, res: VercelResponse, id: string) {
   const session = await getTransfer(id);
   if (!session) return res.status(404).json({ error: "Transfer not found" });
-  const body = await readJsonBody(req);
-  if (session.password && session.password !== String(body?.password || "")) {
-    return res.status(401).json({ error: "Incorrect password" });
-  }
+  const grant = await sessionGrant(req, session);
+  if (!grant?.owner) return res.status(403).json({ error: "Only the creator can delete this transfer." });
   await deleteTransferRecord(session);
   clearGrantCookie(res, id);
   return res.json({ success: true });
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  noStore(res);
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (req.method === "POST" && req.headers["sec-fetch-site"] === "cross-site") {
+    return res.status(403).json({ error: "Use the same-site share page." });
+  }
   try {
     const path = getPath(req);
 
@@ -556,6 +703,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (path[0] !== "share" || !path[1]) return res.status(404).json({ error: "Not found" });
     const id = path[1];
+    if (!/^[A-Za-z0-9_-]{3,64}$/.test(id)) return res.status(404).json({ error: "Not found" });
 
     if (req.method === "POST" && path[2] === "verify") return await verifyShare(req, res, id);
     if (req.method === "POST" && path[2] === "delete") return await removeTransfer(req, res, id);
@@ -564,6 +712,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     return res.status(404).json({ error: "Not found" });
   } catch (error) {
+    if (error instanceof PasswordServiceBusy) {
+      res.setHeader("Retry-After", "5");
+      return res.status(503).json({ error: "Busy. Try again shortly." });
+    }
     if (error instanceof BodyTooLarge) return res.status(413).json({ error: "Transfer too large. Try fewer or smaller files." });
     if (error instanceof Error && error.name === "TimeoutError") {
       return res.status(504).json({ error: "Storage timed out. Check the connection and try again." });

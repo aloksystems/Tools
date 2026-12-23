@@ -2,12 +2,14 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
-    match /profile_pics/{uid}.jpg {
-      allow read: if true;
-      allow write: if request.auth != null
-        && request.auth.uid == uid
+    match /profile_pics/{filename} {
+      allow get: if request.auth != null;
+      allow create, update: if request.auth != null
+        && filename == request.auth.uid + '.jpg'
+        && request.resource.size > 0
         && request.resource.size <= 2 * 1024 * 1024
-        && request.resource.contentType.matches('image/.*');
+        && request.resource.contentType == 'image/jpeg';
+      allow delete: if request.auth != null && filename == request.auth.uid + '.jpg';
     }
 
     match /{allPaths=**} {
