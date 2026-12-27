@@ -592,7 +592,12 @@
         return;
       }
       if (!res.ok || !res.data) {
-        if (res.status === 404 || res.status === 410) showExpired();
+        if (res.status === 404 || res.status === 410) {
+          if (res.data && res.data.error === 'Transfer expired') showExpired();
+          else if (res.data && res.data.error === 'Transfer not found') {
+            showUnavailable('This transfer could not be found. It may not have been saved correctly. Create a new transfer.');
+          } else showUnavailable();
+        }
         else showUnavailable();
         return;
       }
@@ -601,10 +606,11 @@
     }).catch(showUnavailable);
   }
 
-  function showUnavailable() {
+  function showUnavailable(message) {
     $('shareLoading').hidden = true;
     $('shareGate').hidden = true;
     $('shareUnavailable').hidden = false;
+    $('shareUnavailableMessage').textContent = message || 'Check your connection or try again in a moment.';
   }
 
   function showExpired() {

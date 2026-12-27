@@ -579,6 +579,11 @@ async function createTransfer(req: VercelRequest, res: VercelResponse) {
   };
 
   if (!(await saveTransfer(session))) return res.status(409).json({ error: "Slug already in use" });
+  const savedSession = await getTransfer(id);
+  if (!savedSession || savedSession.generation !== session.generation) {
+    await deleteTransferRecord(session);
+    return res.status(503).json({ error: "Storage could not confirm the transfer. Please try again." });
+  }
   await issueGrant(res, session, true);
   return res.json({ id, expiresAt, filesCount: stored.length });
 }
