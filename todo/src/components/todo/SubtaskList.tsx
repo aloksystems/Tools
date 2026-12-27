@@ -46,7 +46,6 @@ export default function SubtaskList({
 
   const handleAdd = async () => {
     const title = newSubtask.trim();
-    if (!title) return;
     const result = await onAdd(title);
     if (result.error) {
       addToast(result.error, "error");
@@ -57,7 +56,6 @@ export default function SubtaskList({
   };
 
   const handleUpdate = async (id: string, title: string) => {
-    if (!title.trim()) return;
     const result = await onUpdate(id, title.trim());
     if (result.error) {
       addToast(result.error, "error");
@@ -92,6 +90,7 @@ export default function SubtaskList({
               ref={editInputRef}
               type="text"
               value={editTitle}
+              maxLength={200}
               onChange={(e) => setEditTitle(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleUpdate(subtask.id, editTitle);
@@ -134,6 +133,7 @@ export default function SubtaskList({
             ref={inputRef}
             type="text"
             value={newSubtask}
+            maxLength={200}
             onChange={(e) => setNewSubtask(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") handleAdd();

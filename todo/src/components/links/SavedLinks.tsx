@@ -246,19 +246,15 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
   const validate = () => {
     const e: Record<number, string> = {};
     const cleanUrls = urls.map((url) => url.trim()).filter(Boolean);
-    if (cleanUrls.length === 0) {
-      e[0] = "URL is required";
-    } else {
-      urls.forEach((value, i) => {
-        const url = value.trim();
-        if (!url) return;
-        try {
-          new URL(url);
-        } catch {
-          e[i] = "Enter a valid URL";
-        }
-      });
-    }
+    urls.forEach((value, i) => {
+      const url = value.trim();
+      if (!url) return;
+      try {
+        new URL(url);
+      } catch {
+        e[i] = "Enter a valid URL";
+      }
+    });
     setErrors(e);
     return { errors: e, urls: cleanUrls };
   };

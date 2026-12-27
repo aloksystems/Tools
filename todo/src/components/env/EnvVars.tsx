@@ -9,7 +9,6 @@ import {
   Pencil,
   Trash2,
   FileCode2,
-  ShieldAlert,
   Upload,
   X,
 } from "lucide-react";
@@ -48,10 +47,12 @@ function parseEnvFile(text: string): { key: string; value: string; secret: boole
     const line = raw.trim();
     if (!line || line.startsWith("#")) continue;
     const eq = line.indexOf("=");
-    if (eq === -1) continue;
+    if (eq === -1) {
+      out.push({ key: "", value: raw, secret: false });
+      continue;
+    }
 
     const key = line.slice(0, eq).trim();
-    if (!key) continue;
 
     let value = line.slice(eq + 1).trim();
     if (
@@ -119,19 +120,9 @@ function EnvFormModal({ open, v, suggestedProject, existingProjects, onClose, on
     v ? toForm(v) : { ...EMPTY, project_name: suggestedProject }
   );
   const [submitting, setSubmitting] = useState(false);
-  const [errors, setErrors] = useState<{ project_name?: string; key?: string }>({});
-
-  const validate = () => {
-    const e: { project_name?: string; key?: string } = {};
-    if (!form.project_name.trim()) e.project_name = "Project name is required";
-    if (!form.key.trim()) e.key = "Variable name is required";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
 
   const handleSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!validate()) return;
     setSubmitting(true);
     const result = await onSubmit({
       project_name: form.project_name.trim(),
@@ -171,7 +162,6 @@ function EnvFormModal({ open, v, suggestedProject, existingProjects, onClose, on
                   <option key={p} value={p} />
                 ))}
               </datalist>
-              {errors.project_name && <p className="text-xs text-(--danger) mt-1.5">{errors.project_name}</p>}
             </>
           )}
         </div>
@@ -182,7 +172,6 @@ function EnvFormModal({ open, v, suggestedProject, existingProjects, onClose, on
             placeholder="e.g. API_KEY"
             value={form.key}
             onChange={(e) => set("key")(e.target.value)}
-            error={errors.key}
             autoFocus
           />
           <Input
@@ -235,10 +224,6 @@ function EnvImportModal({ open, existingProjects, onClose }: EnvImportModalProps
 
   const handleSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!project.trim()) {
-      setError("Enter a project name.");
-      return;
-    }
     if (!file) {
       setError("Choose a .env file.");
       return;
@@ -248,9 +233,10 @@ function EnvImportModal({ open, existingProjects, onClose }: EnvImportModalProps
     try {
       const entries = parseEnvFile(await file.text());
       let count = 0;
+      const projectName = project.trim();
       for (const entry of entries) {
         const res = await createVar({
-          project_name: project.trim(),
+          project_name: projectName,
           key: entry.key,
           value: entry.value,
           is_secret: entry.secret,
@@ -259,8 +245,8 @@ function EnvImportModal({ open, existingProjects, onClose }: EnvImportModalProps
       }
       addToast(
         count > 0
-          ? `Imported ${count} variable${count === 1 ? "" : "s"} into "${project.trim()}".`
-          : "No valid KEY=VALUE lines found in that file.",
+          ? `Imported ${count} variable${count === 1 ? "" : "s"}${projectName ? ` into "${projectName}"` : ""}.`
+          : "No data found in that file.",
         count > 0 ? "success" : "error"
       );
       if (count > 0) {
@@ -382,7 +368,7 @@ export default function EnvVars() {
       addToast(
         count > 0
           ? `Imported ${count} variable${count === 1 ? "" : "s"} into "${uploadProject}".`
-          : "No valid KEY=VALUE lines found in that file.",
+          : "No data found in that file.",
         count > 0 ? "success" : "error"
       );
     } catch {
@@ -468,11 +454,6 @@ export default function EnvVars() {
               <Plus size={16} /> New variable
             </Button>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2 rounded-lg bg-(--accent-soft)/40 border border-(--accent-soft) px-3 py-2 text-xs text-(--text-2) mb-4">
-          <ShieldAlert size={14} className="text-(--accent) shrink-0" />
-          Stored in your Supabase account and visible only to you. Mark secrets as sensitive to mask them.
         </div>
 
         {!loading && !error && (q || vars.length > 0) && (

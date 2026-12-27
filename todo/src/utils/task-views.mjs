@@ -4,7 +4,7 @@ export function getCompletedTasks(tasks) {
   return tasks.filter((task) => task.completed);
 }
 
-export function selectTasks(tasks, { view, filter, search, sort, activeProject, today }) {
+export function selectTasks(tasks, { view, filter, search, sort, activeProject, today, newestTaskId }) {
   let result = tasks.filter((task) => {
     if (activeProject && task.project !== activeProject) return false;
     const dueDate = task.due_date?.slice(0, 10) ?? "";
@@ -29,10 +29,13 @@ export function selectTasks(tasks, { view, filter, search, sort, activeProject, 
     );
   }
 
-  return result.slice().sort((a, b) => {
+  const sorted = result.slice().sort((a, b) => {
     if (sort === "alpha") return a.title.localeCompare(b.title);
     if (sort === "priority") return priorityWeight[b.priority] - priorityWeight[a.priority];
     if (sort === "due") return (a.due_date || "9999").localeCompare(b.due_date || "9999");
     return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
   });
+  const newestIndex = sorted.findIndex((task) => task.id === newestTaskId);
+  if (newestIndex <= 0) return sorted;
+  return [sorted[newestIndex], ...sorted.slice(0, newestIndex), ...sorted.slice(newestIndex + 1)];
 }

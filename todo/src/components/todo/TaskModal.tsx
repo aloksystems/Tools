@@ -53,9 +53,7 @@ export default function TaskModal({
 
   const validate = () => {
     const newErrors: { title?: string } = {};
-    if (!formData.title.trim()) {
-      newErrors.title = "Title is required";
-    } else if (formData.title.length > 200) {
+    if (formData.title.length > 200) {
       newErrors.title = "Title must be under 200 characters";
     }
     setErrors(newErrors);

@@ -64,7 +64,7 @@ export function useLinks() {
         .from("saved_links")
         .insert({
           user_id: user.id,
-          url: formData.urls[0],
+          url: formData.urls[0] ?? "",
           urls: formData.urls,
           title: formData.title,
           description: formData.description,

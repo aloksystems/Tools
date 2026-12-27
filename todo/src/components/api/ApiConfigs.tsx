@@ -165,18 +165,9 @@ function ConfigFormModal({ open, config, onClose, onSubmit }: ConfigFormModalPro
   const formKey = config?.id || "new";
   const [form, setForm] = useState<ApiConfigFormData>(() => toForm(config));
   const [submitting, setSubmitting] = useState(false);
-  const [errors, setErrors] = useState<{ provider_name?: string }>({});
-
-  const validate = () => {
-    const e: { provider_name?: string } = {};
-    if (!form.provider_name.trim()) e.provider_name = "Provider name is required";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
 
   const handleSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!validate()) return;
     setSubmitting(true);
     const result = await onSubmit({
       provider_name: form.provider_name.trim(),
@@ -206,7 +197,6 @@ function ConfigFormModal({ open, config, onClose, onSubmit }: ConfigFormModalPro
             placeholder="e.g. OpenAI, Anthropic, Groq"
             value={form.provider_name}
             onChange={(e) => set("provider_name")(e.target.value)}
-            error={errors.provider_name}
             autoFocus
           />
           <Input

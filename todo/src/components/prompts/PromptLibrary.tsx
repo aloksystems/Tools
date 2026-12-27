@@ -123,19 +123,9 @@ function PromptFormModal({ open, prompt, onClose, onSubmit }: PromptFormModalPro
   const formKey = prompt?.id || "new";
   const [form, setForm] = useState<PromptFormData>(() => toForm(prompt));
   const [submitting, setSubmitting] = useState(false);
-  const [errors, setErrors] = useState<{ title?: string; content?: string }>({});
-
-  const validate = () => {
-    const e: { title?: string; content?: string } = {};
-    if (!form.title.trim()) e.title = "Title is required";
-    if (!form.content.trim()) e.content = "Note content is required";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
 
   const handleSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!validate()) return;
     setSubmitting(true);
     const result = await onSubmit({
       title: form.title.trim(),
@@ -159,7 +149,6 @@ function PromptFormModal({ open, prompt, onClose, onSubmit }: PromptFormModalPro
             placeholder="e.g. Code review assistant"
             value={form.title}
             onChange={(e) => set("title")(e.target.value)}
-            error={errors.title}
             autoFocus
           />
           <Input
@@ -178,7 +167,6 @@ function PromptFormModal({ open, prompt, onClose, onSubmit }: PromptFormModalPro
             rows={6}
             className="w-full px-3 py-2 border border-(--border) rounded-lg text-sm bg-(--surface-2) resize-y font-mono focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
           />
-          {errors.content && <p className="text-xs text-(--danger) mt-1.5">{errors.content}</p>}
           <p className="form-hint">
             Tip: wrap variable names in double braces, e.g. <code className="font-mono">{'{{name}}'}</code>
           </p>

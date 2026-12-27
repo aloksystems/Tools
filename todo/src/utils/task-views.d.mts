@@ -15,5 +15,6 @@ export function selectTasks(
     sort: TaskSort;
     activeProject: string | null;
     today: string;
+    newestTaskId?: string | null;
   }
 ): Task[];

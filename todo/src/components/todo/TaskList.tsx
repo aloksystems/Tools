@@ -141,6 +141,7 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
   const [clearCompletedOpen, setClearCompletedOpen] = useState(false);
   const [subtaskDrafts, setSubtaskDrafts] = useState<string[]>([]);
   const [newTaskProjectName, setNewTaskProjectName] = useState("");
+  const [newestTaskId, setNewestTaskId] = useState<string | null>(null);
   const activeProject = initialProject;
   const [detail, setDetail] = useState<TaskFormData>({ title: "", description: "", priority: "medium", due_date: "" });
   const [reminders, setRemindersState] = useState<ReminderMap>({});
@@ -210,7 +211,8 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
     sort,
     activeProject,
     today: todayIso(),
-  }), [tasks, view, filter, search, sort, activeProject]);
+    newestTaskId,
+  }), [tasks, view, filter, search, sort, activeProject, newestTaskId]);
 
   const completedCount = getCompletedTasks(tasks).length;
   const done = visibleTasks.filter((t) => t.completed).length;
@@ -238,7 +240,6 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
   const submitQuickTask = async (event: FormEvent) => {
     event.preventDefault();
     const title = quickTitle.trim();
-    if (!title) return;
     const result = await createTask({
       title,
       description: "",
@@ -248,6 +249,7 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
     });
     if ("error" in result) addToast(result.error, "error");
     else {
+      setNewestTaskId(result.taskId);
       setQuickTitle("");
       addToast("Task created", "success");
       router.refresh();
@@ -310,7 +312,7 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
   };
 
   const saveDetail = async () => {
-    if (!editing || !detail.title.trim()) return;
+    if (!editing) return;
     const result = await updateTask(editing.id, {
       title: detail.title.trim(),
       description: detail.description.trim(),
@@ -351,20 +353,19 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
 
   const saveNewTask = async (event: FormEvent) => {
     event.preventDefault();
-    if (!detail.title.trim()) return;
-    if (detail.project === "__create_project__" && !newTaskProjectName.trim()) return;
     const result = await createTask({
       title: detail.title.trim(),
       description: detail.description.trim(),
       priority: detail.priority,
       due_date: detail.due_date || "",
-      project: detail.project === "__create_project__" ? newTaskProjectName.trim() : detail.project || undefined,
+      project: detail.project === "__create_project__" ? newTaskProjectName.trim() || undefined : detail.project || undefined,
     });
     if ("error" in result) {
       addToast(result.error, "error");
     } else {
+      setNewestTaskId(result.taskId);
       let subtaskFailed = false;
-      for (const title of subtaskDrafts.map((item) => item.trim()).filter(Boolean)) {
+      for (const title of subtaskDrafts.map((item) => item.trim())) {
         const subtaskResult = await addSubtask(result.taskId, title);
         if (subtaskResult.error) {
           addToast(`Task saved, but a subtask could not be added: ${subtaskResult.error}`, "error");
@@ -660,9 +661,9 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
             </div>
             <form onSubmit={saveNewTask}>
               <div className="panel-body">
-                <label className="field"><span className="field-label">Title</span><input autoFocus value={detail.title} onChange={(e) => setDetail({ ...detail, title: e.target.value })} maxLength={200} required placeholder="What needs to get done?" /></label>
+                <label className="field"><span className="field-label">Title</span><input autoFocus value={detail.title} onChange={(e) => setDetail({ ...detail, title: e.target.value })} maxLength={200} placeholder="What needs to get done?" /></label>
                 <label className="field"><span className="field-label">Notes</span><textarea value={detail.description} onChange={(e) => setDetail({ ...detail, description: e.target.value })} rows={4} placeholder="Add details…" /></label>
-                <label className="field"><span className="field-label">Project (optional)</span><select value={detail.project || ""} onChange={(e) => setDetail({ ...detail, project: e.target.value })}><option value="">Inbox</option>{projects.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}<option value="__create_project__">＋ Create a new project</option></select>{detail.project === "__create_project__" && <input className="project-name-input" value={newTaskProjectName} onChange={(e) => setNewTaskProjectName(e.target.value)} placeholder="New project name" maxLength={80} required />}</label>
+                <label className="field"><span className="field-label">Project (optional)</span><select value={detail.project || ""} onChange={(e) => setDetail({ ...detail, project: e.target.value })}><option value="">Inbox</option>{projects.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}<option value="__create_project__">＋ Create a new project</option></select>{detail.project === "__create_project__" && <input className="project-name-input" value={newTaskProjectName} onChange={(e) => setNewTaskProjectName(e.target.value)} placeholder="New project name" maxLength={80} />}</label>
                 <div className="field">
                   <span className="field-label">Subtasks</span>
                   <div className="subtask-draft-list">

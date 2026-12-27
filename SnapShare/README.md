@@ -6,7 +6,7 @@ Ephemeral file sharing with a self-destructing share link: optional password, ex
 
 - `index.html`, `style.css`, `script.js` — the live tool (served by Vercel along with the API).
 - Files are uploaded through `POST /api/blob-upload`. When `BLOB_READ_WRITE_TOKEN` is set they go to **Vercel Blob**; otherwise the bytes are embedded in the transfer record so the tool works with **zero configuration**.
-- Transfer metadata lives in **Upstash Redis** when `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` are set, otherwise in an in-memory map (per serverless instance).
+- Transfer metadata lives in **Upstash Redis** when `KV_REST_API_URL` / `KV_REST_API_TOKEN` (Vercel integration names) or the legacy `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` are set, otherwise in an in-memory map (per serverless instance).
 - Share links look like `…/SnapShare/#/s/<id>` and resolve on **any** device — a real, shareable URL.
 - The frontend talks to the Vercel API endpoints:
   - `POST /api/blob-upload` — upload raw file bytes (`x-filename` header carries the name)
@@ -24,8 +24,7 @@ Deploy this folder to Vercel. The `vercel.json` rewrite sends all non-API routes
 Deployment settings
 
 - `BLOB_READ_WRITE_TOKEN` — Vercel Blob token (recommended for large files)
-- `UPSTASH_REDIS_REST_URL` — Upstash Redis REST URL (recommended for multi-instance persistence)
-- `UPSTASH_REDIS_REST_TOKEN` — Upstash Redis REST token
+- `KV_REST_API_URL` and `KV_REST_API_TOKEN` — Upstash Redis REST URL and write token from the Vercel integration (recommended for multi-instance persistence)
 
 ## API base URL
 

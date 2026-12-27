@@ -7,7 +7,6 @@ import {
   Trash2,
   Lock,
   KeyRound,
-  ShieldCheck,
   AlertTriangle,
   Eye,
   EyeOff,
@@ -182,19 +181,9 @@ function VaultFormModal({ open, credential, onClose, onSubmit }: VaultFormModalP
   const formKey = credential?.id || "new";
   const [form, setForm] = useState<CredentialFormData>(() => toForm(credential));
   const [submitting, setSubmitting] = useState(false);
-  const [errors, setErrors] = useState<{ service?: string; password?: string }>({});
-
-  const validate = () => {
-    const e: { service?: string; password?: string } = {};
-    if (!form.service.trim()) e.service = "Service is required";
-    if (!credential && !form.password) e.password = "Password is required";
-    setErrors(e);
-    return Object.keys(e).length === 0;
-  };
 
   const handleSubmit = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!validate()) return;
     setSubmitting(true);
     const result = await onSubmit({
       service: form.service.trim(),
@@ -219,7 +208,6 @@ function VaultFormModal({ open, credential, onClose, onSubmit }: VaultFormModalP
             placeholder="e.g. GitHub, Stripe, Gmail"
             value={form.service}
             onChange={(e) => set("service")(e.target.value)}
-            error={errors.service}
             autoFocus
           />
           <Input
@@ -235,7 +223,6 @@ function VaultFormModal({ open, credential, onClose, onSubmit }: VaultFormModalP
           value={form.password}
           onChange={(v) => set("password")(v)}
           placeholder={credential ? "••••••••" : "Password"}
-          error={errors.password}
           hint={credential ? "Leave blank to keep the current password." : undefined}
         />
 
@@ -413,8 +400,8 @@ export default function Vault() {
             username: patch.username!,
             url: patch.url!,
             notes: patch.notes!,
-            encrypted_password: patch.encrypted_password!,
-            iv: patch.iv!,
+            encrypted_password: patch.encrypted_password ?? "",
+            iv: patch.iv ?? "",
           } satisfies CredentialInsert);
       return "error" in res && res.error ? { error: res.error } : {};
     } catch {
@@ -520,11 +507,6 @@ export default function Vault() {
               <Plus size={16} /> New credential
             </Button>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2 rounded-lg bg-(--accent-soft)/40 border border-(--accent-soft) px-3 py-2 text-xs text-(--text-2) mb-4">
-          <ShieldCheck size={14} className="text-(--accent) shrink-0" />
-          Encrypted with AES-GCM in your browser. Copied passwords auto-clear from the clipboard after 30 seconds.
         </div>
 
         {!loading && !credError && items.length > 0 && (

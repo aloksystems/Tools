@@ -5,7 +5,7 @@
 CREATE TABLE IF NOT EXISTS tasks (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  title TEXT NOT NULL CHECK (char_length(title) > 0 AND char_length(title) <= 200),
+  title TEXT NOT NULL CHECK (char_length(title) <= 200),
   description TEXT DEFAULT '',
   completed BOOLEAN NOT NULL DEFAULT false,
   priority TEXT NOT NULL DEFAULT 'medium' CHECK (priority IN ('low', 'medium', 'high')),
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS tasks (
 CREATE TABLE IF NOT EXISTS subtasks (
   id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
   task_id UUID NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
-  title TEXT NOT NULL CHECK (char_length(title) > 0 AND char_length(title) <= 200),
+  title TEXT NOT NULL CHECK (char_length(title) <= 200),
   completed BOOLEAN NOT NULL DEFAULT false,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );

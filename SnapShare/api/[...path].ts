@@ -47,8 +47,8 @@ async function checkPassword(session: TransferSession, password: string) {
  * When it is not, the file bytes are embedded in the transfer record itself
  * (base64) so the tool keeps working with zero extra configuration.
  *
- * Transfer metadata lives in Upstash Redis when UPSTASH_REDIS_REST_URL/TOKEN
- * are set, otherwise in an in-memory map (per serverless instance).
+ * Transfer metadata lives in Upstash Redis when its REST URL/token are set,
+ * otherwise in an in-memory map (per serverless instance).
  */
 
 export const config = {
@@ -132,8 +132,16 @@ interface ShareAccessGrant {
 const memoryTransfers = new Map<string, TransferSession>();
 const memoryGrants = new Map<string, ShareAccessGrant>();
 
+function redisConfig() {
+  return {
+    url: process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL,
+    token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
+  };
+}
+
 function hasRedis() {
-  return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
+  const { url, token } = redisConfig();
+  return Boolean(url && token);
 }
 
 function hasBlob() {
@@ -141,8 +149,8 @@ function hasBlob() {
 }
 
 async function redisCommand(command: unknown[]): Promise<any> {
-  const url = process.env.UPSTASH_REDIS_REST_URL as string;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN as string;
+  const { url, token } = redisConfig();
+  if (!url || !token) throw new Error("Redis is not configured");
   const res = await fetch(url, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },

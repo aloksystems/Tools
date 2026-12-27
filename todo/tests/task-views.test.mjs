@@ -54,6 +54,13 @@ test("Sort modes are applied without mutating the task collection", () => {
   assert.deepEqual(tasks.map((task) => task.id), originalOrder);
 });
 
+test("The newest task stays on top when another sort mode is selected", () => {
+  assert.deepEqual(
+    selectTasks(tasks, options("inbox", { sort: "alpha", newestTaskId: "1" })).map((task) => task.id),
+    ["1", "2", "4"]
+  );
+});
+
 test("Active and completed filters can narrow their view", () => {
   assert.deepEqual(selectTasks(tasks, options("completed", { filter: "active" })), []);
   assert.deepEqual(selectTasks(tasks, options("inbox", { filter: "completed" })), []);
