@@ -583,7 +583,7 @@
 
   /* ---------- share view ---------- */
   function openShare(id) {
-    api('/api/share/' + id).then(function (res) {
+    api('/api/share?id=' + encodeURIComponent(id)).then(function (res) {
       if (res.status === 401) {
         state.current = { id: id, passwordRequired: true };
         $('shareLoading').hidden = true;
@@ -644,7 +644,8 @@
   }
 
   function imageUrl(file) {
-    return API_BASE + '/api/share/' + state.current.id + '/image/' + file.id;
+    return API_BASE + '/api/share?id=' + encodeURIComponent(state.current.id)
+      + '&action=image&fileId=' + encodeURIComponent(file.id);
   }
 
   function displayName(file, index) {
@@ -735,7 +736,7 @@
     var file = record.files[state.activeIndex];
     if (!file) return;
     var a = document.createElement('a');
-    a.href = imageUrl(file) + '?download=true';
+    a.href = imageUrl(file) + '&download=true';
     a.download = displayName(file, state.activeIndex);
     document.body.appendChild(a);
     a.click();
@@ -747,7 +748,7 @@
     var record = state.current;
     if (!record) return;
     confirmDialog('Delete this transfer now? The link will stop working.', function () {
-      api('/api/share/' + record.id + '/delete', { method: 'POST', body: {} }).then(function (res) {
+      api('/api/share?id=' + encodeURIComponent(record.id) + '&action=delete', { method: 'POST', body: {} }).then(function (res) {
         if (res.ok) {
           toast('Transfer deleted');
           navigate('#/');
@@ -871,7 +872,7 @@
       var record = state.current;
       if (!record) return;
       var attempt = $('gatePassword').value;
-      api('/api/share/' + record.id + '/verify', {
+      api('/api/share?id=' + encodeURIComponent(record.id) + '&action=verify', {
         method: 'POST',
         body: { password: attempt }
       }).then(function (res) {

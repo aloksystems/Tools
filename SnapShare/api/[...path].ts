@@ -316,10 +316,15 @@ function expiryMinutes(expiry: unknown, customExpiryMinutes: unknown) {
 }
 
 function getPath(req: VercelRequest) {
-  return new URL(req.url || "/", `https://${req.headers.host || "localhost"}`)
-    .pathname.replace(/^\/api\/?/, "")
-    .split("/")
-    .filter(Boolean);
+  const url = new URL(req.url || "/", `https://${req.headers.host || "localhost"}`);
+  const path = url.pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean);
+  if (path[0] === "share" && path.length === 1 && url.searchParams.has("id")) {
+    path.push(url.searchParams.get("id") || "");
+    const action = url.searchParams.get("action");
+    if (action === "verify" || action === "delete") path.push(action);
+    if (action === "image") path.push("image", url.searchParams.get("fileId") || "");
+  }
+  return path;
 }
 
 class BodyTooLarge extends Error {}

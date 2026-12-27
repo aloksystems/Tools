@@ -11,10 +11,10 @@ Ephemeral file sharing with a self-destructing share link: optional password, ex
 - The frontend talks to the Vercel API endpoints:
   - `POST /api/blob-upload` — upload raw file bytes (`x-filename` header carries the name)
   - `POST /api/upload` — create transfer session
-  - `GET /api/share/:id` — read transfer; `401` means password required
-  - `POST /api/share/:id/verify` — unlock with password
-  - `GET /api/share/:id/image/:fileId` — serve file (`?download=true` to force download)
-  - `POST /api/share/:id/delete` — delete transfer
+  - `GET /api/share?id=<id>` — read transfer; `401` means password required
+  - `POST /api/share?id=<id>&action=verify` — unlock with password
+  - `GET /api/share?id=<id>&action=image&fileId=<fileId>` — serve file (`&download=true` to force download)
+  - `POST /api/share?id=<id>&action=delete` — delete transfer
 - History of created links is kept in `localStorage` (`snapshare_history`) for convenience only — no file data is stored locally.
 
 ## Deployment (Vercel)
