@@ -363,6 +363,104 @@
 }
 
 /* ============================================================
+   TOOL CONTENT
+   ============================================================ */
+.ec-seo-content {
+  width: min(960px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0;
+  color: var(--ec-text);
+  font-family: var(--ec-font);
+  line-height: 1.7;
+}
+
+.ec-seo-content h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  letter-spacing: -0.025em;
+}
+
+.ec-seo-content h3 {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+}
+
+.ec-seo-content p,
+.ec-seo-content li {
+  color: var(--ec-text-secondary);
+}
+
+.ec-seo-content p {
+  margin: 0.65rem 0;
+}
+
+.ec-seo-content ol {
+  display: grid;
+  gap: 0.45rem;
+  padding-left: 1.35rem;
+}
+
+.ec-seo-content details {
+  margin: 0.6rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ec-border);
+  border-radius: 12px;
+  background: var(--ec-surface);
+}
+
+.ec-seo-content summary {
+  color: var(--ec-text);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* ============================================================
+   RELATED TOOLS
+   ============================================================ */
+.ec-related {
+  padding: clamp(2rem, 5vw, 3rem) 0;
+  border-top: 1px solid var(--ec-border);
+  background: var(--ec-bg);
+  font-family: var(--ec-font);
+  color: var(--ec-text);
+}
+
+.ec-related h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  letter-spacing: -0.025em;
+}
+
+.ec-related-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 0.75rem;
+}
+
+.ec-related-links a {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ec-border);
+  border-radius: 12px;
+  background: var(--ec-surface);
+  color: var(--ec-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.ec-related-links a:hover,
+.ec-related-links a:focus-visible {
+  color: var(--ec-brand-strong);
+  border-color: var(--ec-brand);
+  background: var(--ec-brand-soft);
+}
+
+/* ============================================================
    FOOTER
    ============================================================ */
 .ec-footer {

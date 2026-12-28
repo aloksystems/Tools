@@ -36,6 +36,61 @@ test("homepage has useful tool links in its initial HTML", () => {
   assert.ok(directory.includes("Popular tools"));
 });
 
+test("HTML sitemap lists every sitemap URL and has a footer entry point", () => {
+  const directory = read("all-tools.html");
+  const expected = pages
+    .map(address => new URL(address).pathname)
+    .filter(path => path !== "/" && path !== "/all-tools.html")
+    .sort();
+  const listed = [...directory.matchAll(/<li><a href="([^"]+)"/g)]
+    .map(match => match[1])
+    .sort();
+  assert.deepEqual(listed, expected);
+  assert.ok(read("index.html").includes('href="./all-tools.html">All tools</a>'));
+  assert.ok(read("site-chrome.js").includes('resolveSibling("all-tools.html")'));
+});
+
+test("popular tool pages include useful guidance after the tool", () => {
+  const priorityPages = [
+    "qr-generator/index.html",
+    "image-compressor/index.html",
+    "pdf-tools/Merge-PDF/index.html",
+    "age-calculator/index.html",
+    "tempmail/index.html",
+    "unit-converter/index.html",
+    "image-converter/index.html",
+    "image-editor/index.html",
+    "image-pixel-resizer/index.html",
+    "image-to-text/index.html",
+    "thumbnail-downloader/index.html",
+    "pdf-tools/PDF-to-JPG/index.html",
+    "pdf-tools/Pdf-Size-Reducer/index.html",
+    "pdf-tools/Crop-PDF/index.html",
+    "pdf-tools/Split-PDF/index.html",
+  ];
+  for (const path of priorityPages) {
+    const html = read(path);
+    assert.match(html, /<section class="ec-seo-content"/, path);
+    const guideStart = html.search(/QUICK GUIDE/i);
+    const content = guideStart >= 0
+      ? html.slice(guideStart, html.indexOf("</main>", guideStart))
+      : html.match(/<section class="ec-seo-content"[\s\S]*?<\/section>/i)[0];
+    const words = content.replace(/<[^>]*>/g, " ").match(/\b[\w’'-]+\b/g) || [];
+    assert.ok(words.length >= 250, `${path} has only ${words.length} words of tool guidance`);
+  }
+});
+
+test("shared related-tool links resolve to existing pages", () => {
+  const chrome = read("site-chrome.js");
+  const links = [...chrome.matchAll(/\["([^"]+)",\s*"[^"]+"\]/g)].map(match => match[1]);
+  assert.ok(links.length >= 24);
+  assert.match(chrome, /document\.body\.appendChild\(relatedTools\)/);
+  for (const path of links) {
+    const file = path.endsWith("/") ? path + "index.html" : path;
+    assert.ok(existsSync(new URL("../" + file, import.meta.url)), path);
+  }
+});
+
 test("sitemap, social previews, headings and navigation", () => {
   assert.ok(pages.length);
   assert.equal(new Set(pages).size, pages.length);

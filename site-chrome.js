@@ -230,11 +230,117 @@
             '</svg>' +
             '<span>@elseaiofficial</span>' +
           '</a>' +
-          '<p class="ec-policies"><a href="' + resolveSibling("privacy/") + '">Privacy</a> <a href="' + resolveSibling("terms/") + '">Terms</a></p>' +
+          '<p class="ec-policies"><a href="' + resolveSibling("all-tools.html") + '">All tools</a> <a href="' + resolveSibling("privacy/") + '">Privacy</a> <a href="' + resolveSibling("terms/") + '">Terms</a></p>' +
           '<p class="ec-footer-copy">\u00A9 ' + new Date().getFullYear() + ' ElseAI Tools. All rights reserved.</p>' +
         '</div>' +
       '</div>';
     return footer;
+  }
+
+  function buildRelatedTools() {
+    var path = location.pathname.toLowerCase();
+    var groups = [
+      {
+        match: /\/pdf-tools\//,
+        links: [
+          ["pdf-tools/Merge-PDF/", "Merge PDFs"],
+          ["pdf-tools/Pdf-Size-Reducer/", "Compress PDF"],
+          ["pdf-tools/Split-PDF/", "Split PDF"],
+          ["pdf-tools/PDF-to-JPG/", "PDF to Images"],
+          ["pdf-tools/Crop-PDF/", "Crop PDF"],
+          ["pdf-tools/Protect-PDF/", "Protect PDF"]
+        ]
+      },
+      {
+        match: /\/(image-tools|image-studio|image-compressor|image-converter|image-editor|image-pixel-resizer|image-to-text)\//,
+        links: [
+          ["image-compressor/", "Image Compressor"],
+          ["image-converter/", "Image Converter"],
+          ["image-pixel-resizer/", "Image Pixel Resizer"],
+          ["image-editor/", "Image Editor"],
+          ["image-to-text/", "Image to Text"],
+          ["image-studio/batch-crop.html", "Batch Crop to Ratio"]
+        ]
+      },
+      {
+        match: /\/(utilities|unit-converter|age-calculator|work-hour|count|number-count)\//,
+        links: [
+          ["unit-converter/", "Unit Converter"],
+          ["age-calculator/", "Age Calculator"],
+          ["work-hour/", "Work Hours Calculator"],
+          ["utilities/bmi-calculator.html", "BMI Calculator"],
+          ["count/", "Word Counter"],
+          ["number-count/", "Number Counter"]
+        ]
+      },
+      {
+        match: /\/(tempmail|privacy-tools)\//,
+        links: [
+          ["tempmail/", "Temporary Email"],
+          ["privacy-tools/", "Privacy Tools"],
+          ["privacy-tools/password-generator.html", "Password Generator"],
+          ["privacy-tools/file-hash.html", "File Hash"],
+          ["privacy-tools/exif-remover.html", "EXIF Remover"],
+          ["text-tools/", "Text Tools"]
+        ]
+      },
+      {
+        match: /\/(developer|text-tools)\//,
+        links: [
+          ["developer/json-formatter.html", "JSON Formatter"],
+          ["developer/markdown-table.html", "Markdown Table Generator"],
+          ["developer/url-encoder.html", "URL Encoder"],
+          ["text-tools/", "Text Tools"],
+          ["developer/html-formatter.html", "HTML Formatter"],
+          ["privacy-tools/text-redactor.html", "Text Redactor"]
+        ]
+      },
+      {
+        match: /\/social-tools\//,
+        links: [
+          ["social-tools/hashtag-formatter.html", "Hashtag Formatter"],
+          ["social-tools/caption-formatter.html", "Caption Formatter"],
+          ["social-tools/thread-splitter.html", "Thread Splitter"],
+          ["social-tools/social-character-counter.html", "Social Character Counter"],
+          ["social-tools/youtube-thumbnail-image.html", "YouTube Thumbnail Maker"],
+          ["thumbnail-downloader/", "YouTube Thumbnail Downloader"]
+        ]
+      }
+    ];
+    var fallback = [
+      ["qr-generator/", "QR Code Generator"],
+      ["image-compressor/", "Image Compressor"],
+      ["pdf-tools/Merge-PDF/", "Merge PDFs"],
+      ["age-calculator/", "Age Calculator"],
+      ["unit-converter/", "Unit Converter"],
+      ["tempmail/", "Temporary Email"]
+    ];
+    var group = groups.find(function (item) { return item.match.test(path); });
+    var links = (group ? group.links : fallback).filter(function (item) {
+      return new URL(item[0], siteRoot).pathname.toLowerCase() !== path;
+    }).slice(0, 6);
+    if (!links.length) return null;
+
+    var section = document.createElement("section");
+    section.className = "ec-related";
+    section.setAttribute("aria-labelledby", "ec-related-title");
+    var container = document.createElement("div");
+    container.className = "ec-container";
+    var heading = document.createElement("h2");
+    heading.id = "ec-related-title";
+    heading.textContent = "Related tools";
+    var nav = document.createElement("nav");
+    nav.className = "ec-related-links";
+    nav.setAttribute("aria-label", "Related tools");
+    links.forEach(function (item) {
+      var link = document.createElement("a");
+      link.href = resolveSibling(item[0]);
+      link.textContent = item[1];
+      nav.appendChild(link);
+    });
+    container.append(heading, nav);
+    section.appendChild(container);
+    return section;
   }
 
   function decorateTool(link) {
@@ -405,7 +511,11 @@
     } else {
       document.body.insertBefore(header, first);
     }
-    if (!isHomepage()) document.body.appendChild(buildFooter());
+    if (!isHomepage()) {
+      var relatedTools = buildRelatedTools();
+      if (relatedTools) document.body.appendChild(relatedTools);
+      document.body.appendChild(buildFooter());
+    }
 
     if (isHomepage()) {
       header.querySelector(".ec-search input").id = "search-input";
