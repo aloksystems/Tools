@@ -42,7 +42,7 @@ test("HTML sitemap lists every sitemap URL and has a footer entry point", () => 
     .map(address => new URL(address).pathname)
     .filter(path => path !== "/" && path !== "/all-tools.html")
     .sort();
-  const listed = [...directory.matchAll(/<li><a href="([^"]+)"/g)]
+  const listed = [...directory.matchAll(/<a class="tool-card-link" data-tool-link href="([^"]+)"/g)]
     .map(match => match[1])
     .sort();
   assert.deepEqual(listed, expected);
@@ -89,6 +89,59 @@ test("shared related-tool links resolve to existing pages", () => {
     const file = path.endsWith("/") ? path + "index.html" : path;
     assert.ok(existsSync(new URL("../" + file, import.meta.url)), path);
   }
+});
+
+test("directory search matches multiple terms and clears category state", () => {
+  const input = {
+    value: "pdf merge",
+    addEventListener(event, handler) {
+      this.handler = handler;
+    },
+  };
+  const count = { textContent: "" };
+  const emptyState = { hidden: true };
+  const categoryCount = { textContent: "" };
+  const cards = [
+    { dataset: { search: "Merge PDFs combine documents" }, textContent: "", hidden: false },
+    { dataset: { search: "QR Code Generator" }, textContent: "", hidden: false },
+  ];
+  const category = {
+    hidden: false,
+    querySelectorAll: () => cards.filter(card => !card.hidden),
+    querySelector: () => categoryCount,
+  };
+  const categoryLink = {
+    dataset: { categoryJump: "category-pdf-tools" },
+    hidden: false,
+  };
+  const elements = {
+    "all-tools-query": input,
+    "all-tools-count": count,
+    "all-tools-empty": emptyState,
+    "category-pdf-tools": category,
+  };
+  const document = {
+    getElementById: id => elements[id] || null,
+    querySelectorAll: selector => selector === ".all-tools-card" ? cards : [category],
+  };
+  const querySelectorAll = document.querySelectorAll.bind(document);
+  document.querySelectorAll = selector => {
+    if (selector === ".all-tools-card") return cards;
+    if (selector === ".all-tools-category") return [category];
+    if (selector === "[data-category-jump]") return [categoryLink];
+    return querySelectorAll(selector);
+  };
+
+  runInNewContext(read("all-tools.js"), { document });
+  assert.equal(cards[0].hidden, false);
+  assert.equal(cards[1].hidden, true);
+  assert.equal(count.textContent, "1 matching tool");
+
+  input.value = "no matching item";
+  input.handler();
+  assert.equal(category.hidden, true);
+  assert.equal(categoryLink.hidden, true);
+  assert.equal(emptyState.hidden, false);
 });
 
 test("sitemap, social previews, headings and navigation", () => {

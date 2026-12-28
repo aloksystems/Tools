@@ -49,7 +49,7 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function pageTitle(url) {
+function pageInfo(url) {
   const relative = decodeURIComponent(url.pathname.slice(1));
   const file = relative.endsWith("/")
     ? join(root, relative, "index.html")
@@ -60,14 +60,22 @@ function pageTitle(url) {
   const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
   const title = heading || html.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
   if (!title) throw new Error(`Page has no title: ${url.href}`);
-  return decodeEntities(title.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim());
+  const description = html.match(/<meta\s+name="description"[^>]*content="([^"]+)"/i)?.[1];
+  return {
+    title: decodeEntities(title.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim()),
+    description: decodeEntities(description || ""),
+  };
+}
+
+function categoryId(category) {
+  return `category-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
 
 for (const url of urls) {
   const firstPathSegment = url.pathname.split("/")[1];
   const category = categories[firstPathSegment] || "Standalone tools";
   if (!groups.has(category)) groups.set(category, []);
-  groups.get(category).push({ href: url.pathname, title: pageTitle(url) });
+  groups.get(category).push({ href: url.pathname, ...pageInfo(url) });
 }
 
 const order = [
@@ -90,14 +98,29 @@ const order = [
 const sections = [...groups.entries()]
   .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b))
   .map(([category, entries]) => {
-    const links = entries.map(({ href, title }) =>
-      `        <li><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></li>`,
+    const id = categoryId(category);
+    const cards = entries.map(({ href, title, description }) =>
+      `          <article class="tool-card all-tools-card" data-search="${escapeHtml(`${title} ${description}`)}">\n` +
+      `            <a class="tool-card-link" data-tool-link href="${escapeHtml(href)}">\n` +
+      `              <h3 class="tool-title">${escapeHtml(title)}</h3>\n` +
+      `              <p class="tool-desc">${escapeHtml(description)}</p>\n` +
+      `            </a>\n` +
+      `          </article>`,
     ).join("\n");
-    return `      <section class="all-tools-category" aria-label="${escapeHtml(category)}">\n` +
-      `        <h2>${escapeHtml(category)}</h2>\n` +
-      `        <ul>\n${links}\n        </ul>\n` +
+    return `      <section class="category-section all-tools-category" id="${id}" aria-labelledby="${id}-title">\n` +
+      `        <div class="category-section-head">\n` +
+      `          <h2 class="category-section-title" id="${id}-title">${escapeHtml(category)}</h2>\n` +
+      `          <span class="category-section-count" data-category-count>${entries.length} ${entries.length === 1 ? "tool" : "tools"}</span>\n` +
+      `        </div>\n` +
+      `        <div class="tools-grid">\n${cards}\n        </div>\n` +
       `      </section>`;
   }).join("\n");
+const categoryLinks = [...groups.entries()]
+  .sort(([a], [b]) => order.indexOf(a) - order.indexOf(b))
+  .map(([category, entries]) =>
+    `        <a class="all-tools-category-link" href="#${categoryId(category)}" data-category-jump="${categoryId(category)}">` +
+    `${escapeHtml(category)} <span>${entries.length}</span></a>`,
+  ).join("\n");
 
 const page = `<!doctype html>
 <html lang="en" data-theme="light">
@@ -105,10 +128,13 @@ const page = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fafc">
   <title>All Tools Directory | ElseAI Tools</title>
   <meta name="description" content="Browse ElseAI's free online tools by category, with direct links to calculators, PDF and image tools, developer utilities, and more.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <link rel="canonical" href="${origin}/all-tools.html">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/logo/favicon-64.png">
+  <link rel="preload" as="font" href="./assets/fonts/dm-sans-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ElseAI Tools">
   <meta property="og:title" content="All Tools Directory | ElseAI Tools">
@@ -119,30 +145,74 @@ const page = `<!doctype html>
   <meta name="twitter:title" content="All Tools Directory | ElseAI Tools">
   <meta name="twitter:description" content="Browse free online tools by category, with direct links to every listed tool.">
   <meta name="twitter:image" content="${origin}/assets/logo/og-image.png">
-  <link rel="stylesheet" href="./site-chrome.css">
-  <script src="./site-chrome.js" defer></script>
-  <style>
-    .all-tools-page { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 48px 0 72px; }
-    .all-tools-page h1 { margin: 0; color: var(--ec-text); font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; }
-    .all-tools-intro { max-width: 720px; margin: 12px 0 32px; color: var(--ec-text-secondary); }
-    .all-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 24px; }
-    .all-tools-category { padding: 20px; border: 1px solid var(--ec-border); border-radius: 16px; background: var(--ec-surface); }
-    .all-tools-category h2 { margin: 0 0 12px; color: var(--ec-text); font-size: 1.1rem; }
-    .all-tools-category ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
-    .all-tools-category a { display: block; padding: 6px 8px; border-radius: 8px; color: var(--ec-text-secondary); text-decoration: underline; text-decoration-color: var(--ec-border-strong); text-underline-offset: 3px; overflow-wrap: anywhere; }
-    .all-tools-category a:hover, .all-tools-category a:focus-visible { color: var(--ec-brand-strong); background: var(--ec-brand-soft); }
-  </style>
+  <link rel="stylesheet" href="./site-chrome.css?v=6" data-ec-chrome>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./all-tools.css">
+  <script src="./theme-init.js"></script>
+  <script src="./site-chrome.js?v=6" defer></script>
+  <script src="./all-tools.js" defer></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ElseAI","item":"${origin}/"},{"@type":"ListItem","position":2,"name":"All tools","item":"${origin}/all-tools.html"}]}
   </script>
 </head>
 <body>
-  <main class="all-tools-page">
-    <h1>All Tools</h1>
-    <p class="all-tools-intro">Browse the ElseAI toolbox by category. Each link opens a dedicated tool or collection page.</p>
-    <div class="all-tools-grid">
+  <a class="skip-link" href="#all-tools-search">Skip to tools</a>
+  <main class="all-tools-main">
+    <section class="container intro all-tools-hero" aria-labelledby="all-tools-title">
+      <div class="feature">
+        <p class="intro-label">ElseAI Tools</p>
+        <h1 id="all-tools-title">Find the right tool.</h1>
+        <p class="intro-copy">Browse free tools by category, or search for the task you need to get done.</p>
+        <nav aria-label="Directory shortcuts">
+          <a href="#all-tools-search">Search tools</a>
+          <a href="#all-tools-categories">Browse categories</a>
+        </nav>
+        <svg viewBox="0 0 360 240" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="#fff" opacity=".24">
+            <ellipse cx="180" cy="120" rx="170" ry="76"/>
+            <ellipse cx="180" cy="120" rx="145" ry="104" stroke-dasharray="4 7"/>
+          </g>
+          <rect x="83" y="46" width="160" height="132" rx="18" fill="#fff"/>
+          <rect x="101" y="67" width="89" height="10" rx="5" fill="#dbe4ff"/>
+          <rect x="101" y="87" width="116" height="8" rx="4" fill="#e9edfb"/>
+          <rect x="101" y="106" width="103" height="8" rx="4" fill="#e9edfb"/>
+          <rect x="101" y="130" width="57" height="28" rx="8" fill="#bcffdb"/>
+          <circle cx="225" cy="146" r="44" fill="#eee5ff" stroke="#fff" stroke-width="8"/>
+          <circle cx="225" cy="146" r="21" stroke="#3634aa" stroke-width="9"/>
+          <path d="m241 162 25 25" stroke="#3634aa" stroke-width="11" stroke-linecap="round"/>
+          <path d="M72 25v24m-12-12h24M292 50v18m-9-9h18" stroke="#ffdf73" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <nav class="all-tools-category-nav" aria-label="Jump to a tool category">
+${categoryLinks}
+      </nav>
+    </section>
+
+    <section class="section all-tools-directory" id="all-tools-categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">All Tools</h2>
+            <p class="section-subtitle">Explore the directory or filter by name and task.</p>
+          </div>
+          <span class="results-count" id="all-tools-count" role="status" aria-live="polite">${urls.length} tools in ${groups.size} categories</span>
+        </div>
+        <div class="all-tools-search-wrap" id="all-tools-search">
+          <label class="visually-hidden" for="all-tools-query">Search tools by name or task</label>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>
+          </svg>
+          <input id="all-tools-query" type="search" placeholder="Search tools by name or task..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="category-sections all-tools-sections" id="all-tools-sections">
 ${sections}
-    </div>
+        </div>
+        <div class="no-results" id="all-tools-empty" hidden>
+          <h3>No matching tools</h3>
+          <p>Try a different search term or choose a category above.</p>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
