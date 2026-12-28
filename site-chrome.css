@@ -87,6 +87,7 @@
 .ec-brand {
   display: inline-flex;
   align-items: center;
+  min-height: 48px;
   gap: 0.7rem;
   flex-shrink: 0;
   text-decoration: none;
@@ -678,6 +679,7 @@
   .ec-header .ec-header-inner { width: calc(100% - 24px); gap: 6px; }
   .ec-header .ec-brand { gap: 5px; }
   .ec-brand--top, .ec-brand--bottom { font-size: 15px; }
+  .ec-policies a { min-width: 48px; }
 }
 
 /* Collection pages and related tools */

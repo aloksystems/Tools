@@ -148,6 +148,9 @@ select {
   left: 12px;
   top: -100px;
   z-index: 2000;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
   padding: 10px 16px;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -698,6 +701,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 48px;
   gap: 1rem;
   padding: 0.7rem 0.95rem;
   border-radius: var(--radius);
@@ -1684,5 +1688,16 @@ body:has(.skip-link + main)::before { content:""; display:block; height:calc(var
   .privacy-section, .faq-section, .feedback-section {
     content-visibility:auto;
     contain-intrinsic-block-size:auto 520px;
+  }
+  .sidebar-cat, .sidebar-link, .sidebar-coffee { min-height:48px; }
+}
+
+@media (max-width: 640px) {
+  .support-link, .footer-social, .feature a, .form-note a, .jump-tools {
+    min-height:48px;
+  }
+  .feature a, .form-note a, .jump-tools {
+    display:inline-flex;
+    align-items:center;
   }
 }
