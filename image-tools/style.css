@@ -555,7 +555,7 @@ input {
   border: 1px solid var(--image-border);
   border-radius: 20px;
   background: var(--image-surface);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
