@@ -56,6 +56,15 @@
     document.head.appendChild(link);
   }
 
+  function ensureAhrefsAnalytics() {
+    if (document.querySelector('script[src="https://analytics.ahrefs.com/analytics.js"][data-key="4Eo2E4lkhPMinherh9Ktkg"]')) return;
+    var script = document.createElement("script");
+    script.src = "https://analytics.ahrefs.com/analytics.js";
+    script.async = true;
+    script.dataset.key = "4Eo2E4lkhPMinherh9Ktkg";
+    document.head.appendChild(script);
+  }
+
   function ensureAfterHoursWidget() {
     var script = document.querySelector('script[src="https://afterhours.vynorix.in/widget.js"][data-widget-key="wk_0de6cb16046bd6bae4781f1b"]');
     if (!script) {
@@ -383,6 +392,7 @@
     if (document.querySelector("[data-ec-header]")) return;
 
     ensureStylesheet();
+    ensureAhrefsAnalytics();
     ensureAfterHoursWidget();
     applyStoredTheme();
     if (!isHomepage()) removeLegacyChrome();
