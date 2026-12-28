@@ -68,8 +68,11 @@
 
     function positionWidget() {
       document.querySelectorAll('body > div[style*="position:fixed"][style*="z-index:2147483000"]').forEach(function (host) {
-        host.style.right = "32px";
-        host.style.bottom = "32px";
+        host.style.position = "fixed";
+        host.style.left = "auto";
+        host.style.top = "auto";
+        host.style.right = "24px";
+        host.style.bottom = "24px";
       });
     }
 

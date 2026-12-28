@@ -636,10 +636,10 @@ svg {
 
 .faq-section summary {
     width: 100%;
-    margin: 4px 0;
-    padding: 14px 12px;
+    margin: 0;
+    padding: 14px 16px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 0;
     cursor: pointer;
     font-size: .92rem;
     font-weight: 700;
