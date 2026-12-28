@@ -57,21 +57,26 @@
   }
 
   function ensureAfterHoursWidget() {
-    if (document.querySelector('script[src="https://afterhours.vynorix.in/widget.js"][data-widget-key="wk_0de6cb16046bd6bae4781f1b"]')) return;
-    var script = document.createElement("script");
-    script.src = "https://afterhours.vynorix.in/widget.js";
-    script.async = true;
-    script.dataset.widgetKey = "wk_0de6cb16046bd6bae4781f1b";
-    document.body.appendChild(script);
+    var script = document.querySelector('script[src="https://afterhours.vynorix.in/widget.js"][data-widget-key="wk_0de6cb16046bd6bae4781f1b"]');
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://afterhours.vynorix.in/widget.js";
+      script.async = true;
+      script.dataset.widgetKey = "wk_0de6cb16046bd6bae4781f1b";
+      document.body.appendChild(script);
+    }
 
-    if (window.MutationObserver) {
-      var observer = new MutationObserver(function () {
-        document.querySelectorAll('body > div[style*="position:fixed"][style*="z-index:2147483000"]').forEach(function (host) {
-          host.style.right = "24px";
-          host.style.bottom = "24px";
-        });
+    function positionWidget() {
+      document.querySelectorAll('body > div[style*="position:fixed"][style*="z-index:2147483000"]').forEach(function (host) {
+        host.style.right = "32px";
+        host.style.bottom = "32px";
       });
-      observer.observe(document.body, { childList: true, subtree: false });
+    }
+
+    positionWidget();
+    if (window.MutationObserver && !window.__elseaiWidgetPositionObserver) {
+      window.__elseaiWidgetPositionObserver = new MutationObserver(positionWidget);
+      window.__elseaiWidgetPositionObserver.observe(document.body, { childList: true, subtree: false });
     }
   }
 

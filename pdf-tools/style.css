@@ -497,7 +497,7 @@ svg {
     color: var(--muted);
     font-size: .85rem;
     line-height: 1.55;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
 }
 
@@ -636,12 +636,14 @@ svg {
 
 .faq-section summary {
     width: 100%;
+    margin: 4px 0;
     padding: 14px 12px;
+    border: 1px solid transparent;
     border-radius: 10px;
     cursor: pointer;
     font-size: .92rem;
     font-weight: 700;
-    transition: background-color .16s ease, color .16s ease;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
 }
 
 .faq-section summary::marker {
@@ -650,6 +652,7 @@ svg {
 
 .faq-section summary:hover {
     background: var(--surface-soft);
+    border-color: var(--line);
     color: var(--brand-deep);
 }
 
