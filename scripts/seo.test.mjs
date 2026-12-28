@@ -25,6 +25,17 @@ test("catalogue actions have local icons and matching favicons", () => {
 });
 const localFile = url => decodeURIComponent(url.pathname.slice(1)).replace(/(^|\/)$/, "$1index.html");
 
+test("homepage has useful tool links in its initial HTML", () => {
+  const html = read("index.html");
+  const directory = html.split('<div class="category-sections" id="category-sections">')[1]
+    ?.split('<div class="no-results"')[0];
+  assert.ok(directory, "initial tool directory");
+  for (const path of ["qr-generator", "age-calculator", "unit-converter", "image-compressor", "pdf-tools", "tempmail"]) {
+    assert.ok(directory.includes(`href="./${path}/"`), path);
+  }
+  assert.ok(directory.includes("Popular tools"));
+});
+
 test("sitemap, social previews, headings and navigation", () => {
   assert.ok(pages.length);
   assert.equal(new Set(pages).size, pages.length);
