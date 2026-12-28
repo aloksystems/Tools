@@ -153,10 +153,6 @@ class ToolsApp {
 
   categoryCount(category) {
     if (category === "all") return this.toolCount(this.projects);
-    const matchingCollection = this.projects.find((p) =>
-      normalize(p.name) === normalize(category)
-    );
-    if (matchingCollection) return this.toolCount([matchingCollection]);
     return this.toolCount(this.projects.filter((p) => p.category === category));
   }
 
@@ -419,7 +415,7 @@ class ToolsApp {
       ? `<img class="tool-icon-img" src="${escapeHtml(project.logo)}" alt="" loading="${project.actions || project.catalogue ? "eager" : "lazy"}" decoding="async" width="42" height="42" />`
       : glyph;
     if (project.actions || project.catalogue) {
-      const hint = project.catalogue ? "App catalogue" : this.categoryCount(project.name) + " tools";
+      const hint = project.catalogue ? "App catalogue" : this.categoryCount(project.category) + " tools";
       return `<a class="collection-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener">
         <span class="tool-icon has-logo" aria-hidden="true">${iconMarkup}</span>
         <span>${escapeHtml(title)}<small>${hint}</small></span>
