@@ -56,6 +56,15 @@
     document.head.appendChild(link);
   }
 
+  function ensureAfterHoursWidget() {
+    if (document.querySelector('script[src="https://afterhours.vynorix.in/widget.js"][data-widget-key="wk_0de6cb16046bd6bae4781f1b"]')) return;
+    var script = document.createElement("script");
+    script.src = "https://afterhours.vynorix.in/widget.js";
+    script.async = true;
+    script.dataset.widgetKey = "wk_0de6cb16046bd6bae4781f1b";
+    document.body.appendChild(script);
+  }
+
   function applyStoredTheme() {
     try {
       var saved = localStorage.getItem(THEME_KEY);
@@ -356,6 +365,7 @@
     if (document.querySelector("[data-ec-header]")) return;
 
     ensureStylesheet();
+    ensureAfterHoursWidget();
     applyStoredTheme();
     if (!isHomepage()) removeLegacyChrome();
 
