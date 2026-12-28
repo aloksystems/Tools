@@ -54,12 +54,6 @@
         return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
     }
 
-    function lockIconSvg() {
-        return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
-    }
-
-
-
     function readStorage(key, fallback) {
         try {
             var v = localStorage.getItem(key);
@@ -142,10 +136,6 @@
             card.dataset.toolId = tool.id;
             card.dataset.search = [tool.title, tool.description, getCategoryLabel(tool.category), (tool.keywords || []).join(' ')].join(' ').toLowerCase();
 
-            var tags = (tool.keywords || []).slice(0, 3).map(function (kw) {
-                return '<span class="tool-tag">' + kw + '</span>';
-            }).join('');
-
             var popularBadge = isPopular
                 ? '<span class="popular-label" style="--cat-color:' + color.raw + ';--cat-color-light:' + color.rawLight + '">Popular</span>'
                 : '';
@@ -165,11 +155,6 @@
                         '</div>' +
                         '<div class="tool-card-desc">' + tool.description + '</div>' +
                     '</div>' +
-                    '<div class="tool-card-tags">' + tags + '</div>' +
-                '</div>' +
-                '<div class="tool-card-footer">' +
-                    lockIconSvg() +
-                    '<span>Local processing</span>' +
                 '</div>';
 
             card.addEventListener('click', function () {

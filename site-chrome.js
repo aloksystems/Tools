@@ -63,6 +63,16 @@
     script.async = true;
     script.dataset.widgetKey = "wk_0de6cb16046bd6bae4781f1b";
     document.body.appendChild(script);
+
+    if (window.MutationObserver) {
+      var observer = new MutationObserver(function () {
+        document.querySelectorAll('body > div[style*="position:fixed"][style*="z-index:2147483000"]').forEach(function (host) {
+          host.style.right = "24px";
+          host.style.bottom = "24px";
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: false });
+    }
   }
 
   function applyStoredTheme() {

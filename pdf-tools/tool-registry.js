@@ -560,7 +560,7 @@
         {
             "id": "pdf-compare",
             "title": "Compare PDFs",
-            "description": "Find changed pages by comparing page dimensions, rendered pixels and extracted text.",
+            "description": "Compare page dimensions, rendered pixels, and extracted text to find changes.",
             "category": "edit-review",
             "href": "pdf-compare/index.html",
             "icon": "file-text",

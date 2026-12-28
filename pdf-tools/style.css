@@ -350,6 +350,33 @@ svg {
     margin-bottom: 20px;
 }
 
+.tools-header-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.local-processing-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: .76rem;
+    font-weight: 650;
+}
+
+.local-processing-badge svg {
+    flex: none;
+    color: var(--brand-deep);
+}
+
 .tools-header .eyebrow {
     margin-bottom: 3px;
 }
@@ -375,6 +402,10 @@ svg {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+}
+
+.tools-grid > .tool-card:last-child:nth-child(4n + 1) {
+    grid-column: 2 / span 2;
 }
 
 /* ===== TOOL CARD ===== */
@@ -470,23 +501,6 @@ svg {
     -webkit-box-orient: vertical;
 }
 
-.tool-card-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: auto;
-}
-
-.tool-tag {
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: var(--surface-soft);
-    color: var(--muted);
-    font-size: .68rem;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
 .popular-label {
     display: inline-flex;
     align-items: center;
@@ -503,24 +517,6 @@ svg {
 
 .tool-card.is-popular {
     border-color: var(--brand-soft-2);
-}
-
-.tool-card-footer {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 11px 20px;
-    border-top: 1px solid var(--line);
-    background: var(--surface-soft);
-    color: var(--muted);
-    font-size: .74rem;
-}
-
-.tool-card-footer svg {
-    width: 13px;
-    height: 13px;
-    flex: none;
-    opacity: .65;
 }
 
 /* ===== EMPTY STATE ===== */
@@ -639,10 +635,13 @@ svg {
 }
 
 .faq-section summary {
-    padding: 14px 2px;
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: .92rem;
     font-weight: 700;
+    transition: background-color .16s ease, color .16s ease;
 }
 
 .faq-section summary::marker {
@@ -650,6 +649,7 @@ svg {
 }
 
 .faq-section summary:hover {
+    background: var(--surface-soft);
     color: var(--brand-deep);
 }
 
@@ -673,6 +673,14 @@ svg {
     .tools-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .tools-grid > .tool-card:last-child:nth-child(4n + 1) {
+        grid-column: auto;
+    }
+
+    .tools-grid > .tool-card:last-child:nth-child(2n + 1) {
+        grid-column: 1 / -1;
+    }
 }
 
 @media (max-width: 700px) {
@@ -694,6 +702,10 @@ svg {
 
     .tools-grid {
         grid-template-columns: 1fr;
+    }
+
+    .tools-grid > .tool-card:last-child:nth-child(2n + 1) {
+        grid-column: auto;
     }
 
     .hero-inner {
@@ -753,10 +765,6 @@ svg {
 
     .tool-card-inner {
         padding: 17px;
-    }
-
-    .tool-card-footer {
-        padding: 10px 17px;
     }
 
     .cat-pill {
