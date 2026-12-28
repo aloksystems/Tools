@@ -6,7 +6,7 @@
 }
 
 /* ============================================================
-   ElseAI Tools — Design System
+   ElseAI Tools â€” Design System
    Minimal / Premium / Fast
    ============================================================ */
 
@@ -544,6 +544,8 @@ select {
   -webkit-line-clamp: 3;
   overflow: hidden;
   flex-grow: 1;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .tool-card-link {
@@ -826,6 +828,14 @@ select {
   transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
 
+.type-option input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .type-option:hover {
   color: var(--text);
   border-color: var(--border-strong);
@@ -916,6 +926,31 @@ select {
   flex-direction: column;
   align-items: flex-end;
   gap: 1rem;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.support-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.support-link:hover,
+.support-link:focus-visible {
+  color: var(--brand-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-copy {
@@ -1200,6 +1235,10 @@ select {
     align-items: flex-start;
   }
 
+  .footer-actions {
+    justify-content: flex-start;
+  }
+
 }
 
 /* Ultra small */
@@ -1300,11 +1339,17 @@ select {
 }
 
 .privacy-card {
-  padding: 1.25rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  padding: 0.25rem 1rem 0.25rem 0;
+  border: 0;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.privacy-card:first-child {
+  border-left: 0;
+  padding-left: 0;
 }
 
 .privacy-icon {
@@ -1379,7 +1424,7 @@ select {
 }
 
 .faq-list details[open] summary::after {
-  content: "−";
+  content: "âˆ’";
 }
 
 .faq-list summary:hover {
@@ -1404,6 +1449,17 @@ select {
 @media (max-width: 640px) {
   .privacy-grid {
     grid-template-columns: 1fr;
+  }
+
+  .privacy-card,
+  .privacy-card:first-child {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding: 1rem 0 0;
+  }
+
+  .privacy-card:first-child {
+    border-top: 0;
   }
 
   .category-section-head {
@@ -1489,6 +1545,9 @@ select {
 .category-section-head { border: 0; padding: 0; flex-direction: row; align-items: center; }
 .category-sections { gap: 28px; }
 .tools-grid { gap: 12px; grid-template-columns: repeat(3, minmax(0,1fr)); }
+.tools-grid.grid-has-orphan > :last-child {
+  grid-column: 1 / -1;
+}
 .tool-card { position: relative; border-radius: 14px; padding: 17px; box-shadow: none; }
 .tool-card:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 .tool-card-link { flex: 1; }
@@ -1626,5 +1685,3 @@ body:has(.skip-link + main)::before { content:""; display:block; height:calc(var
     contain-intrinsic-block-size:auto 520px;
   }
 }
-
-.processing-label { color:var(--brand-strong); font-size:13px; font-weight:700; margin-top:6px; }

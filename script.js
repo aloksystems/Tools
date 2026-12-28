@@ -75,20 +75,6 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-const PROCESSING_LABELS = {
-  "background-remover": "Online or desktop",
-  "ai-chatbot": "AI providers",
-  snapshare: "Uploads files",
-  tempmail: "Email provider",
-  "global-chat": "Online chat",
-  myfinance: "Cloud storage",
-  "habit-tracker": "Firebase sync",
-  todo: "Online account",
-  formforge: "Google services",
-  "sb-studio": "Online AI",
-  "text-tools": "Local text processing",
-};
-
 /* ---------- Application ---------- */
 class ToolsApp {
   constructor() {
@@ -165,6 +151,15 @@ class ToolsApp {
     return projects.reduce((total, p) => total + (p.paths ? new Set(Object.values(p.paths)).size : Object.keys(p.actions || {}).length || 1), 0);
   }
 
+  categoryCount(category) {
+    if (category === "all") return this.toolCount(this.projects);
+    const matchingCollection = this.projects.find((p) =>
+      normalize(p.name) === normalize(category)
+    );
+    if (matchingCollection) return this.toolCount([matchingCollection]);
+    return this.toolCount(this.projects.filter((p) => p.category === category));
+  }
+
   buildSidebar() {
     if (this.sidebarCatsEl?.childElementCount) return;
     const categories = new Set(this.projects.map((p) => p.category));
@@ -180,7 +175,7 @@ class ToolsApp {
           const icon = CATEGORY_ICONS[cat] || CATEGORY_ICONS["all"];
           const count = isAll
             ? this.toolCount(this.projects)
-            : this.toolCount(this.projects.filter((p) => p.category === cat));
+            : this.categoryCount(cat);
           const active = this.filter === cat ? " is-active" : "";
           return `<button class="sidebar-cat${active}" type="button" data-category="${escapeHtml(cat)}" aria-pressed="${this.filter === cat}">
             ${icon}
@@ -401,10 +396,10 @@ class ToolsApp {
       <section class="category-section" aria-labelledby="directory-${kind}">
         <div class="category-section-head">
           <h3 class="category-section-title" id="directory-${kind}">${title}</h3>
-          <span class="category-section-count">${items.length}</span>
+          <span class="category-section-count">${kind === "categories" ? this.categoryCount("all") : items.length}</span>
           ${kind === "categories" && tools.length ? '<a class="jump-tools" href="#directory-tools">Jump to tools &darr;</a>' : ""}
         </div>
-        <div class="tools-grid">${items.map(p => this.card(p)).join("")}</div>
+        <div class="tools-grid${items.length % 3 === 1 ? " grid-has-orphan" : ""}">${items.map(p => this.card(p)).join("")}</div>
       </section>` : "";
 
     this.categorySections.innerHTML =
@@ -417,7 +412,6 @@ class ToolsApp {
 
   card(project) {
     const title = project.name;
-    const processing = PROCESSING_LABELS[project.id];
     const targetUrl = project.demo || project.repo || "#";
     const glyph = escapeHtml(project.icon || (project.name || "?")[0]);
     const color = project.iconColor || colorFor(project.name);
@@ -428,7 +422,7 @@ class ToolsApp {
       const hint = project.catalogue ? "App catalogue" : this.toolCount([project]) + " tools";
       return `<a class="collection-link" href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener">
         <span class="tool-icon has-logo" aria-hidden="true">${iconMarkup}</span>
-        <span>${escapeHtml(title)}<small>${hint}${processing ? " &middot; " + processing : ""}</small></span>
+        <span>${escapeHtml(title)}<small>${hint}</small></span>
         <span aria-hidden="true">&nearr;</span>
       </a>`;
     }
@@ -450,7 +444,6 @@ class ToolsApp {
             ${project.subtool ? `<span data-symbol="${escapeHtml(project.id)}"></span>` : `<span class="tool-icon${project.logo ? " has-logo" : ""}" style="background:${color}" aria-hidden="true">${iconMarkup}</span>`}
             <h3 class="tool-title">${escapeHtml(title)}</h3>
           </div>
-          ${processing ? '<small class="processing-label">' + processing + "</small>" : ""}
           <p class="tool-desc">${escapeHtml(project.description)}</p>
         </a>
         ${downloadLinks}
