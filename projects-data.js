@@ -1371,7 +1371,7 @@
     logo: "assets/tools/formforge.svg",
     category: "Productivity",
     description:
-      "Turn JSON into a Google Form and linked response sheet using Google Apps Script. Review and edit questions before creating the form.",
+      "Turn JSON into a Google Form and linked response sheet. Review and edit questions with Google Apps Script.",
     tags: ["Google Forms", "Google Sheets", "Apps Script", "JSON", "Automation"],
     demo:
       "https://script.google.com/macros/s/AKfycbx1AGk1GHLlva2hf7tuK4k62JYLaIV-a89vqRsUE9qrykZQp6TseDQURARuwMJ9pZLb/exec",
