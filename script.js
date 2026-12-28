@@ -227,7 +227,7 @@ class ToolsApp {
       });
     }
 
-    // Keyboard: Ctrl/Cmd + K, forward slash, and direct typing to search
+    // Keyboard: Ctrl/Cmd + K and forward slash
     document.addEventListener("keydown", (e) => {
       let input = this.visibleSearchInput();
       const sticky = e.ctrlKey || e.metaKey;
@@ -244,33 +244,6 @@ class ToolsApp {
         return;
       }
 
-      const target = e.target instanceof Element ? e.target : null;
-      const isInteractive = target
-        ? target.closest("input, textarea, select, button, a, [contenteditable='true']")
-        : false;
-      if (
-        e.key.length !== 1 ||
-        sticky ||
-        e.altKey ||
-        isInteractive
-      ) {
-        return;
-      }
-
-      if (!input && this.navSearch && this.searchContainer) {
-        this.searchContainer.classList.add("is-search-open");
-        if (this.searchToggle) {
-          this.searchToggle.setAttribute("aria-expanded", "true");
-        }
-        input = this.navSearch;
-      }
-
-      if (input) {
-        e.preventDefault();
-        input.focus();
-        input.value += e.key;
-        input.dispatchEvent(new Event("input", { bubbles: true }));
-      }
     });
 
     document.addEventListener("keydown", (e) => {
