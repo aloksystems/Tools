@@ -533,7 +533,7 @@ input {
 
 .image-results {
   min-height: 22px;
-  margin: 20px 0 10px;
+  margin: 10px 0 0;
   color: var(--image-faint);
   font-size: 0.78rem;
   font-weight: 600;
@@ -548,14 +548,14 @@ input {
 .image-tool-card {
   position: relative;
   display: flex;
-  min-height: 230px;
+  min-height: 250px;
   flex-direction: column;
   padding: 20px;
   overflow: hidden;
   border: 1px solid var(--image-border);
   border-radius: 20px;
   background: var(--image-surface);
-  box-shadow: 0 6px 20px -18px rgba(15, 23, 42, 0.5);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -568,7 +568,6 @@ input {
 .image-tool-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
 }
 
@@ -591,25 +590,52 @@ input {
 
 .image-tool-category {
   align-self: flex-start;
-  margin-top: 18px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: var(--image-brand-soft);
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--image-brand);
   font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .image-tool-title {
-  margin: 10px 0 0;
+  margin: 0;
+  min-width: 0;
+  flex: 1;
   font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
+.image-tool-chevron {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  margin-left: auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--image-brand);
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.image-tool-chevron svg {
+  width: 16px;
+  height: 16px;
+}
+
+.image-tool-card:hover .image-tool-chevron {
+  border-color: var(--image-brand-soft);
+  background: var(--image-brand-soft);
+}
+
 .image-tool-description {
   margin: 7px 0 0;
+  min-height: 54px;
   color: var(--image-muted);
   font-size: 0.83rem;
   line-height: 1.65;
@@ -619,6 +645,7 @@ input {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  min-height: 30px;
   margin-top: auto;
   padding-top: 14px;
 }

@@ -101,8 +101,6 @@
     logo.height = 48;
     logoWrap.append(logo);
 
-    top.append(tool.imageCategory && studio && tool.logo === studio.logo ? window.ElseAIToolIcon(tool.id) : logoWrap);
-
     const category = document.createElement("span");
     category.className = "image-tool-category";
     category.textContent = tool.imageCategory;
@@ -124,8 +122,13 @@
       tags.append(tag);
     });
 
-    top.append(title);
-    card.append(top, category, description, tags);
+    const chevron = document.createElement("span");
+    chevron.className = "image-tool-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>';
+
+    top.append(tool.imageCategory && studio && tool.logo === studio.logo ? window.ElseAIToolIcon(tool.id) : logoWrap, title, chevron);
+    card.append(category, top, description, tags);
     return card;
   }
 
