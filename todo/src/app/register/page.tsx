@@ -2,15 +2,14 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { supabase } from "@/lib/supabase/client";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import { Mail, Lock, CheckSquare, Eye, EyeOff, CircleCheck, ExternalLink, Clock3 } from "lucide-react";
 
 export default function RegisterPage() {
   const { signUp } = useAuth();
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -18,9 +17,28 @@ export default function RegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState("");
   const [confirmationEmail, setConfirmationEmail] = useState("");
+  const [resending, setResending] = useState(false);
+  const [resendMessage, setResendMessage] = useState("");
   const isRateLimited = error.toLowerCase().includes("temporarily unavailable");
   const [isLoading, setIsLoading] = useState(false);
   const submittingRef = useRef(false);
+
+  const handleResend = async () => {
+    if (!confirmationEmail || resending) return;
+    setResending(true);
+    setResendMessage("");
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email: confirmationEmail,
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+    });
+    setResending(false);
+    setResendMessage(
+      resendError
+        ? `Could not resend: ${resendError.message}`
+        : "A new confirmation link is on its way. Open it in the same browser you signed up with."
+    );
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,6 +117,16 @@ export default function RegisterPage() {
               <a href="https://mail.google.com/mail/u/0/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-semibold transition-colors hover:bg-[var(--surface-2)]" style={{ borderColor: "var(--border)", color: "var(--accent)" }}>
                 Open Gmail <ExternalLink className="h-4 w-4" />
               </a>
+              <div className="flex flex-col gap-2">
+                <Button type="button" variant="ghost" onClick={handleResend} isLoading={resending}>
+                  Resend confirmation email
+                </Button>
+                {resendMessage && (
+                  <p className="text-center text-xs" style={{ color: "var(--text-3)" }} role="status">
+                    {resendMessage}
+                  </p>
+                )}
+              </div>
               <p className="text-center text-sm" style={{ color: "var(--text-3)" }}>After confirming, you can sign in to your account.</p>
             </div>
           ) : <form onSubmit={handleSubmit} className="auth-form">
