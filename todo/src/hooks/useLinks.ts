@@ -20,7 +20,7 @@ export function useLinks() {
       .from("saved_links")
       .select("*")
       .eq("user_id", user.id)
-      .order("created_at", { ascending: false });
+      .order("updated_at", { ascending: false });
 
     if (currentFetchId !== fetchIdRef.current) return;
 
@@ -83,13 +83,19 @@ export function useLinks() {
   const updateLink = useCallback(
     async (id: string, updates: Partial<SavedLink>) => {
       if (!user) return { error: "Not authenticated" };
-      const { error } = await supabase
+      const updated_at = new Date().toISOString();
+      const { data, error } = await supabase
         .from("saved_links")
-        .update({ ...updates, updated_at: new Date().toISOString() })
+        .update({ ...updates, updated_at })
         .eq("id", id)
-        .eq("user_id", user.id);
+        .eq("user_id", user.id)
+        .select("*")
+        .single();
 
       if (error) return { error: error.message };
+
+      const saved = data as SavedLink;
+      setLinks((prev) => [saved, ...prev.filter((l) => l.id !== id)]);
       return {};
     },
     [user]

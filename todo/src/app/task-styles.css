@@ -1277,6 +1277,17 @@ kbd {
 .panel-scroll { height: 100%; overflow-y: auto; overflow-x: hidden; }
 .panel-container { max-width: 780px; margin: 0 auto; padding: 24px 20px 56px; }
 .panel-scroll .panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+
+/* Keep the panel title, search and primary action reachable while scrolling */
+.panel-scroll .panel-header.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: -24px -20px 20px;
+  padding: 24px 20px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
 .panel-scroll .panel-heading h2 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; }
 
 .panel-meta {
@@ -1465,6 +1476,22 @@ kbd {
 .favicon-badge { background: var(--surface-3); }
 .favicon-badge img { width: 20px; height: 20px; border-radius: 4px; }
 
+/* Link form: "Add link" stays reachable while the URL list scrolls */
+.link-form-head {
+  position: sticky;
+  top: -22px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -12px -12px 0;
+  padding: 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.link-form-hint { font-size: .74rem; color: var(--text-3); margin-top: -2px; }
+
 /* Search clear button */
 .search-clear {
   display: grid; place-items: center;
@@ -1503,6 +1530,7 @@ img { max-width: 100%; }
 /* Mobile polish across all panels */
 @media (max-width: 600px) {
   .panel-container { padding: 18px 14px 48px; }
+  .panel-scroll .panel-header.sticky-header { margin: -18px -14px 16px; padding: 18px 14px 12px; }
   .panel-header { gap: 12px; }
   .panel-tools { width: 100%; }
   .mini-input { min-width: 0; flex: 1 1 auto; }

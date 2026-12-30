@@ -94,6 +94,48 @@ function hostOf(url: string): string {
   }
 }
 
+const URL_PATTERN = /https?:\/\/[^\s<>"'`]+/gi;
+
+/**
+ * Splits pasted text into individual URLs. Handles newline-, comma- and
+ * space-separated lists, bare domains (example.com) and strips trailing
+ * punctuation that usually belongs to the sentence, not the URL.
+ */
+export function parsePastedUrls(text: string): string[] {
+  const found: string[] = [];
+  const seen = new Set<string>();
+
+  const push = (raw: string) => {
+    let value = raw.trim().replace(/^[<("'`]+/, "").replace(/[>)"'`,.;:!?]+$/, "");
+    if (!value) return;
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
+      if (!/^[\w-]+(\.[\w-]+)+(\/|$|\?|#)/.test(value)) return;
+      value = `https://${value}`;
+    }
+    try {
+      new URL(value);
+    } catch {
+      return;
+    }
+    const key = value.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    found.push(value);
+  };
+
+  const matches = text.match(URL_PATTERN);
+  if (matches) matches.forEach(push);
+
+  if (!matches) {
+    text
+      .split(/[\s,;]+/)
+      .filter(Boolean)
+      .forEach(push);
+  }
+
+  return found;
+}
+
 function FaviconBadge({ url, platform }: { url: string; platform: PlatformKey }) {
   const [failed, setFailed] = useState(false);
   const host = hostOf(url);
@@ -243,6 +285,26 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
     setErrors({});
   };
 
+  const handlePaste = (index: number, e: React.ClipboardEvent<HTMLInputElement>) => {
+    const text = e.clipboardData?.getData("text") ?? "";
+    const pasted = parsePastedUrls(text);
+    if (pasted.length === 0) return;
+
+    e.preventDefault();
+    setUrls((prev) => {
+      const next = [...prev];
+      const existing = next[index]?.trim() ?? "";
+      const merged = existing ? [existing, ...pasted] : pasted;
+      next.splice(index, 1, ...merged);
+      return next;
+    });
+    setErrors({});
+    addToast(
+      pasted.length === 1 ? "Link pasted." : `${pasted.length} links pasted.`,
+      "success"
+    );
+  };
+
   const validate = () => {
     const e: Record<number, string> = {};
     const cleanUrls = urls.map((url) => url.trim()).filter(Boolean);
@@ -290,7 +352,17 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
     >
       <form onSubmit={handleSubmit} className="modal-form">
         <div className="flex flex-col gap-2 rounded-xl border border-(--border) p-3 bg-(--surface-2)/40">
-          <span className="text-xs font-semibold text-(--text-2)">Link 1</span>
+          <div className="link-form-head">
+            <span className="text-xs font-semibold text-(--text-2)">
+              {urls.length > 1 ? `${urls.length} links` : "Link 1"}
+            </span>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={addUrl}>
+              <Plus size={14} /> Add link
+            </button>
+          </div>
+          <p className="link-form-hint">
+            Paste one or many links at once — they are split automatically.
+          </p>
           <div className="flex flex-col gap-2">
             {urls.map((url, i) => (
               <div key={i}>
@@ -301,15 +373,7 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
                   >
                     URL {i + 1}
                   </label>
-                  {i === 0 ? (
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      onClick={addUrl}
-                    >
-                      <Plus size={14} /> Add link
-                    </button>
-                  ) : (
+                  {i > 0 && (
                     <button
                       type="button"
                       className="icon-btn danger"
@@ -325,6 +389,7 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
                   placeholder="https://example.com"
                   value={url}
                   onChange={(e) => updateUrl(i, e.target.value)}
+                  onPaste={(e) => handlePaste(i, e)}
                   error={errors[i]}
                   autoFocus={i === 0}
                 />
@@ -425,7 +490,7 @@ export default function SavedLinks() {
   return (
     <div className="panel-scroll">
       <div className="panel-container">
-        <div className="panel-header">
+        <div className="panel-header sticky-header">
           <div className="panel-heading">
             <h2>Saved Links</h2>
             <p>Keep reference links and resources organized.</p>

@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTasks } from "@/hooks/useTasks";
 import { Task, TaskFormData, Priority } from "@/types/task";
 import { useToast } from "@/components/ui/Toast";
@@ -126,7 +125,6 @@ type ProjectEntry = { name: string; color: string; count: number; done: number }
 export default function TaskList({ initialView = "inbox", initialProject = null }: { initialView?: TaskView; initialProject?: string | null }) {
   const { tasks, loading, error, createTask, updateTask, deleteTask, toggleComplete, addSubtask, toggleSubtask, deleteSubtask, updateSubtask } = useTasks();
   const { addToast } = useToast();
-  const router = useRouter();
 
   const view = initialView;
   const [filter, setFilter] = useState<Filter>("all");
@@ -252,7 +250,6 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
       setNewestTaskId(result.taskId);
       setQuickTitle("");
       addToast("Task created", "success");
-      router.refresh();
     }
   };
 
@@ -375,7 +372,6 @@ export default function TaskList({ initialView = "inbox", initialProject = null 
       }
       setNewTaskOpen(false);
       if (!subtaskFailed) addToast("Task created", "success");
-      router.refresh();
     }
   };
 
