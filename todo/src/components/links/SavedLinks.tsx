@@ -267,6 +267,7 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
   const tags = link?.tags ?? [];
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<number, string>>({});
+  const [bulk, setBulk] = useState("");
 
   const isEditing = !!link;
 
@@ -301,6 +302,26 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
     setErrors({});
     addToast(
       pasted.length === 1 ? "Link pasted." : `${pasted.length} links pasted.`,
+      "success"
+    );
+  };
+
+  const addBulk = () => {
+    const pasted = parsePastedUrls(bulk);
+    if (pasted.length === 0) {
+      addToast("No links found in that text.", "error");
+      return;
+    }
+    setUrls((prev) => {
+      const existing = prev.map((u) => u.trim()).filter(Boolean);
+      const seen = new Set(existing.map((u) => u.toLowerCase()));
+      const fresh = pasted.filter((u) => !seen.has(u.toLowerCase()));
+      return [...existing, ...fresh];
+    });
+    setErrors({});
+    setBulk("");
+    addToast(
+      pasted.length === 1 ? "Link added." : `${pasted.length} links added.`,
       "success"
     );
   };
@@ -343,64 +364,33 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
     }
   };
 
+  const filledCount = urls.filter((u) => u.trim()).length;
+
   return (
     <Modal
       isOpen={open}
       onClose={onClose}
       title={isEditing ? "Edit Link" : "Save Links"}
       icon={<Link2 size={16} />}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button type="submit" form="link-form" isLoading={submitting}>
+            {isEditing ? "Save changes" : "Save links"}
+          </Button>
+        </>
+      }
     >
-      <form onSubmit={handleSubmit} className="modal-form">
-        <div className="flex flex-col gap-2 rounded-xl border border-(--border) p-3 bg-(--surface-2)/40">
-          <div className="link-form-head">
-            <span className="text-xs font-semibold text-(--text-2)">
-              {urls.length > 1 ? `${urls.length} links` : "Link 1"}
-            </span>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={addUrl}>
-              <Plus size={14} /> Add link
-            </button>
-          </div>
-          <p className="link-form-hint">
-            Paste one or many links at once — they are split automatically.
-          </p>
-          <div className="flex flex-col gap-2">
-            {urls.map((url, i) => (
-              <div key={i}>
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <label
-                    htmlFor={`link-url-${i}`}
-                    className="text-sm font-medium text-(--text-2)"
-                  >
-                    URL {i + 1}
-                  </label>
-                  {i > 0 && (
-                    <button
-                      type="button"
-                      className="icon-btn danger"
-                      aria-label={`Remove URL ${i + 1}`}
-                      onClick={() => removeUrl(i)}
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  )}
-                </div>
-                <Input
-                  id={`link-url-${i}`}
-                  placeholder="https://example.com"
-                  value={url}
-                  onChange={(e) => updateUrl(i, e.target.value)}
-                  onPaste={(e) => handlePaste(i, e)}
-                  error={errors[i]}
-                  autoFocus={i === 0}
-                />
-              </div>
-            ))}
-          </div>
+      <form id="link-form" onSubmit={handleSubmit} className="modal-form">
+        <div className="form-grid">
           <Input
             label="Title / Name"
             placeholder="Optional title (defaults to URL)"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            autoFocus
           />
           <div className="form-field">
             <span className="form-label">Description</span>
@@ -408,19 +398,72 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Optional description"
-              rows={2}
+              rows={1}
               className="w-full px-3 py-2 border border-(--border) rounded-lg text-sm bg-(--surface-2) resize-none focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
             />
           </div>
         </div>
 
-        <div className="form-actions">
-          <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" isLoading={submitting}>
-            {isEditing ? "Save changes" : "Save links"}
-          </Button>
+        <div className="form-field">
+          <span className="form-label">Paste links</span>
+          <textarea
+            value={bulk}
+            onChange={(e) => setBulk(e.target.value)}
+            onKeyDown={(e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                e.preventDefault();
+                addBulk();
+              }
+            }}
+            placeholder={"Paste one or many links here — newline, comma or space separated.\nhttps://example.com\nhttps://github.com/…"}
+            rows={3}
+            className="w-full px-3 py-2 border border-(--border) rounded-lg text-sm bg-(--surface-2) resize-y font-mono focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
+          />
+          <div className="link-bulk-actions">
+            <p className="form-hint">
+              Tip: paste a whole list at once, then press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.
+            </p>
+            <Button type="button" variant="secondary" size="sm" onClick={addBulk} disabled={!bulk.trim()}>
+              <Plus size={14} /> Add to list
+            </Button>
+          </div>
+        </div>
+
+        <div className="link-list-block">
+          <div className="link-form-head">
+            <span className="text-xs font-semibold text-(--text-2)">
+              {filledCount > 1 ? `${filledCount} links` : "Link 1"}
+            </span>
+            <button type="button" className="btn btn-ghost btn-sm" onClick={addUrl}>
+              <Plus size={14} /> Add empty row
+            </button>
+          </div>
+          <div className="link-url-inputs">
+            {urls.map((url, i) => (
+              <div key={i} className="link-url-input-row">
+                <Input
+                  id={`link-url-${i}`}
+                  placeholder={`https://example.com`}
+                  value={url}
+                  onChange={(e) => updateUrl(i, e.target.value)}
+                  onPaste={(e) => handlePaste(i, e)}
+                  error={errors[i]}
+                  aria-label={`URL ${i + 1}`}
+                />
+                {urls.length > 1 && (
+                  <button
+                    type="button"
+                    className="icon-btn danger link-url-input-remove"
+                    aria-label={`Remove URL ${i + 1}`}
+                    title="Remove this URL"
+                    onClick={() => removeUrl(i)}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </form>
     </Modal>

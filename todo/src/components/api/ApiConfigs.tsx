@@ -189,8 +189,18 @@ function ConfigFormModal({ open, config, onClose, onSubmit }: ConfigFormModalPro
       onClose={onClose}
       title={config ? "Edit API Configuration" : "New API Configuration"}
       icon={<KeyRound size={16} />}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button type="submit" form="api-config-form" isLoading={submitting}>
+            {config ? "Save changes" : "Create configuration"}
+          </Button>
+        </>
+      }
     >
-      <form key={formKey} onSubmit={handleSubmit} className="modal-form">
+      <form id="api-config-form" key={formKey} onSubmit={handleSubmit} className="modal-form">
         <div className="form-grid">
           <Input
             label="Provider Name"
@@ -227,15 +237,6 @@ function ConfigFormModal({ open, config, onClose, onSubmit }: ConfigFormModalPro
           value={form.base_url}
           onChange={(e) => set("base_url")(e.target.value)}
         />
-
-        <div className="form-actions">
-          <Button type="button" variant="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" isLoading={submitting}>
-            {config ? "Save changes" : "Create configuration"}
-          </Button>
-        </div>
       </form>
     </Modal>
   );

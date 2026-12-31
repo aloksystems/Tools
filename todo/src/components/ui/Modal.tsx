@@ -9,6 +9,12 @@ interface ModalProps {
   title?: string;
   icon?: React.ReactNode;
   children: React.ReactNode;
+  /**
+   * Actions pinned below the scrollable body. Keeping them here (instead of
+   * inside `children`) means Save/Cancel stay reachable no matter how tall the
+   * form grows.
+   */
+  footer?: React.ReactNode;
   size?: "sm" | "md" | "lg";
 }
 
@@ -18,6 +24,7 @@ export default function Modal({
   title,
   icon,
   children,
+  footer,
   size = "md",
 }: ModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -116,6 +123,7 @@ export default function Modal({
           </div>
         )}
         <div className="app-modal-body">{children}</div>
+        {footer && <div className="app-modal-footer">{footer}</div>}
       </div>
     </div>
   );

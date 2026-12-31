@@ -141,8 +141,17 @@ function PromptFormModal({ open, prompt, onClose, onSubmit }: PromptFormModalPro
     setForm((prev) => ({ ...prev, [k]: v }));
 
   return (
-    <Modal isOpen={open} onClose={onClose} title={prompt ? "Edit Note" : "New Note"} icon={<Sparkles size={16} />}>
-      <form key={formKey} onSubmit={handleSubmit} className="modal-form">
+    <Modal isOpen={open} onClose={onClose} title={prompt ? "Edit Note" : "New Note"} icon={<Sparkles size={16} />}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button type="submit" form="prompt-form" isLoading={submitting}>
+            {prompt ? "Save changes" : "Create note"}
+          </Button>
+        </>
+      }
+    >
+      <form id="prompt-form" key={formKey} onSubmit={handleSubmit} className="modal-form">
         <div className="form-grid">
           <Input
             label="Title"
@@ -179,13 +188,6 @@ function PromptFormModal({ open, prompt, onClose, onSubmit }: PromptFormModalPro
           />
           Mark as favorite
         </label>
-
-        <div className="form-actions">
-          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button type="submit" isLoading={submitting}>
-            {prompt ? "Save changes" : "Create note"}
-          </Button>
-        </div>
       </form>
     </Modal>
   );
@@ -227,7 +229,14 @@ function FillVariablesModal({ open, prompt, onClose }: FillModalProps) {
   };
 
   return (
-    <Modal isOpen={open} onClose={onClose} title="Fill variables" icon={<Wand2 size={16} />}>
+    <Modal isOpen={open} onClose={onClose} title="Fill variables" icon={<Wand2 size={16} />}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button type="button" onClick={copy} isLoading={busy}>Copy filled prompt</Button>
+        </>
+      }
+    >
       <div className="modal-form">
         <p className="text-sm text-(--text-2)">
           Fill in values for <code className="font-mono">{variables.join(", ")}</code> and copy the rendered note.
@@ -241,12 +250,6 @@ function FillVariablesModal({ open, prompt, onClose }: FillModalProps) {
             onChange={(e) => setValues((prev) => ({ ...prev, [v]: e.target.value }))}
           />
         ))}
-        <div className="form-actions">
-          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button type="button" onClick={copy} isLoading={busy}>
-            Copy filled prompt
-          </Button>
-        </div>
       </div>
     </Modal>
   );

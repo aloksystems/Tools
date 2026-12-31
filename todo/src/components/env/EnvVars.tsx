@@ -138,8 +138,17 @@ function EnvFormModal({ open, v, suggestedProject, existingProjects, onClose, on
     setForm((prev) => ({ ...prev, [k]: val }));
 
   return (
-    <Modal isOpen={open} onClose={onClose} title={v ? "Edit Variable" : "Add Variable"} icon={<FileCode2 size={16} />}>
-      <form key={formKey} onSubmit={handleSubmit} className="modal-form">
+    <Modal isOpen={open} onClose={onClose} title={v ? "Edit Variable" : "Add Variable"} icon={<FileCode2 size={16} />}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button type="submit" form="env-form" isLoading={submitting}>
+            {v ? "Save changes" : "Add variable"}
+          </Button>
+        </>
+      }
+    >
+      <form id="env-form" key={formKey} onSubmit={handleSubmit} className="modal-form">
         <div className="form-field">
           <span className="form-label">Project</span>
           {v ? (
@@ -190,13 +199,6 @@ function EnvFormModal({ open, v, suggestedProject, existingProjects, onClose, on
           />
           Mask as sensitive (shows as ••••)
         </label>
-
-        <div className="form-actions">
-          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button type="submit" isLoading={submitting}>
-            {v ? "Save changes" : "Add variable"}
-          </Button>
-        </div>
       </form>
     </Modal>
   );
@@ -261,8 +263,15 @@ function EnvImportModal({ open, existingProjects, onClose }: EnvImportModalProps
   };
 
   return (
-    <Modal isOpen={open} onClose={() => { reset(); onClose(); }} title="Import .env" icon={<Upload size={16} />}>
-      <form onSubmit={handleSubmit} className="modal-form">
+    <Modal isOpen={open} onClose={() => { reset(); onClose(); }} title="Import .env" icon={<Upload size={16} />}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={() => { reset(); onClose(); }}>Cancel</Button>
+          <Button type="submit" form="env-import-form" isLoading={submitting}>Import</Button>
+        </>
+      }
+    >
+      <form id="env-import-form" onSubmit={handleSubmit} className="modal-form">
         <div className="form-field">
           <span className="form-label">Project</span>
           <input
@@ -296,13 +305,6 @@ function EnvImportModal({ open, existingProjects, onClose }: EnvImportModalProps
         </div>
 
         {error && <p className="text-xs text-(--danger)">{error}</p>}
-
-        <div className="form-actions">
-          <Button type="button" variant="ghost" onClick={() => { reset(); onClose(); }}>Cancel</Button>
-          <Button type="submit" isLoading={submitting}>
-            Import
-          </Button>
-        </div>
       </form>
     </Modal>
   );
@@ -578,7 +580,14 @@ export default function EnvVars() {
         onCancel={() => setDeleting(null)}
       />
 
-      <Modal isOpen={renameOpen} onClose={() => setRenameOpen(false)} title="Rename project" icon={<Pencil size={16} />}>
+      <Modal isOpen={renameOpen} onClose={() => setRenameOpen(false)} title="Rename project" icon={<Pencil size={16} />}
+        footer={
+          <>
+            <Button type="button" variant="ghost" onClick={() => setRenameOpen(false)}>Cancel</Button>
+            <Button type="button" onClick={() => void renameProject()}>Rename</Button>
+          </>
+        }
+      >
         <div className="modal-form">
           <Input
             label="Project name"
@@ -587,10 +596,6 @@ export default function EnvVars() {
             placeholder="New project name"
             autoFocus
           />
-          <div className="form-actions">
-            <Button type="button" variant="ghost" onClick={() => setRenameOpen(false)}>Cancel</Button>
-            <Button type="button" onClick={() => void renameProject()}>Rename</Button>
-          </div>
         </div>
       </Modal>
     </div>

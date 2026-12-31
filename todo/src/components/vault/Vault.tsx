@@ -200,8 +200,17 @@ function VaultFormModal({ open, credential, onClose, onSubmit }: VaultFormModalP
     setForm((prev) => ({ ...prev, [k]: v }));
 
   return (
-    <Modal isOpen={open} onClose={onClose} title={credential ? "Edit Credential" : "Add Credential"} icon={<Lock size={16} />}>
-      <form key={formKey} onSubmit={handleSubmit} className="modal-form">
+    <Modal isOpen={open} onClose={onClose} title={credential ? "Edit Credential" : "Add Credential"} icon={<Lock size={16} />}
+      footer={
+        <>
+          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button type="submit" form="vault-form" isLoading={submitting}>
+            {credential ? "Save changes" : "Add credential"}
+          </Button>
+        </>
+      }
+    >
+      <form id="vault-form" key={formKey} onSubmit={handleSubmit} className="modal-form">
         <div className="form-grid">
           <Input
             label="Service"
@@ -240,13 +249,6 @@ function VaultFormModal({ open, credential, onClose, onSubmit }: VaultFormModalP
             rows={2}
             className="w-full px-3 py-2 border border-(--border) rounded-lg text-sm bg-(--surface-2) resize-none focus:outline-none focus:ring-2 focus:ring-(--accent)/20"
           />
-        </div>
-
-        <div className="form-actions">
-          <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button type="submit" isLoading={submitting}>
-            {credential ? "Save changes" : "Add credential"}
-          </Button>
         </div>
       </form>
     </Modal>
