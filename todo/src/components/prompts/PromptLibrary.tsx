@@ -20,7 +20,7 @@ import Input from "@/components/ui/Input";
 import EmptyState from "@/components/ui/EmptyState";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import CopyButton from "@/components/ui/CopyButton";
-import Skeleton from "@/components/ui/Skeleton";
+import Loader from "@/components/ui/Loader";
 
 function extractVariables(content: string): string[] {
   const names = new Set<string>();
@@ -363,10 +363,7 @@ export default function PromptLibrary() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Skeleton className="h-36 w-full" />
-            <Skeleton className="h-36 w-full" />
-          </div>
+          <Loader label="Loading notes…" />
         ) : error ? (
           <EmptyState
             icon={<Sparkles size={28} />}

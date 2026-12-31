@@ -22,7 +22,7 @@ import SecretInput from "@/components/ui/SecretInput";
 import EmptyState from "@/components/ui/EmptyState";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import CopyButton from "@/components/ui/CopyButton";
-import Skeleton from "@/components/ui/Skeleton";
+import Loader from "@/components/ui/Loader";
 
 /* ---------- Web Crypto helpers ---------- */
 
@@ -418,7 +418,7 @@ export default function Vault() {
   };
 
   if (status === "boot") {
-    return <div className="panel-scroll"><div className="panel-container"><Skeleton className="h-48 w-full" /></div></div>;
+    return <div className="panel-scroll"><div className="panel-container"><Loader label="Unlocking vault…" /></div></div>;
   }
 
   if (status === "setup" || status === "lock") {
@@ -516,10 +516,7 @@ export default function Vault() {
         )}
 
         {loading ? (
-          <div className="space-y-3">
-            <Skeleton className="h-36 w-full" />
-            <Skeleton className="h-36 w-full" />
-          </div>
+          <Loader label="Loading credentials…" />
         ) : credError ? (
           <EmptyState
             icon={<KeyRound size={28} />}

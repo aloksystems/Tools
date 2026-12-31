@@ -11,7 +11,7 @@ import SecretInput from "@/components/ui/SecretInput";
 import EmptyState from "@/components/ui/EmptyState";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import CopyButton from "@/components/ui/CopyButton";
-import Skeleton from "@/components/ui/Skeleton";
+import Loader from "@/components/ui/Loader";
 
 const EMPTY: ApiConfigFormData = {
   provider_name: "",
@@ -319,11 +319,7 @@ export default function ApiConfigs() {
         )}
 
         {loading ? (
-          <div className="space-y-3">
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-28 w-full" />
-            <Skeleton className="h-28 w-full" />
-          </div>
+          <Loader label="Loading configurations…" />
         ) : error ? (
           <EmptyState
             icon={<KeyRound size={28} />}

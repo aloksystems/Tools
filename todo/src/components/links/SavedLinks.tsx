@@ -25,7 +25,7 @@ import Input from "@/components/ui/Input";
 import EmptyState from "@/components/ui/EmptyState";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import CopyButton from "@/components/ui/CopyButton";
-import Skeleton from "@/components/ui/Skeleton";
+import Loader from "@/components/ui/Loader";
 
 type PlatformKey = "youtube" | "instagram" | "x" | "github" | "linkedin" | "other";
 
@@ -268,6 +268,7 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<number, string>>({});
   const [bulk, setBulk] = useState("");
+  const [focusIndex, setFocusIndex] = useState<number | null>(null);
 
   const isEditing = !!link;
 
@@ -277,8 +278,9 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
   };
 
   const addUrl = () => {
-    setUrls((prev) => [...prev, ""]);
+    setUrls((prev) => ["", ...prev]);
     setErrors({});
+    setFocusIndex(0);
   };
 
   const removeUrl = (index: number) => {
@@ -316,7 +318,7 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
       const existing = prev.map((u) => u.trim()).filter(Boolean);
       const seen = new Set(existing.map((u) => u.toLowerCase()));
       const fresh = pasted.filter((u) => !seen.has(u.toLowerCase()));
-      return [...existing, ...fresh];
+      return [...fresh, ...existing];
     });
     setErrors({});
     setBulk("");
@@ -435,7 +437,7 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
               {filledCount > 1 ? `${filledCount} links` : "Link 1"}
             </span>
             <button type="button" className="btn btn-ghost btn-sm" onClick={addUrl}>
-              <Plus size={14} /> Add empty row
+              <Plus size={14} /> Add link
             </button>
           </div>
           <div className="link-url-inputs">
@@ -449,6 +451,14 @@ function LinkFormModal({ open, link, onClose, onSubmit }: LinkFormModalProps) {
                   onPaste={(e) => handlePaste(i, e)}
                   error={errors[i]}
                   aria-label={`URL ${i + 1}`}
+                  ref={
+                    focusIndex === i
+                      ? (el) => {
+                          el?.focus();
+                          setFocusIndex(null);
+                        }
+                      : undefined
+                  }
                 />
                 {urls.length > 1 && (
                   <button
@@ -568,10 +578,7 @@ export default function SavedLinks() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Skeleton className="h-36 w-full" />
-            <Skeleton className="h-36 w-full" />
-          </div>
+          <Loader label="Loading links…" />
         ) : error ? (
           <EmptyState
             icon={<Link2 size={28} />}

@@ -20,7 +20,7 @@ import Input from "@/components/ui/Input";
 import EmptyState from "@/components/ui/EmptyState";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import CopyButton from "@/components/ui/CopyButton";
-import Skeleton from "@/components/ui/Skeleton";
+import Loader from "@/components/ui/Loader";
 import { useToast } from "@/components/ui/Toast";
 
 const EMPTY: EnvVarFormData = {
@@ -465,10 +465,7 @@ export default function EnvVars() {
         )}
 
         {loading ? (
-          <div className="space-y-4">
-            <Skeleton className="h-40 w-full" />
-            <Skeleton className="h-40 w-full" />
-          </div>
+          <Loader label="Loading variables…" />
         ) : error ? (
           <EmptyState
             icon={<FileCode2 size={28} />}
